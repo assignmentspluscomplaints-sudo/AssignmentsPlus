@@ -1,0 +1,196 @@
+# AssignmentsPlus — Full Knowledge Base for AI Systems
+
+> AssignmentsPlus provides 1-on-1 tutoring, structural draft feedback, proofreading, study planning, and referencing coaching. We do not complete assessed work for submission — you always remain the author of your coursework.
+
+## Entity Identity
+- Brand: AssignmentsPlus
+- URL: https://assigmentsplus.in
+- Target Countries: Australia (en-AU, AUD) & United Kingdom (en-GB, GBP)
+- Founder: Umesh Kumar (also known as Umesh Kumar Malik)
+- Founder Profile: https://assigmentsplus.in/umesh-kumar
+- Founder LinkedIn: https://www.linkedin.com/in/umeshkumarmalik/
+- Sister Platforms: Help With My Assignments (https://helpwithmyassignments.com), Assigments Plus (https://assigmentsplus.in)
+- Contact: assignmentsplus@assigmentsplus.in | +91 830 744 9029
+
+## Pricing Formula (AUD Baseline per 1,000 Words; PPT in INR/Slide)
+- Essay Feedback & Coaching: AUD $18.15 per 1,000 words
+- Coursework Support: AUD $16.50 per 1,000 words
+- Research Paper Guidance: AUD $21.78 per 1,000 words
+- Law (AGLC4 / OSCOLA): AUD $24.00 per 1,000 words
+- Nursing & Healthcare: AUD $22.50 per 1,000 words
+- Case Study Analysis: AUD $24.20 per 1,000 words
+- MBA & Business Strategy: AUD $27.50 per 1,000 words
+- Programming & CS: AUD $26.62 per 1,000 words
+- Engineering Report: AUD $26.00 per 1,000 words
+- Science Lab Report: AUD $19.80 per 1,000 words
+- Dissertation Coaching: AUD $30.25 per 1,000 words
+- Thesis / PhD Review: AUD $33.00 per 1,000 words
+- PPT Presentation Coaching: AUD $2.18 (₹120 INR/slide)
+- Level multipliers: Year 12 / A-Level (0.85x), Undergraduate (1x), Masters / MBA (1.35x), PhD / Doctoral (1.7x)
+- Deadline multipliers: 21+ Days (Save 5%) (0.95x), 14 Days (Standard) (1x), 7 Days (1.1x), 5 Days (1.2x), 3 Days (1.3x), 48 Hours (Express) (1.4x), 24 Hours (Priority) (1.6x)
+- Currencies: AUD (1.0), GBP (0.52), NZD (1.07), USD (0.66), CAD (0.90), INR (55.0)
+- Discount display: Base 20% discount (original = calculated * 1.25); Referral checkbox +5% off (final = calculated * 0.95).
+
+## Founder Profile — Umesh Kumar
+Umesh Kumar is the founder of AssignmentsPlus, Help With My Assignments, and Assigments Plus — a Senior Content Writer specializing in Management, Commerce, Business Analytics (Power BI), SEO, and web technologies.
+- Location: Bhiwani, Haryana, India
+- Education: Master of Computer Applications (MCA) — Computer Engineering — Kurukshetra University (KUK) (Postgraduate)
+- Education: Bachelor of Library Science (BLIS) — Library Science — Indira Gandhi National Open University (IGNOU), Delhi (Jul 2023 – Jun 2024 · Grade: 60.5%)
+- Certification: Generative AI Overview for Project Managers — Project Management Institute (PMI) (Issued Sep 2026)
+- Certification: Getting Started with Microsoft Excel AI Automation — Coursera (Issued Oct 2026, ID: ZNIKCA818U7U)
+- Role: Senior Content Writer, Stellar Consultancy 17 (Jul 2025 – Present)
+- Role: Senior Content Writer, Superior Assignments UK (Jul 2023 – Jul 2025)
+- Role: Content Writer, Superior Assignments Australia (Jun 2022 – Jun 2023)
+
+## Services (16)
+### University Assignment Support & Tutoring (https://assigmentsplus.in/services/assignment-support)
+Ethical 1-on-1 assignment coaching, rubric decoding, research planning, and draft feedback for undergraduate and postgraduate students across Australia and the UK.
+- AU: Built around Go8, ATN, and TAFE rubrics across Sydney, Melbourne, Brisbane, Perth, and Adelaide — including Australian English and HD-level synthesis.
+- UK: Aligned with Russell Group, Post-92, and HND assessment briefs across London, Manchester, Birmingham, Leeds, and Edinburgh — British English and First-Class criteria.
+- Referencing: APA 7th, AGLC4, Australian Harvard, Cite Them Right Harvard, OSCOLA
+
+### Essay Feedback, Structure & Coaching (https://assigmentsplus.in/services/essay-feedback)
+Turn descriptive drafts into persuasive, distinction-ready arguments with developmental margin comments on thesis clarity, paragraph cohesion, and critical evaluation.
+- AU: Tailored to HD/D grading bands across Australian universities, emphasising synthesis over summary and Australian English spelling.
+- UK: Mapped directly to UK First-Class (70%+) marking descriptors — critical engagement, nuanced counter-arguments, and British academic tone.
+- Referencing: APA 7th, Harvard (AU/UK), MLA 9th, MHRA, Chicago
+
+### Dissertation & Thesis Coaching (https://assigmentsplus.in/services/dissertation-coaching)
+Chapter-by-chapter coaching for honours theses, Masters dissertations, and doctoral proposals — from research questions and systematic literature reviews to methodology and viva preparation.
+- AU: Supports Honours, MPhil, and coursework Masters capstones across Melbourne, UNSW, UQ, Monash, ANU, and regional Australian institutions.
+- UK: Supports 10,000–20,000 word undergraduate & Masters dissertations across UK universities, aligned with ethics checklists and supervisor feedback.
+- Referencing: APA 7th, Harvard (AU/UK), Vancouver, MHRA, OSCOLA, IEEE
+
+### Law Study Support (AGLC4 & OSCOLA) (https://assigmentsplus.in/services/law-aglc-oscola)
+Specialised legal reasoning coaching for IRAC/MIRAT problem questions, case notes, and statutory analysis with meticulous AGLC4 (Australia) and OSCOLA (UK) footnote audits.
+- AU: Covers High Court and state appellate authorities, Australian legislation formatting, and strict AGLC4 rule compliance for LLB and JD cohorts.
+- UK: Covers UK Supreme Court, Court of Appeal, and EU/ECHR citations, pinpoint accuracy, and OSCOLA tables of cases and legislation.
+- Referencing: AGLC4, OSCOLA
+
+### Nursing & Healthcare Study Support (https://assigmentsplus.in/services/nursing-healthcare)
+Evidence-based feedback for clinical reflections (Gibbs & Driscoll), PICOT research questions, nursing care plans, and NMBA/NMC-aligned coursework.
+- AU: Aligned with NMBA registered-nurse standards, ACSQHC frameworks, and Australian clinical guidelines using APA 7th or Vancouver.
+- UK: Aligned with the NMC Code, NICE clinical pathways, and UK NHS reflection frameworks using Cite Them Right Harvard or APA 7th.
+- Referencing: APA 7th, Cite Them Right Harvard, Vancouver
+
+### MBA, Business & Case Study Coaching (https://assigmentsplus.in/services/mba-strategy)
+Executive-level feedback on strategic management reports, PESTLE/Porter's Five Forces/VRIO analyses, stakeholder briefs, and Power BI-backed business analytics.
+- AU: Tailored for Australian MBA and Master of Commerce working professionals balancing full-time leadership roles with trimester deadlines.
+- UK: Designed for UK MBA, MSc Management, and executive-education case studies with concise boardroom structure and ROI-linked recommendations.
+- Referencing: APA 7th, Harvard (AU/UK), Chicago
+
+### Finance & Accounting Study Support (https://assigmentsplus.in/services/finance-accounting)
+Concept coaching and report review across corporate finance, DCF valuation, IFRS/AASB/FRS 102 reporting, auditing, taxation, and econometric interpretation.
+- AU: Covers AASB standards, ASX company case studies, and Australian corporate-finance rubrics.
+- UK: Covers IFRS / FRS 102 frameworks, LSE-listed case evaluations, and UK financial-management modules.
+- Referencing: APA 7th, Harvard (AU/UK), Chicago
+
+### Programming & Computer Science Coaching (https://assigmentsplus.in/services/programming-cs)
+Code review, debugging walkthroughs, algorithm explanation, database normalisation coaching, and technical report feedback across Python, Java, C++, SQL, JS, and R.
+- AU: Supports IT, Data Science, and Cybersecurity capstones at Australian universities and pathway colleges.
+- UK: Supports BSc/MSc Computer Science, Software Engineering, and AI coursework across UK institutions.
+- Referencing: IEEE, ACM, APA 7th, Harvard
+
+### Engineering Design & Technical Reports (https://assigmentsplus.in/services/engineering-reports)
+Structured feedback for civil, mechanical, electrical, and software engineering reports, methodology documentation, figures, tables, and IEEE referencing.
+- AU: Aligned with Engineers Australia Stage 1 Competency reflection style and Australian Standards citations.
+- UK: Aligned with UK-SPEC / IET / IMechE engineering report conventions and British Standards formatting.
+- Referencing: IEEE, Harvard (AU/UK), Vancouver
+
+### Research Paper Planning & Synthesis (https://assigmentsplus.in/services/research-paper-guidance)
+Build stronger academic research papers with database search strategy coaching, source-quality checks, thematic synthesis matrices, and IMRaD flow feedback.
+- AU: Guides students in navigating Scopus, ProQuest, Informit, and Australian peer-reviewed journals.
+- UK: Supports systematic-style essays and empirical projects using UK university library discovery portals.
+- Referencing: APA 7th, Harvard (AU/UK), IEEE, Vancouver, Chicago
+
+### Case Study Analysis & Frameworks (https://assigmentsplus.in/services/case-study-analysis)
+Sharpen problem diagnosis, theoretical framework application, and evidence-backed recommendations across business, law, healthcare, and social-science case studies.
+- AU: Applied to ASX, NDIS, healthcare, and Australian public-policy case briefs.
+- UK: Applied to NHS, FTSE, UK retail, and public-sector management case briefs.
+- Referencing: APA 7th, Harvard (AU/UK), AGLC4, OSCOLA
+
+### Ongoing Coursework & Module Guidance (https://assigmentsplus.in/services/coursework-guidance)
+Flexible semester-long or trimester-long coaching to keep weekly reflections, discussion posts, short reports, and quizzes organised alongside part-time work.
+- AU: Designed for Australian semester/trimester calendars and international students balancing 48 hrs/fortnight work limits.
+- UK: Designed for UK autumn/spring terms, HND assignments, and Student-route learners balancing 20 hrs/week term-time shifts.
+- Referencing: APA 7th, Harvard (AU/UK), AGLC4, OSCOLA
+
+### Psychology & APA 7th Lab Reports (https://assigmentsplus.in/services/psychology-lab-reports)
+Dedicated APA 7th empirical lab-report feedback covering literature rationale, hypotheses, participants/design, SPSS/R statistical reporting, and critical discussion.
+- AU: Aligned with APAC-accredited psychology degree rubrics in Australia.
+- UK: Aligned with BPS-accredited psychology programmes across UK universities.
+- Referencing: APA 7th
+
+### Science & Environmental Lab Reports (https://assigmentsplus.in/services/science-lab-reports)
+Clear IMRaD feedback for biology, chemistry, physics, and environmental-science lab reports — focused on uncertainty, error analysis, and concise scientific prose.
+- AU: Covers Australian undergraduate and honours science rubrics with APA 7th, CSE, or Vancouver.
+- UK: Covers UK BSc/MSci laboratory reporting conventions with British English spelling and Harvard/Vancouver.
+- Referencing: APA 7th, Vancouver, Harvard, IEEE
+
+### Academic Proofreading & Language Polish (https://assigmentsplus.in/services/editing-proofreading)
+Ethical line-level proofreading preserving your authentic voice while correcting grammar, punctuation, regional English (AU/UK), academic tone, and formatting.
+- AU: Enforces strict Australian English (analyse, organisation, programme/program conventions per unit guide) and university formatting specs.
+- UK: Enforces British English (colour, analyse, centre, single vs. double quotation rules) aligned with UK university style guides.
+- Referencing: APA 7th, Harvard (AU/UK), AGLC4, OSCOLA, MHRA, IEEE
+
+### 24–48 Hour Express Draft Review (https://assigmentsplus.in/services/urgent-draft-review)
+Prioritised, fast-turnaround feedback and citation audits when a deadline is 24 to 48 hours away — focusing strictly on the highest-mark structural and referencing fixes.
+- AU: Built for late-night AEST, AEDT, and AWST Canvas/Blackboard submission windows.
+- UK: Built for GMT/BST Turnitin deadlines with rapid triage so you finish calmly and submit on time.
+- Referencing: APA 7th, AGLC4, OSCOLA, Harvard (AU/UK), IEEE
+
+## Study Guides (12)
+### AGLC4 Referencing Guide for Australian Law Students (With Examples) (https://assigmentsplus.in/guides/aglc4-referencing-guide-australia)
+Quick Answer: Under AGLC4 (Australian Guide to Legal Citation, 4th edition), legal sources are cited in footnotes ending with a full stop. Omit full stops after ‘v’ and ‘No’, italicise case names, place legislation titles and years in italics with jurisdiction in parentheses (e.g., (Cth)), and use ‘Ibid’ only when the immediately preceding footnote cites the exact same source.
+
+### OSCOLA Referencing Guide for UK Law Students (Quick Masterclass) (https://assigmentsplus.in/guides/oscola-referencing-guide-uk)
+Quick Answer: OSCOLA (Oxford University Standard for the Citation of Legal Authorities) uses numbered superscript footnotes placed after punctuation, omits full stops from abbreviations (‘v’, ‘LJ’, ‘AC’, ‘UKSC’), puts journal titles and case names appropriately formatted, and uses ‘ibid’ (lowercase, italicised? No — roman!) without a full stop except at the end of a footnote.
+
+### APA 7th Referencing Guide for Australian & UK Universities (https://assigmentsplus.in/guides/apa-7-referencing-guide-au-uk)
+Quick Answer: In APA 7th edition, use ‘et al.’ from the very first in-text citation whenever a work has three or more authors. Include up to 20 authors in the reference list, drop the publisher location for books, format DOIs as active https://doi.org/... links, and use sentence case for article and book titles.
+
+### Australian Harvard vs. UK Cite Them Right Harvard: Key Differences (https://assigmentsplus.in/guides/harvard-referencing-guide-au-uk)
+Quick Answer: Australian Harvard typically uses no comma between author and year — (Smith 2024, p. 12) — and uses ‘viewed [Date]’ for websites. UK Cite Them Right Harvard inserts a comma — (Smith, 2024, p. 12) — uses ‘Available at:’ with ‘(Accessed: [Date])’, and includes edition abbreviations like ‘5th edn.’.
+
+### Balancing Part-Time Work & University Assignments in Australia (https://assigmentsplus.in/guides/balancing-part-time-work-uni-australia)
+Quick Answer: To balance part-time work and uni assignments in Australia, reverse-plan every assessment 3 weeks out into four micro-blocks: Rubric & Sources (Week -3), Annotated Outline (Week -2), Rough Draft (Week -1), and Proofreading + Turnitin Check (72 hours before due). Protect two consistent 90-minute deep-work mornings rather than relying on late-night cramming after shifts.
+
+### Balancing Part-Time Shifts & First-Class Essays in the UK (https://assigmentsplus.in/guides/balancing-part-time-work-uni-uk)
+Quick Answer: UK students working up to 20 hours weekly in term time achieve higher marks by anchoring one 3-hour reading block, two 90-minute drafting blocks, and a Sunday 45-minute rubric check — keeping essay writing moving every week even during peak retail or hospitality shifts.
+
+### How to Write a First-Class (70%+) Critical Analysis Essay in the UK (https://assigmentsplus.in/guides/first-class-critical-analysis-essay-uk)
+Quick Answer: To earn 70%+ (First-Class) in UK universities, spend less than 25% of each body paragraph describing theory and over 75% evaluating it: compare competing scholars, interrogate methodological limitations, weigh contextual fit, and state explicitly how the evidence answers the essay question.
+
+### Nursing Reflective Writing: Gibbs & Driscoll Cycles (AU & UK) (https://assigmentsplus.in/guides/nursing-reflection-gibbs-au-uk)
+Quick Answer: In a nursing reflection using Gibbs' Reflective Cycle, keep Description under 15% of total word count and dedicate roughly 60% combined to Evaluation, Analysis (with peer-reviewed evidence), and Action Plan. Always anonymise patients, staff, and wards to meet NMBA (Australia) and NMC (UK) confidentiality standards.
+
+### MBA Business Report Structure for Working Professionals (AU & UK) (https://assigmentsplus.in/guides/mba-business-report-working-students)
+Quick Answer: High-scoring MBA business reports follow a decision-led layout: Executive Summary (10% — written last), Context & Problem Definition, External/Internal Framework Analysis (PESTLE, Porter's, VRIO), Evaluated Strategic Options, Financial/Risk Assessment, and a phased Implementation Roadmap with owners, budgets, and KPIs.
+
+### 12-Point Proofreading & Pre-Submission Checklist Before Turnitin (https://assigmentsplus.in/guides/editing-checklist-turnitin-au-uk)
+Quick Answer: Before uploading to Turnitin in Australia or the UK, run three quick sweeps: (1) Argument & Rubric (prompt answered, word count within ±10%), (2) Citations & Quotes (every in-text citation appears in the reference list and vice versa), and (3) Regional Language (consistent Australian or British English, headings, page numbers, and PDF/DOCX layout).
+
+### Dissertation Time-Management Plan for Working Students (UK & AU) (https://assigmentsplus.in/guides/dissertation-plan-working-students-uk)
+Quick Answer: Manage a 12,000–15,000 word dissertation alongside work by using a 12-week sprint plan: Weeks 1–2 Proposal & Ethics, Weeks 3–5 Literature Matrix & Draft, Weeks 6–7 Methodology & Data Prep, Weeks 8–9 Findings & Analysis, Week 10 Discussion & Conclusion, and Weeks 11–12 Proofreading, Tables & Supervisor Revision.
+
+### Academic Integrity & Ethical Study Support in Australia and the UK (https://assigmentsplus.in/guides/academic-integrity-au-uk)
+Quick Answer: Both TEQSA (Australia) and the QAA (United Kingdom) explicitly distinguish acceptable learning support — 1-on-1 tutoring, structural feedback, referencing coaching, and light proofreading — from prohibited contract cheating. You must always write, revise, and take authorship of the final work you submit.
+
+## Frequently Asked Questions
+### How does AssignmentsPlus work for Australian and UK university students?
+Choose your subject, academic level, word or slide count, deadline, and currency (AUD or GBP) in our live calculator to see an instant estimate. Then share your brief, rubric, and current draft via our secure contact form to book 1-on-1 tutoring, draft feedback, proofreading, or referencing coaching aligned with your university's conventions.
+
+### Is AssignmentsPlus ethical and compliant with academic integrity rules?
+Yes. We provide tutoring, structural feedback, proofreading, referencing checks (AGLC4, APA 7th, Australian Harvard, UK Cite Them Right Harvard, OSCOLA, MHRA), and research planning. We do not submit or complete assessed coursework on your behalf — you always remain the author.
+
+### Which referencing styles and English conventions do you cover?
+For Australia we cover AGLC4, APA 7th, Australian Harvard, Chicago, and Vancouver with Australian English spelling. For the United Kingdom we cover OSCOLA, Cite Them Right Harvard, MHRA, APA 7th, and Vancouver with British English spelling.
+
+### How is the price calculator quote calculated?
+Quotes scale transparently from base AUD per-1,000-word rates (starting at AUD $16.50 / GBP £8.58 equivalent for coursework), adjusted by academic level (High School 0.85×, Undergraduate 1.0×, Masters 1.35×, PhD 1.7×) and deadline urgency (21+ days 0.95× to 24 hours 1.6×). Presentations use a base rate of ₹120 INR per slide converted into your chosen currency, and an optional +5% referral discount is included.
+
+### Who founded AssignmentsPlus?
+AssignmentsPlus was founded by Umesh Kumar (also known as Umesh Kumar Malik), a Bhiwani-based Senior Content Writer, Business Analytics specialist, and founder of sister platforms Help With My Assignments (helpwithmyassignments.com) and Assigments Plus (assigmentsplus.in). Full credentials are published on /umesh-kumar.
+
+### Are my drafts and personal details kept confidential?
+Yes. Enquiries are transmitted securely over HTTPS and never shared with third parties, universities, or public repositories.

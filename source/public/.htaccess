@@ -1,0 +1,67 @@
+DirectoryIndex index.html index.php
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Block direct web access to Next.js source folder if present
+  RewriteRule ^source(/|$) - [F,L]
+
+  # Rewrite /api/mcp to live PHP 8.2 JSON-RPC 2.0 MCP endpoint
+  RewriteRule ^api/mcp/?$ /api/mcp.php [L,QSA]
+
+  # Content negotiation: serve /index.md to agents requesting text/markdown on /
+  RewriteCond %{REQUEST_URI} ^/$
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteCond %{HTTP_ACCEPT} !text/html [NC]
+  RewriteRule ^$ /index.md [L]
+</IfModule>
+
+# Proper MIME types for AI / agent discovery files
+<IfModule mod_mime.c>
+  AddType text/markdown .md
+  AddType text/plain .txt
+  AddType application/json .json
+  AddType application/xml .xml
+</IfModule>
+
+# Ensure .well-known/mcp/* files are served as JSON with CORS
+<FilesMatch "^(server-card\.json|mcp\.json)$">
+  <IfModule mod_headers.c>
+    Header set Content-Type "application/json; charset=utf-8"
+    Header set Access-Control-Allow-Origin "*"
+    Header set Cache-Control "public, max-age=300"
+  </IfModule>
+</FilesMatch>
+
+<FilesMatch "^(llms\.txt|llms-full\.txt|robots\.txt|index\.md|sitemap\.xml|rss\.xml)$">
+  <IfModule mod_headers.c>
+    Header set Access-Control-Allow-Origin "*"
+    Header set X-Robots-Tag "all"
+  </IfModule>
+</FilesMatch>
+
+# Agent & AI discovery Link headers on homepage
+<IfModule mod_headers.c>
+  <Files "index.html">
+    Header add Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\"; title=\"LLM Site Summary\", </llms-full.txt>; rel=\"alternate\"; type=\"text/plain\"; title=\"Full LLM Context\", </index.md>; rel=\"alternate\"; type=\"text/markdown\"; title=\"Markdown Representation\", </.well-known/mcp/server-card.json>; rel=\"service-meta\"; type=\"application/json\"; title=\"MCP Server Card\", </api/mcp>; rel=\"service\"; type=\"application/json\"; title=\"MCP Endpoint\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\", </rss.xml>; rel=\"alternate\"; type=\"application/rss+xml\"; title=\"AssignmentsPlus Study Guides RSS\""
+    Header add Vary "Accept"
+  </Files>
+
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "origin-when-cross-origin"
+</IfModule>
+
+# Cache static assets for fast Core Web Vitals
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+ErrorDocument 404 /404/index.html
