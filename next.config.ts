@@ -36,6 +36,20 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        source: "/(llms\\.txt|llms-full\\.txt|index\\.md|robots\\.txt|sitemap\\.xml|rss\\.xml|api/mcp)",
+        headers: [
+          { key: "Access-Control-Allow-Origin", value: "*" },
+          { key: "X-Robots-Tag", value: "all" },
+        ],
+      },
+      {
+        source: "/.well-known/(.*)",
+        headers: [
+          { key: "Access-Control-Allow-Origin", value: "*" },
+          { key: "Content-Type", value: "application/json; charset=utf-8" },
+        ],
+      },
+      {
         source: "/(.*)",
         headers: [
           { key: "X-Content-Type-Options", value: "nosniff" },
