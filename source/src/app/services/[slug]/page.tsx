@@ -20,7 +20,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const svc = getServiceBySlug(slug);
   if (!svc) return { title: "Service Not Found" };
-  const url = `${SITE_URL}/services/${svc.slug}`;
+  const url = `${SITE_URL}/services/${svc.slug}/`;
   return {
     title: `${svc.title} (Australia & UK)`,
     description: svc.summary,
@@ -44,7 +44,7 @@ export default async function ServiceDetailPage({
   const svc = getServiceBySlug(slug);
   if (!svc) notFound();
 
-  const url = `${SITE_URL}/services/${svc.slug}`;
+  const url = `${SITE_URL}/services/${svc.slug}/`;
   const relatedGuides = svc.relatedGuideSlugs
     .map((s) => getGuideBySlug(s))
     .filter((g): g is NonNullable<typeof g> => Boolean(g));

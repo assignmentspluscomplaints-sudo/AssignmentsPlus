@@ -4,7 +4,7 @@ import { SERVICES } from "@/data/services";
 import { SITE_URL, buildBreadcrumbJsonLd } from "@/lib/config";
 import styles from "@/components/RegionHub.module.css";
 
-const PAGE_URL = `${SITE_URL}/services`;
+const PAGE_URL = `${SITE_URL}/services/`;
 
 export const metadata: Metadata = {
   title: "All 16 Academic Support Services (Australia & UK)",

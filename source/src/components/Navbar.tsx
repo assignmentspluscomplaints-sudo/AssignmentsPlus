@@ -6,7 +6,6 @@ import { useEffect, useState } from "react";
 import styles from "./Navbar.module.css";
 
 const NAV_LINKS = [
-  { href: "/shop", label: "Shop" },
   { href: "/services", label: "Services" },
   { href: "/calculator", label: "Calculator" },
   { href: "/australia", label: "Australia" },
@@ -100,6 +99,10 @@ export default function Navbar() {
         </nav>
 
         <div className={styles.actions}>
+          <Link href="/shop" className={styles.shopBtn}>
+            <span className={styles.shopDot} aria-hidden="true" />
+            Shop
+          </Link>
           <div className={styles.regionSwitch} aria-label="Region hub switcher">
             <Link
               href="/australia"
@@ -130,6 +133,10 @@ export default function Navbar() {
       </div>
 
       <div className={`${styles.mobileDrawer} ${open ? styles.mobileDrawerOpen : ""}`}>
+        <Link href="/shop" className={styles.mobileLink}>
+          <span>Shop — 50 Packages</span>
+          <span aria-hidden="true">&rarr;</span>
+        </Link>
         {NAV_LINKS.map((item) => (
           <Link key={item.href} href={item.href} className={styles.mobileLink}>
             <span>{item.label}</span>

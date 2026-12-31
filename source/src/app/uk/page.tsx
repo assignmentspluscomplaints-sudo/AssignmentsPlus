@@ -6,7 +6,7 @@ import { SITE, SITE_URL, SISTER_SITES, buildBreadcrumbJsonLd } from "@/lib/confi
 import { STUDY_GUIDES } from "@/data/guides";
 import styles from "@/components/RegionHub.module.css";
 
-const PAGE_URL = `${SITE_URL}/uk`;
+const PAGE_URL = `${SITE_URL}/uk/`;
 
 export const metadata: Metadata = {
   title: {
@@ -28,8 +28,8 @@ export const metadata: Metadata = {
     canonical: PAGE_URL,
     languages: {
       "en-GB": PAGE_URL,
-      "en-AU": `${SITE_URL}/australia`,
-      "x-default": SITE_URL,
+      "en-AU": `${SITE_URL}/australia/`,
+      "x-default": `${SITE_URL}/`,
     },
   },
   openGraph: {

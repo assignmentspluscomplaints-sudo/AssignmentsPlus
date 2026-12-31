@@ -19,7 +19,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const g = getGuideBySlug(slug);
   if (!g) return { title: "Guide Not Found" };
-  const url = `${SITE_URL}/guides/${g.slug}`;
+  const url = `${SITE_URL}/guides/${g.slug}/`;
   return {
     title: g.metaTitle,
     description: g.excerpt,
@@ -47,7 +47,7 @@ export default async function GuideDetailPage({
   const g = getGuideBySlug(slug);
   if (!g) notFound();
 
-  const url = `${SITE_URL}/guides/${g.slug}`;
+  const url = `${SITE_URL}/guides/${g.slug}/`;
   const svc = getServiceBySlug(g.relatedServiceSlug);
 
   const jsonLd = {

@@ -5,7 +5,7 @@ import ContactForm from "@/components/ContactForm";
 import { SITE, SITE_URL, buildBreadcrumbJsonLd } from "@/lib/config";
 import styles from "@/components/RegionHub.module.css";
 
-const PAGE_URL = `${SITE_URL}/contact`;
+const PAGE_URL = `${SITE_URL}/contact/`;
 
 export const metadata: Metadata = {
   title: "Contact & Book Ethical Academic Support (AU & UK)",

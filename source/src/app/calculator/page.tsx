@@ -5,7 +5,7 @@ import { ASSIGNMENT_TYPE_OPTIONS, PRICING_CONFIG } from "@/lib/pricing";
 import { SITE_URL, buildBreadcrumbJsonLd } from "@/lib/config";
 import styles from "@/components/RegionHub.module.css";
 
-const PAGE_URL = `${SITE_URL}/calculator`;
+const PAGE_URL = `${SITE_URL}/calculator/`;
 
 export const metadata: Metadata = {
   title: "Assignment Price Calculator (AUD & GBP) | Live Estimate Studio",

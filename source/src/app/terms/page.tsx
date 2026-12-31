@@ -6,7 +6,7 @@ import styles from "@/components/RegionHub.module.css";
 export const metadata: Metadata = {
   title: "Terms of Service & Academic Integrity",
   description: "Terms of use and ethical academic support boundaries for AssignmentsPlus.",
-  alternates: { canonical: `${SITE_URL}/terms` },
+  alternates: { canonical: `${SITE_URL}/terms/` },
 };
 
 export default function TermsPage() {

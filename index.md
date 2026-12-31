@@ -5,7 +5,7 @@
 - **Australia Hub:** https://assigmentsplus.in/australia (AUD, AGLC4, APA 7th, Australian Harvard)
 - **UK Hub:** https://assigmentsplus.in/uk (GBP, OSCOLA, Cite Them Right Harvard, MHRA)
 - **Calculator:** https://assigmentsplus.in/calculator
-- **Founder:** [Umesh Kumar](https://assigmentsplus.in/umesh-kumar)
+- **Founder:** [Umesh Kumar](https://assigmentsplus.in/umesh-kumar/)
 - **Guides:** https://assigmentsplus.in/guides
 - **Contact:** https://assigmentsplus.in/contact
 

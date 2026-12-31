@@ -5,7 +5,7 @@ import { SITE_URL, buildBreadcrumbJsonLd } from "@/lib/config";
 import GuidesFilter from "@/components/GuidesFilter";
 import styles from "@/components/RegionHub.module.css";
 
-const PAGE_URL = `${SITE_URL}/guides`;
+const PAGE_URL = `${SITE_URL}/guides/`;
 
 export const metadata: Metadata = {
   title: "AU & UK Study Guides, Referencing & Academic Writing Library",

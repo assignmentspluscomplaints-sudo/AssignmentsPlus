@@ -69,11 +69,11 @@ export const metadata: Metadata = {
   creator: "Umesh Kumar",
   publisher: SITE.name,
   alternates: {
-    canonical: SITE_URL,
+    canonical: `${SITE_URL}/`,
     languages: {
-      "en-AU": `${SITE_URL}/australia`,
-      "en-GB": `${SITE_URL}/uk`,
-      "x-default": SITE_URL,
+      "en-AU": `${SITE_URL}/australia/`,
+      "en-GB": `${SITE_URL}/uk/`,
+      "x-default": `${SITE_URL}/`,
     },
     types: {
       "application/rss+xml": `${SITE_URL}/rss.xml`,

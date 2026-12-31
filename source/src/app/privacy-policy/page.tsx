@@ -6,7 +6,7 @@ import styles from "@/components/RegionHub.module.css";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description: "How AssignmentsPlus collects, protects, and deletes student enquiry data.",
-  alternates: { canonical: `${SITE_URL}/privacy-policy` },
+  alternates: { canonical: `${SITE_URL}/privacy-policy/` },
 };
 
 export default function PrivacyPolicyPage() {

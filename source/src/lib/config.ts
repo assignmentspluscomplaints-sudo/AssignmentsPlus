@@ -28,8 +28,8 @@ export const FOUNDER = {
   region: "Haryana",
   country: "IN",
   linkedinUrl: "https://www.linkedin.com/in/umeshkumarmalik/",
-  profilePath: "/umesh-kumar",
-  profileUrl: `${SITE_URL}/umesh-kumar`,
+  profilePath: "/umesh-kumar/",
+  profileUrl: `${SITE_URL}/umesh-kumar/`,
   imagePath: "/images/umesh-kumar-founder.webp",
   imageUrl: `${SITE_URL}/images/umesh-kumar-founder.webp`,
   shortBio:
@@ -194,25 +194,45 @@ export function buildOrganizationJsonLd() {
         "@type": "Organization",
         "@id": `${SITE_URL}/#organization`,
         name: SITE.name,
-        alternateName: ["Assignments Plus", "AssignmentsPlus AU & UK"],
+        alternateName: ["Assignments Plus", "Assigments Plus", "AssignmentsPlus AU & UK"],
         legalName: SITE.legalName,
-        url: SITE_URL,
+        url: `${SITE_URL}/`,
         logo: {
           "@type": "ImageObject",
           "@id": `${SITE_URL}/#logo`,
           url: SITE.logoUrl,
           contentUrl: SITE.logoUrl,
-          width: 64,
-          height: 64,
+          width: 212,
+          height: 215,
           caption: SITE.name,
         },
+        image: `${SITE_URL}/images/blog/campus.webp`,
         description: SITE.description,
+        slogan: SITE.tagline,
         foundingDate: SITE.foundingDate,
         founder: {
-          "@id": `${SITE_URL}/umesh-kumar#person`,
+          "@id": `${SITE_URL}/umesh-kumar/#person`,
         },
         email: SITE.email,
         telephone: SITE.phone,
+        knowsLanguage: ["English"],
+        knowsAbout: [
+          "Academic Tutoring",
+          "Essay Proofreading & Draft Feedback",
+          "AGLC4 Referencing",
+          "OSCOLA Referencing",
+          "APA 7th Referencing",
+          "Harvard Referencing",
+          "Dissertation Coaching",
+          "Business Analytics & Power BI",
+        ],
+        publishingPrinciples: `${SITE_URL}/about/`,
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: FOUNDER.locality,
+          addressRegion: FOUNDER.region,
+          addressCountry: FOUNDER.country,
+        },
         areaServed: [
           { "@type": "Country", name: "Australia" },
           { "@type": "Country", name: "United Kingdom" },
@@ -225,6 +245,7 @@ export function buildOrganizationJsonLd() {
             telephone: SITE.phone,
             availableLanguage: ["English"],
             areaServed: ["AU", "GB"],
+            url: `${SITE_URL}/contact/`,
             hoursAvailable: {
               "@type": "OpeningHoursSpecification",
               dayOfWeek: [
@@ -244,11 +265,60 @@ export function buildOrganizationJsonLd() {
         sameAs: [...SITE.sameAs],
       },
       {
+        "@type": ["LocalBusiness", "ProfessionalService"],
+        "@id": `${SITE_URL}/#localbusiness`,
+        name: SITE.name,
+        url: `${SITE_URL}/`,
+        logo: SITE.logoUrl,
+        image: `${SITE_URL}/images/blog/campus.webp`,
+        description: SITE.description,
+        priceRange: "$$",
+        currenciesAccepted: "AUD, GBP, NZD, USD, CAD, INR",
+        paymentAccepted: "Bank Transfer, Card, UPI",
+        telephone: SITE.phone,
+        email: SITE.email,
+        parentOrganization: { "@id": `${SITE_URL}/#organization` },
+        founder: { "@id": `${SITE_URL}/umesh-kumar/#person` },
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: FOUNDER.locality,
+          addressRegion: FOUNDER.region,
+          addressCountry: FOUNDER.country,
+        },
+        openingHoursSpecification: [
+          {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday",
+            ],
+            opens: "00:00",
+            closes: "23:59",
+          },
+        ],
+        areaServed: [
+          { "@type": "Country", name: "Australia" },
+          { "@type": "Country", name: "United Kingdom" },
+        ],
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Academic Support & Presentation Coaching Packages",
+          url: `${SITE_URL}/shop/`,
+          numberOfItems: 50,
+        },
+        sameAs: [...SITE.sameAs],
+      },
+      {
         "@type": "Person",
-        "@id": `${SITE_URL}/umesh-kumar#person`,
+        "@id": `${SITE_URL}/umesh-kumar/#person`,
         name: FOUNDER.name,
         alternateName: [FOUNDER.alternateName],
-        url: FOUNDER.profileUrl,
+        url: `${SITE_URL}/umesh-kumar/`,
         image: FOUNDER.imageUrl,
         jobTitle: FOUNDER.role,
         sameAs: [...FOUNDER.sameAs],
@@ -256,7 +326,7 @@ export function buildOrganizationJsonLd() {
       {
         "@type": "WebSite",
         "@id": `${SITE_URL}/#website`,
-        url: SITE_URL,
+        url: `${SITE_URL}/`,
         name: SITE.name,
         description: SITE.description,
         inLanguage: "en",
@@ -265,7 +335,7 @@ export function buildOrganizationJsonLd() {
           "@type": "SearchAction",
           target: {
             "@type": "EntryPoint",
-            urlTemplate: `${SITE_URL}/guides?q={search_term_string}`,
+            urlTemplate: `${SITE_URL}/guides/?q={search_term_string}`,
           },
           "query-input": "required name=search_term_string",
         },
@@ -278,17 +348,21 @@ export function buildBreadcrumbJsonLd(
   items: { name: string; path: string }[],
   idSuffix = ""
 ) {
+  const norm = (p: string) => {
+    if (!p || p === "/") return `${SITE_URL}/`;
+    const clean = p.startsWith("/") ? p : `/${p}`;
+    return `${SITE_URL}${clean.endsWith("/") ? clean : `${clean}/`}`;
+  };
   const lastPath = items[items.length - 1]?.path || "/";
-  const fullLast = `${SITE_URL}${lastPath === "/" ? "" : lastPath}`;
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    "@id": `${fullLast}#breadcrumb${idSuffix}`,
+    "@id": `${norm(lastPath)}#breadcrumb${idSuffix}`,
     itemListElement: items.map((item, idx) => ({
       "@type": "ListItem",
       position: idx + 1,
       name: item.name,
-      item: `${SITE_URL}${item.path === "/" ? "" : item.path}`,
+      item: norm(item.path),
     })),
   };
 }

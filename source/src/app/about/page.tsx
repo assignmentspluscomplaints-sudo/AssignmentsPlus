@@ -3,7 +3,7 @@ import Link from "next/link";
 import { FOUNDER, SITE, SITE_URL, SISTER_SITES, buildBreadcrumbJsonLd } from "@/lib/config";
 import styles from "@/components/RegionHub.module.css";
 
-const PAGE_URL = `${SITE_URL}/about`;
+const PAGE_URL = `${SITE_URL}/about/`;
 
 export const metadata: Metadata = {
   title: "About AssignmentsPlus | Ethical Academic Support & Sister Network",

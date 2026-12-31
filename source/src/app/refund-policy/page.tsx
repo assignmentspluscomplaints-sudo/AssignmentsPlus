@@ -6,7 +6,7 @@ import styles from "@/components/RegionHub.module.css";
 export const metadata: Metadata = {
   title: "Refund & Revision Policy",
   description: "Clear revision, cancellation, and refund terms for AssignmentsPlus bookings.",
-  alternates: { canonical: `${SITE_URL}/refund-policy` },
+  alternates: { canonical: `${SITE_URL}/refund-policy/` },
 };
 
 export default function RefundPolicyPage() {
