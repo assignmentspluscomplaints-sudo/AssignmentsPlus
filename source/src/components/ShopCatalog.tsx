@@ -95,9 +95,12 @@ export default function ShopCatalog({ products }: { products: ShoppingProduct[] 
             border: "1px solid var(--rule-strong)",
             background: "#fff",
             borderRadius: 999,
-            padding: "0.55rem 1.05rem",
-            fontSize: "0.88rem",
-            minWidth: 260,
+            padding: "0.62rem 1.05rem",
+            fontSize: "0.92rem",
+            width: "100%",
+            flex: "1 1 220px",
+            maxWidth: 380,
+            minWidth: 0,
             color: "var(--ink)",
           }}
         />
@@ -123,7 +126,8 @@ export default function ShopCatalog({ products }: { products: ShoppingProduct[] 
               background: category === cat ? "var(--brand)" : "#fff",
               color: category === cat ? "#fff" : "var(--ink)",
               borderRadius: 999,
-              padding: "0.42rem 0.9rem",
+              padding: "0.48rem 0.9rem",
+              minHeight: 38,
               fontFamily: "var(--font-mono)",
               fontSize: "0.72rem",
               fontWeight: 600,
@@ -150,7 +154,7 @@ export default function ShopCatalog({ products }: { products: ShoppingProduct[] 
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fill, minmax(290px, 1fr))",
+          gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 270px), 1fr))",
           gap: "1.1rem",
         }}
       >
@@ -273,14 +277,16 @@ export default function ShopCatalog({ products }: { products: ShoppingProduct[] 
                 <div
                   style={{
                     display: "flex",
+                    flexWrap: "wrap",
                     alignItems: "baseline",
                     justifyContent: "space-between",
+                    gap: "0.4rem 0.6rem",
                     paddingTop: "0.8rem",
                     marginTop: "0.4rem",
                     borderTop: "1px solid var(--rule)",
                   }}
                 >
-                  <div style={{ display: "flex", alignItems: "baseline", gap: "0.45rem" }}>
+                  <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "0.4rem" }}>
                     <span style={{ fontSize: "1.32rem", fontWeight: 800, color: "var(--ink)" }}>
                       {sym}
                       {price.toFixed(2)}

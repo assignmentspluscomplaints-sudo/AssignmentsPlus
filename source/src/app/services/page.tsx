@@ -9,8 +9,39 @@ const PAGE_URL = `${SITE_URL}/services/`;
 export const metadata: Metadata = {
   title: "All 16 Academic Support Services (Australia & UK)",
   description:
-    "Explore 16 ethical academic support desks at AssignmentsPlus — law (AGLC4/OSCOLA), nursing, MBA, finance, programming, engineering, dissertations, proofreading & express reviews.",
+    "16 ethical AU & UK academic support desks: assignment help, essay feedback, coursework, AGLC4/OSCOLA law, nursing, MBA, dissertations & proofreading.",
+  keywords: [
+    "assignment help Australia",
+    "assignment help UK",
+    "essay feedback service",
+    "coursework help UK",
+    "academic proofreading Australia UK",
+    "dissertation coaching UK",
+    "law AGLC4 OSCOLA support",
+    "nursing reflective essay feedback",
+  ],
   alternates: { canonical: PAGE_URL },
+  openGraph: {
+    title: "16 Academic Support Services (Australia & UK) | AssignmentsPlus",
+    description:
+      "Ethical 1-on-1 tutoring, draft feedback, proofreading & referencing audits in AUD and GBP.",
+    url: PAGE_URL,
+    type: "website",
+    images: [
+      {
+        url: `${SITE_URL}/images/blog/campus.webp`,
+        width: 1200,
+        height: 630,
+        alt: "AssignmentsPlus 16 Academic Support Services",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "16 Academic Support Services | AssignmentsPlus",
+    description: "Ethical tutoring, feedback & proofreading across 16 university disciplines (AU & UK).",
+    images: [`${SITE_URL}/images/blog/campus.webp`],
+  },
 };
 
 export default function ServicesIndexPage() {

@@ -38,9 +38,9 @@ export async function GET() {
     ...FOUNDER.experience.map((ex) => `- Role: ${ex.role}, ${ex.org} (${ex.period})`),
     ``,
     `## Services (${SERVICES.length})`,
-    ...SERVICES.map((s) => `### ${s.title} (${SITE_URL}/services/${s.slug})\n${s.summary}\n- AU: ${s.auFocus}\n- UK: ${s.ukFocus}\n- Referencing: ${s.referencing.join(", ")}\n`),
+    ...SERVICES.map((s) => `### ${s.title} (${SITE_URL}/services/${s.slug}/)\n${s.summary}\n- AU: ${s.auFocus}\n- UK: ${s.ukFocus}\n- Referencing: ${s.referencing.join(", ")}\n`),
     `## Study Guides (${STUDY_GUIDES.length})`,
-    ...STUDY_GUIDES.map((g) => `### ${g.title} (${SITE_URL}/guides/${g.slug})\nQuick Answer: ${g.quickAnswer}\n`),
+    ...STUDY_GUIDES.map((g) => `### ${g.title} (${SITE_URL}/guides/${g.slug}/)\nQuick Answer: ${g.quickAnswer}\n`),
     `## Frequently Asked Questions`,
     ...HOME_FAQS.map((f) => `### ${f.q}\n${f.a}\n`),
   ];

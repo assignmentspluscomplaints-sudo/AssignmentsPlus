@@ -67,7 +67,7 @@ export default function HtmlSitemapPage() {
           </p>
 
           <div style={{ display: "flex", flexWrap: "wrap", gap: "0.6rem" }}>
-            <a href="/sitemap.xml" className="btnPrimary">sitemap.xml (92 URLs)</a>
+            <a href="/sitemap.xml" className="btnPrimary">sitemap.xml ({totalPages} URLs)</a>
             <a href="/sitemap-images.xml" className="btnOutline">sitemap-images.xml</a>
             <a href="/google-shopping.xml" className="btnOutline">google-shopping.xml (AU)</a>
             <a href="/google-shopping-uk.xml" className="btnOutline">google-shopping-uk.xml (UK)</a>
@@ -111,7 +111,7 @@ export default function HtmlSitemapPage() {
           <div className={styles.card}>
             <span className={styles.cardTag}>Study Guides ({STUDY_GUIDES.length})</span>
             <h2 className={styles.cardTitle}>Authored AU &amp; UK Guides (by Umesh Kumar)</h2>
-            <ul style={{ margin: "0.75rem 0 0", paddingLeft: "1.15rem", display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: "0.5rem 1.5rem", fontSize: "0.92rem" }}>
+            <ul style={{ margin: "0.75rem 0 0", paddingLeft: "1.15rem", display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 260px), 1fr))", gap: "0.5rem 1.5rem", fontSize: "0.92rem" }}>
               {STUDY_GUIDES.map((g) => (
                 <li key={g.slug}>
                   <Link href={`/guides/${g.slug}/`} style={{ textDecoration: "underline", textDecorationColor: "var(--brand)", textUnderlineOffset: "3px" }}>

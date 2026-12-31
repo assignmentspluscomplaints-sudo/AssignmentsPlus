@@ -28,12 +28,13 @@
 }
 
 .sectionTitle {
-  font-size: clamp(2rem, 4.1vw, 3.25rem);
-  letter-spacing: -0.038em;
-  line-height: 1.06;
+  font-size: clamp(1.65rem, 4.1vw, 3.25rem);
+  letter-spacing: -0.032em;
+  line-height: 1.12;
   margin: 0.65rem 0 0.85rem;
   font-weight: 700;
   color: var(--ink);
+  overflow-wrap: break-word;
 }
 
 .sectionDesc {
@@ -45,7 +46,7 @@
 /* Bento 3D Tilt Cards */
 .bento {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
 }
 
@@ -53,12 +54,13 @@
   background: rgba(255, 255, 255, 0.92);
   border: 1px solid var(--rule);
   border-radius: var(--r-md);
-  padding: 1.6rem;
+  padding: clamp(1.2rem, 2.5vw, 1.6rem);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 1.1rem;
   backdrop-filter: blur(8px);
+  min-width: 0;
 }
 
 .bentoWide {
@@ -79,8 +81,9 @@
 }
 
 .bentoTitle {
-  font-size: 1.32rem;
+  font-size: clamp(1.16rem, 2vw, 1.32rem);
   letter-spacing: -0.025em;
+  line-height: 1.24;
   margin: 0.42rem 0 0.52rem;
   color: var(--ink);
   position: relative;
@@ -97,8 +100,10 @@
 
 .bentoFoot {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: 0.4rem 0.75rem;
   font-family: var(--font-mono);
   font-size: 0.74rem;
   padding-top: 0.85rem;
@@ -111,7 +116,7 @@
 /* Founder Spotlight */
 .founderCard {
   display: grid;
-  grid-template-columns: 0.7fr 1.3fr;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
   gap: clamp(1.75rem, 4vw, 3.5rem);
   align-items: center;
   background: rgba(255, 255, 255, 0.94);
@@ -140,7 +145,7 @@
 /* Guides */
 .guidesGrid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.15rem;
 }
 
@@ -151,6 +156,7 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .guideThumb {

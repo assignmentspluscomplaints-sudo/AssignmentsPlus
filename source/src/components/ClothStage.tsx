@@ -60,7 +60,8 @@ export default function ClothStage() {
     let time = 0;
 
     const buildGrid = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const isMobile = window.innerWidth < 640;
+      const dpr = isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 2);
       width = window.innerWidth;
       height = window.innerHeight;
       canvas.width = Math.floor(width * dpr);
@@ -69,7 +70,7 @@ export default function ClothStage() {
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      spacing = width < 640 ? 58 : 52;
+      spacing = isMobile ? 84 : 52;
       cols = Math.ceil(width / spacing) + 3;
       rows = Math.ceil(height / spacing) + 3;
       nodes = [];
@@ -86,6 +87,7 @@ export default function ClothStage() {
     };
 
     const onMove = (e: PointerEvent) => {
+      if (e.pointerType === "touch") return;
       if (!pointer.active) {
         pointer.px = e.clientX;
         pointer.py = e.clientY;
@@ -131,6 +133,10 @@ export default function ClothStage() {
     const influenceRadius = 185;
 
     const tick = () => {
+      if (document.hidden) {
+        rafId = requestAnimationFrame(tick);
+        return;
+      }
       time += 0.018;
 
       if (pointer.active) {

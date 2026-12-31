@@ -7,12 +7,12 @@ export async function GET() {
 
 > ${SITE.description}
 
-- **Australia Hub:** ${SITE_URL}/australia (AUD, AGLC4, APA 7th, Australian Harvard)
-- **UK Hub:** ${SITE_URL}/uk (GBP, OSCOLA, Cite Them Right Harvard, MHRA)
-- **Calculator:** ${SITE_URL}/calculator
+- **Australia Hub:** ${SITE_URL}/australia/ (AUD, HD rubrics, AGLC4, APA 7th, Australian Harvard)
+- **UK Hub:** ${SITE_URL}/uk/ (GBP, First-Class/2:1, OSCOLA, Cite Them Right Harvard, MHRA)
+- **Calculator:** ${SITE_URL}/calculator/
 - **Founder:** [${FOUNDER.name}](${FOUNDER.profileUrl})
-- **Guides:** ${SITE_URL}/guides
-- **Contact:** ${SITE_URL}/contact
+- **Guides:** ${SITE_URL}/guides/
+- **Contact:** ${SITE_URL}/contact/
 
 ## Frequently Asked Questions
 

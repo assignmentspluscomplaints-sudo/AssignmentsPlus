@@ -8,9 +8,16 @@ import styles from "@/components/RegionHub.module.css";
 const PAGE_URL = `${SITE_URL}/shop/`;
 
 export const metadata: Metadata = {
-  title: "Academic Support Shop — 50 Fixed Packages (PPTX, Essays, Law, Nursing, MBA)",
+  title: "Shop — 50 Fixed Coaching Packages",
   description:
-    "Browse 50 transparent, calculator-priced ethical academic support packages in AUD and GBP — including 5 to 30 slide PPTX presentation coaching (₹120/slide base), essays, AGLC4/OSCOLA law, nursing, MBA, programming & dissertations.",
+    "50 calculator-priced ethical academic support packages in AUD & GBP: PPTX coaching, undergraduate essays, AGLC4/OSCOLA law, nursing, MBA & dissertations.",
+  keywords: [
+    "assignment feedback packages Australia",
+    "essay proofreading price UK",
+    "PPTX presentation coaching",
+    "dissertation chapter review GBP",
+    "AGLC4 law essay review AUD",
+  ],
   alternates: { canonical: PAGE_URL },
   openGraph: {
     title: "AssignmentsPlus Shop — 50 Calculator-Priced Packages (AUD & GBP)",
@@ -18,6 +25,20 @@ export const metadata: Metadata = {
       "50 transparent academic tutoring, PPTX coaching, essay feedback & dissertation review packages synced directly with our live calculator.",
     url: PAGE_URL,
     type: "website",
+    images: [
+      {
+        url: `${SITE_URL}/images/blog/campus.webp`,
+        width: 1200,
+        height: 630,
+        alt: "AssignmentsPlus Shop — 50 Fixed-Price Coaching Packages",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "AssignmentsPlus Shop — 50 Coaching Packages (AUD & GBP)",
+    description: "Fixed-price PPTX, essay feedback, proofreading & dissertation review packages.",
+    images: [`${SITE_URL}/images/blog/campus.webp`],
   },
 };
 

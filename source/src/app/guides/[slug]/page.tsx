@@ -108,7 +108,7 @@ export default async function GuideDetailPage({
             <span className="eyebrowDot" />
             {g.region} · {g.category} · {g.readTime}
           </span>
-          <h1 className={styles.title} style={{ maxWidth: "22ch", fontSize: "clamp(2.1rem, 4.6vw, 3.6rem)" }}>
+          <h1 className={styles.title} style={{ maxWidth: "22ch", fontSize: "clamp(1.65rem, 4.6vw, 3.6rem)", lineHeight: 1.14 }}>
             {g.title}
           </h1>
           <p style={{ fontFamily: "var(--font-mono)", fontSize: "0.76rem", color: "var(--muted)", margin: "0 0 1.4rem" }}>
@@ -124,7 +124,7 @@ export default async function GuideDetailPage({
               background: "rgba(255, 121, 0, 0.06)",
               color: "var(--ink)",
               borderRadius: "var(--r-md)",
-              padding: "1.35rem 1.5rem",
+              padding: "clamp(1.05rem, 2.5vw, 1.35rem) clamp(1.1rem, 2.8vw, 1.5rem)",
               border: "1px solid rgba(255, 121, 0, 0.25)",
               borderLeft: "4px solid var(--brand)",
             }}
@@ -132,7 +132,7 @@ export default async function GuideDetailPage({
             <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.68rem", letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--vermilion)", fontWeight: 700, display: "block", marginBottom: "0.4rem" }}>
               Quick Answer Summary
             </span>
-            <p style={{ margin: 0, fontSize: "0.98rem", lineHeight: 1.65 }}>
+            <p style={{ margin: 0, fontSize: "0.96rem", lineHeight: 1.65 }}>
               {g.quickAnswer}
             </p>
           </div>

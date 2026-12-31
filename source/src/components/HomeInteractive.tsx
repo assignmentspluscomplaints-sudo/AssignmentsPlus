@@ -69,11 +69,18 @@ export function KineticHero() {
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const isCoarse = window.matchMedia("(pointer: coarse)").matches;
     let rafId = 0;
     let tx = 0;
     let ty = 0;
     let curX = 0;
     let curY = 0;
+
+    const resetLines = () => {
+      if (l1Ref.current) l1Ref.current.style.transform = "";
+      if (l2Ref.current) l2Ref.current.style.transform = "";
+      if (l3Ref.current) l3Ref.current.style.transform = "";
+    };
 
     const onMove = (e: PointerEvent) => {
       tx = (e.clientX / window.innerWidth - 0.5) * 2;
@@ -82,22 +89,33 @@ export function KineticHero() {
 
     const tick = () => {
       const sy = window.scrollY;
+      const mobileLayout = isCoarse || window.innerWidth <= 960;
       curX += (tx - curX) * 0.08;
       curY += (ty - curY) * 0.08;
 
       if (crossRef.current) {
-        const rot = sy * 0.22 + curX * 16;
-        const scale = Math.max(0.65, 1 + sy * 0.0005);
-        crossRef.current.style.transform = `translate3d(${curX * 26}px, calc(-50% + ${sy * 0.18 + curY * 22}px), 0) rotate(${rot.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+        if (mobileLayout) {
+          const rot = sy * 0.08;
+          crossRef.current.style.transform = `translate3d(0, -50%, 0) rotate(${rot.toFixed(1)}deg)`;
+        } else {
+          const rot = sy * 0.22 + curX * 16;
+          const scale = Math.max(0.65, 1 + sy * 0.0005);
+          crossRef.current.style.transform = `translate3d(${curX * 26}px, calc(-50% + ${sy * 0.18 + curY * 22}px), 0) rotate(${rot.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+        }
       }
-      if (l1Ref.current) {
-        l1Ref.current.style.transform = `translate3d(${(-sy * 0.18).toFixed(1)}px, 0, 0)`;
-      }
-      if (l2Ref.current) {
-        l2Ref.current.style.transform = `translate3d(${(sy * 0.22).toFixed(1)}px, 0, 0)`;
-      }
-      if (l3Ref.current) {
-        l3Ref.current.style.transform = `translate3d(${(-sy * 0.1).toFixed(1)}px, 0, 0)`;
+
+      if (mobileLayout) {
+        resetLines();
+      } else {
+        if (l1Ref.current) {
+          l1Ref.current.style.transform = `translate3d(${(-sy * 0.14).toFixed(1)}px, 0, 0)`;
+        }
+        if (l2Ref.current) {
+          l2Ref.current.style.transform = `translate3d(${(sy * 0.16).toFixed(1)}px, 0, 0)`;
+        }
+        if (l3Ref.current) {
+          l3Ref.current.style.transform = `translate3d(${(-sy * 0.08).toFixed(1)}px, 0, 0)`;
+        }
       }
 
       rafId = requestAnimationFrame(tick);
@@ -108,6 +126,7 @@ export function KineticHero() {
     return () => {
       cancelAnimationFrame(rafId);
       window.removeEventListener("pointermove", onMove);
+      resetLines();
     };
   }, []);
 
@@ -124,7 +143,12 @@ export function KineticHero() {
       <div className={`container ${styles.heroInner}`}>
         <div className={styles.livePill}>
           <span className={styles.livePulse} aria-hidden="true" />
-          Move cursor to ripple cloth &middot; Click anywhere for shockwave
+          <span className={styles.livePillDesktop}>
+            Move cursor to ripple cloth &middot; Click anywhere for shockwave
+          </span>
+          <span className={styles.livePillMobile}>
+            AU &amp; UK Undergraduate Desks Open 24/7
+          </span>
         </div>
 
         <h1 className={styles.splitTitle}>
@@ -134,16 +158,17 @@ export function KineticHero() {
           <span ref={l2Ref} className={`${styles.splitLine} ${styles.splitOrange}`}>
             + Elevated.
           </span>
-          <span ref={l3Ref} className={`${styles.splitLine} serifItalic`} style={{ fontSize: "0.7em", fontWeight: 400, color: "rgba(14,14,17,0.72)" }}>
+          <span ref={l3Ref} className={`${styles.splitLine} ${styles.splitSubLine} serifItalic`}>
             Australia &amp; UK Studio.
           </span>
         </h1>
 
         <p className={styles.heroDesc}>
-          Ethical 1-on-1 tutoring, structural draft feedback, proofreading, and
+          Ethical 1-on-1 tutoring, essay &amp; coursework feedback, proofreading, and
           citation audits across <strong>AGLC4, OSCOLA, APA 7th</strong> and{" "}
-          <strong>Harvard</strong> — built specifically for Australian (AUD) and
-          United Kingdom (GBP) university students. You always keep authorship.
+          <strong>Harvard</strong> — built for Australian (High Distinction / AUD) and
+          UK (First-Class &amp; 2:1 / GBP) undergraduate and postgraduate students.
+          You always keep authorship.
         </p>
 
         <div className={styles.heroCtas}>
@@ -202,6 +227,12 @@ export function DualMarquee() {
     let rafId = 0;
 
     const tick = () => {
+      if (window.innerWidth <= 768) {
+        if (wrapRef.current) wrapRef.current.style.transform = "";
+        lastY = window.scrollY;
+        rafId = requestAnimationFrame(tick);
+        return;
+      }
       const y = window.scrollY;
       const vel = y - lastY;
       lastY = y;
@@ -256,6 +287,10 @@ export function ScrollScaleStage({ children }: { children: React.ReactNode }) {
     const update = () => {
       const el = ref.current;
       if (!el) return;
+      if (window.innerWidth <= 768) {
+        el.style.transform = "";
+        return;
+      }
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight;
       const progress = Math.min(1, Math.max(0, (vh - rect.top) / (vh * 0.72)));

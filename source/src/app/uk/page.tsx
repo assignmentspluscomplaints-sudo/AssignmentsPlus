@@ -10,17 +10,24 @@ const PAGE_URL = `${SITE_URL}/uk/`;
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Assignment Help & Academic Support UK | AssignmentsPlus",
+    absolute: "Assignment Help UK — Coursework & Essays | AssignmentsPlus",
   },
   description:
-    "Ethical university assignment support, 1-on-1 tutoring, draft feedback, British English proofreading, and OSCOLA / Cite Them Right Harvard / MHRA referencing across London, Manchester, Birmingham, Leeds & Edinburgh. Live GBP calculator.",
+    "Ethical UK undergraduate assignment help, First-Class & 2:1 essay feedback, coursework tutoring & OSCOLA / Harvard proofreading. Live GBP quotes.",
   keywords: [
     "assignment help UK",
+    "undergraduate assignment help UK",
+    "coursework help UK",
+    "essay feedback UK",
+    "2:1 to First-Class essay feedback",
+    "academic proofreading UK",
     "academic writing support UK",
     "OSCOLA referencing help UK",
     "Cite Them Right Harvard guide",
     "dissertation coaching UK",
+    "dissertation proofreading UK",
     "essay feedback London Manchester",
+    "nursing NMC reflection UK",
     "HND coursework support UK",
     "QAA ethical study support",
   ],
@@ -33,12 +40,27 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Assignment Help & Academic Support UK | AssignmentsPlus",
+    title: "Assignment Help UK — Coursework, Essay & Dissertation Help | AssignmentsPlus",
     description:
-      "GBP pricing calculator, OSCOLA/Cite Them Right Harvard/MHRA coaching, and GMT/BST support for British university students.",
+      "Live GBP calculator, First-Class (70%+) & 2:1 rubric coaching, OSCOLA/Cite Them Right Harvard/MHRA checks, and GMT/BST support for British undergraduates.",
     url: PAGE_URL,
     locale: "en_GB",
     type: "website",
+    images: [
+      {
+        url: `${SITE_URL}/images/blog/campus.webp`,
+        width: 1200,
+        height: 630,
+        alt: "AssignmentsPlus UK — Undergraduate coursework, essay feedback and dissertation coaching",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Assignment Help UK | AssignmentsPlus",
+    description:
+      "Ethical UK undergraduate coursework feedback, British English proofreading & OSCOLA / CTR Harvard coaching in GBP.",
+    images: [`${SITE_URL}/images/blog/campus.webp`],
   },
   other: {
     "geo.region": "GB",
@@ -52,6 +74,10 @@ const UK_FAQS = [
     a: "Yes. We audit OSCOLA (UK law), Cite Them Right Harvard, MHRA (humanities), APA 7th, and Vancouver — enforcing consistent British English spelling and punctuation.",
   },
   {
+    q: "How can I move a UK undergraduate essay or dissertation from a 2:1 (60–69%) to a First-Class (70%+)?",
+    a: "UK examiners separate a 2:1 from a First-Class mark by consistent critical evaluation, original thematic synthesis, nuanced counter-arguments, primary or peer-reviewed depth, and clean referencing. Our margin feedback flags descriptive sections and shows exactly how to elevate your argument in your own voice.",
+  },
+  {
     q: "How does AssignmentsPlus align with QAA academic integrity standards?",
     a: "We provide tutoring, structural feedback, proofreading, and referencing coaching only. We do not write or submit assessed coursework for you — you remain the sole author.",
   },
@@ -62,6 +88,33 @@ const UK_FAQS = [
   {
     q: "Do you support Russell Group, Post-92, and HND programmes?",
     a: "Yes — covering undergraduate (2:1/First-Class descriptors), HND, Masters dissertations, and doctoral feedback across London, Manchester, Birmingham, Leeds, Nottingham, Leicester, and Edinburgh.",
+  },
+];
+
+const UK_GRADE_BANDS = [
+  {
+    band: "First-Class (1st)",
+    range: "70%+",
+    expectation: "Independent critical argument, nuanced evaluation of competing sources, crisp structure & British English.",
+    focus: "Counter-argument stress test, flow tightening & OSCOLA / CTR Harvard pinpoint audit.",
+  },
+  {
+    band: "Upper Second (2:1)",
+    range: "60–69%",
+    expectation: "Good understanding and sound evidence, though some paragraphs slip into descriptive summary.",
+    focus: "Claim–Evidence–Critique–Link coaching to push coursework and dissertations toward 70%+.",
+  },
+  {
+    band: "Lower Second (2:2)",
+    range: "50–59%",
+    expectation: "Answers the question partially with limited journal depth or inconsistent citation conventions.",
+    focus: "Source quality review, essay architecture outline & referencing error sweep.",
+  },
+  {
+    band: "Third-Class (3rd)",
+    range: "40–49%",
+    expectation: "Basic pass standard; often lacks thesis clarity, structure, or academic register.",
+    focus: "Rubric command-word decode, word-budget plan & 1-on-1 tutoring foundations.",
   },
 ];
 
@@ -130,20 +183,31 @@ export default function UkPage() {
       {
         "@type": "Service",
         "@id": `${PAGE_URL}#service`,
-        name: "AssignmentsPlus United Kingdom — Ethical Academic Support & Tutoring",
+        name: "AssignmentsPlus United Kingdom — Undergraduate Coursework & Essay Feedback",
         description: SITE.ethicalPromise,
         provider: { "@id": `${SITE_URL}/#organization` },
         areaServed: { "@type": "Country", name: "United Kingdom" },
+        audience: {
+          "@type": "EducationalAudience",
+          educationalRole: "student",
+          audienceType: "UK undergraduate and postgraduate university students",
+        },
+        offers: {
+          "@type": "Offer",
+          priceCurrency: "GBP",
+          price: "8.58",
+          url: `${SITE_URL}/calculator/`,
+        },
         availableChannel: {
           "@type": "ServiceChannel",
-          serviceUrl: `${SITE_URL}/contact`,
+          serviceUrl: `${SITE_URL}/contact/`,
           availableLanguage: "English",
         },
         url: PAGE_URL,
       },
       buildBreadcrumbJsonLd([
         { name: "Home", path: "/" },
-        { name: "United Kingdom", path: "/uk" },
+        { name: "United Kingdom", path: "/uk/" },
       ]),
       {
         "@type": "FAQPage",
@@ -226,6 +290,42 @@ export default function UkPage() {
       </section>
 
       <section className={styles.sectionAlt}>
+        <div className="container">
+          <span className="eyebrow">
+            <span className="eyebrowDot" />
+            Undergraduate Degree-Classification Guide (UK)
+          </span>
+          <h2 className={styles.h2}>How draft feedback moves a 2:1 toward First-Class (70%+).</h2>
+          <p className={styles.swipeHint}>&larr; Swipe table horizontally to view all columns &rarr;</p>
+          <div className={styles.tableWrap}>
+            <table className={styles.table}>
+              <thead>
+                <tr>
+                  <th>UK Classification</th>
+                  <th>Typical Mark</th>
+                  <th>What UK Examiners Look For</th>
+                  <th>How AssignmentsPlus Helps</th>
+                </tr>
+              </thead>
+              <tbody>
+                {UK_GRADE_BANDS.map((row) => (
+                  <tr key={row.band}>
+                    <td style={{ fontWeight: 700 }}>{row.band}</td>
+                    <td className="mono">{row.range}</td>
+                    <td style={{ color: "var(--graphite)" }}>{row.expectation}</td>
+                    <td>{row.focus}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p style={{ fontFamily: "var(--font-mono)", fontSize: "0.7rem", color: "var(--muted)", marginTop: "0.75rem" }}>
+            *Masters degrees typically grade Pass (50–59%), Merit (60–69%), and Distinction (70%+).
+          </p>
+        </div>
+      </section>
+
+      <section className={styles.section}>
         <div className="container">
           <span className="eyebrow">
             <span className="eyebrowDot" />

@@ -173,8 +173,8 @@ export default function ContactForm() {
       toolname="submit_academic_enquiry"
       tooldescription="Submit an ethical academic support enquiry to AssignmentsPlus."
     >
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "1rem" }}>
-        <div>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", gap: "1rem" }}>
+        <div style={{ minWidth: 0 }}>
           <label htmlFor="ap-name" style={labelStyle}>Full Name *</label>
           <input
             id="ap-name"
@@ -186,7 +186,7 @@ export default function ContactForm() {
             placeholder="Your full name"
           />
         </div>
-        <div>
+        <div style={{ minWidth: 0 }}>
           <label htmlFor="ap-email" style={labelStyle}>Email *</label>
           <input
             id="ap-email"
@@ -200,8 +200,8 @@ export default function ContactForm() {
         </div>
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "1rem" }}>
-        <div>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", gap: "1rem" }}>
+        <div style={{ minWidth: 0 }}>
           <label htmlFor="ap-phone" style={labelStyle}>Phone / WhatsApp</label>
           <input
             id="ap-phone"
@@ -212,7 +212,7 @@ export default function ContactForm() {
             placeholder="+61 or +44..."
           />
         </div>
-        <div>
+        <div style={{ minWidth: 0 }}>
           <label htmlFor="ap-region" style={labelStyle}>Country Desk</label>
           <select
             id="ap-region"
@@ -229,8 +229,8 @@ export default function ContactForm() {
         </div>
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "1rem" }}>
-        <div>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", gap: "1rem" }}>
+        <div style={{ minWidth: 0 }}>
           <label htmlFor="ap-type" style={labelStyle}>Support Type *</label>
           <select
             id="ap-type"
@@ -245,7 +245,7 @@ export default function ContactForm() {
             ))}
           </select>
         </div>
-        <div>
+        <div style={{ minWidth: 0 }}>
           <label htmlFor="ap-deadline" style={labelStyle}>Target Deadline</label>
           <input
             id="ap-deadline"

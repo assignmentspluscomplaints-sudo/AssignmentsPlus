@@ -8,10 +8,42 @@ import styles from "@/components/RegionHub.module.css";
 const PAGE_URL = `${SITE_URL}/guides/`;
 
 export const metadata: Metadata = {
-  title: "AU & UK Study Guides, Referencing & Academic Writing Library",
+  title: "AU & UK Study Guides — Referencing & Essays",
   description:
-    "Free answer-first study guides authored by Umesh Kumar covering AGLC4, OSCOLA, APA 7th, Australian vs. UK Cite Them Right Harvard, Gibbs nursing reflections, MBA reports & Turnitin checklists.",
+    "Free AU & UK undergraduate study guides on AGLC4, OSCOLA, APA 7th, Cite Them Right & Australian Harvard referencing, First-Class essays & Turnitin checks.",
+  keywords: [
+    "AGLC4 referencing guide Australia",
+    "OSCOLA referencing guide UK",
+    "APA 7th referencing guide",
+    "Cite Them Right Harvard guide",
+    "Australian Harvard referencing",
+    "first class essay guide UK",
+    "high distinction essay tips Australia",
+    "Gibbs reflective cycle nursing",
+    "Turnitin proofreading checklist",
+  ],
   alternates: { canonical: PAGE_URL },
+  openGraph: {
+    title: "AU & UK Undergraduate Study Guides | AssignmentsPlus",
+    description:
+      "Free referencing playbooks (AGLC4, OSCOLA, APA 7th, Harvard), First-Class/HD essay guides & Turnitin checklists.",
+    url: PAGE_URL,
+    type: "website",
+    images: [
+      {
+        url: `${SITE_URL}/images/blog/campus.webp`,
+        width: 1200,
+        height: 630,
+        alt: "AssignmentsPlus AU & UK Study Guides",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "AU & UK Study Guides | AssignmentsPlus",
+    description: "Free AGLC4, OSCOLA, APA 7th, Harvard & essay structure guides for AU & UK students.",
+    images: [`${SITE_URL}/images/blog/campus.webp`],
+  },
 };
 
 export default function GuidesPage() {

@@ -337,7 +337,7 @@ export default function HomePage() {
             <div
               style={{
                 marginTop: "2.5rem",
-                padding: "2.25rem",
+                padding: "clamp(1.35rem, 4vw, 2.25rem)",
                 borderRadius: "var(--r-lg)",
                 background: "#ff7900",
                 color: "#ffffff",
@@ -349,11 +349,11 @@ export default function HomePage() {
                 boxShadow: "0 20px 50px rgba(255,121,0,0.22)",
               }}
             >
-              <div>
-                <h3 style={{ margin: "0 0 0.35rem", fontSize: "1.55rem", fontWeight: 800 }}>
+              <div style={{ minWidth: 0, flex: "1 1 240px" }}>
+                <h3 style={{ margin: "0 0 0.35rem", fontSize: "clamp(1.3rem, 3vw, 1.55rem)", lineHeight: 1.2, fontWeight: 800 }}>
                   Ready to sharpen your next draft?
                 </h3>
-                <p style={{ margin: 0, opacity: 0.88, fontSize: "0.96rem", fontWeight: 500 }}>
+                <p style={{ margin: 0, opacity: 0.92, fontSize: "0.95rem", fontWeight: 500 }}>
                   Get a transparent AUD or GBP quote in seconds and submit confidentially.
                 </p>
               </div>
@@ -363,10 +363,15 @@ export default function HomePage() {
                   style={{
                     background: "#07070a",
                     color: "#fff",
-                    padding: "0.9rem 1.55rem",
+                    padding: "0.88rem 1.45rem",
+                    minHeight: "44px",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    textAlign: "center",
                     borderRadius: "999px",
                     fontWeight: 700,
-                    fontSize: "0.94rem",
+                    fontSize: "0.92rem",
                   }}
                 >
                   Book Tutoring / Feedback &rarr;

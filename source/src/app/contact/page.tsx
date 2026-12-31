@@ -67,7 +67,7 @@ export default function ContactPage() {
                   <strong>Phone / WhatsApp:</strong>{" "}
                   <a href={SITE.phoneHref} style={{ textDecoration: "underline" }}>{SITE.phone}</a>
                 </p>
-                <p className={styles.cardText} style={{ marginBottom: "0.85rem" }}>
+                <p className={styles.cardText} style={{ marginBottom: "0.85rem", overflowWrap: "anywhere" }}>
                   <strong>Support Email:</strong>{" "}
                   <a href={`mailto:${SITE.supportEmail}`} style={{ textDecoration: "underline" }}>{SITE.supportEmail}</a>
                 </p>

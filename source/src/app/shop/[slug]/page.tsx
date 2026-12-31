@@ -147,22 +147,22 @@ export default async function ProductDetailPage({
               </span>
               <h1
                 style={{
-                  fontSize: "clamp(1.9rem, 3.6vw, 2.85rem)",
-                  lineHeight: 1.08,
+                  fontSize: "clamp(1.65rem, 3.6vw, 2.85rem)",
+                  lineHeight: 1.12,
                   letterSpacing: "-0.03em",
                   margin: "0.6rem 0 1rem",
                 }}
               >
                 {p.name}
               </h1>
-              <p style={{ fontSize: "1.02rem", color: "var(--graphite)", lineHeight: 1.7 }}>
+              <p style={{ fontSize: "1rem", color: "var(--graphite)", lineHeight: 1.7 }}>
                 {p.longDesc}
               </p>
 
               <div
                 style={{
                   marginTop: "1.75rem",
-                  padding: "1.4rem",
+                  padding: "clamp(1.1rem, 2.5vw, 1.4rem)",
                   borderRadius: "var(--r-md)",
                   border: "1px solid var(--rule)",
                   background: "#f9f9fb",
@@ -182,22 +182,14 @@ export default async function ProductDetailPage({
               </div>
             </div>
 
-            <aside
-              style={{
-                position: "sticky",
-                top: "6.5rem",
-                background: "#fff",
-                border: "1px solid var(--rule-strong)",
-                borderRadius: "var(--r-lg)",
-                padding: "1.75rem",
-                boxShadow: "0 20px 55px rgba(14,14,17,0.06)",
-              }}
-            >
+            <aside className={styles.productAside}>
               <div
                 style={{
                   display: "flex",
+                  flexWrap: "wrap",
                   justifyContent: "space-between",
                   alignItems: "center",
+                  gap: "0.4rem",
                   fontFamily: "var(--font-mono)",
                   fontSize: "0.7rem",
                   textTransform: "uppercase",
@@ -210,15 +202,15 @@ export default async function ProductDetailPage({
                 <span style={{ color: "var(--emerald)", fontWeight: 700 }}>In Stock · Digital</span>
               </div>
 
-              <div style={{ margin: "1.1rem 0 0.4rem", display: "flex", alignItems: "baseline", gap: "0.6rem" }}>
-                <span style={{ fontSize: "2.65rem", fontWeight: 800, letterSpacing: "-0.04em" }}>
+              <div style={{ margin: "1.1rem 0 0.4rem", display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "0.55rem" }}>
+                <span style={{ fontSize: "clamp(2.1rem, 6vw, 2.65rem)", fontWeight: 800, letterSpacing: "-0.04em", lineHeight: 1.05 }}>
                   ${p.priceAud.toFixed(2)}
                 </span>
                 <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.9rem", color: "var(--muted)" }}>
                   AUD
                 </span>
               </div>
-              <p style={{ margin: "0 0 1rem", fontFamily: "var(--font-mono)", fontSize: "0.8rem", color: "var(--graphite)" }}>
+              <p style={{ margin: "0 0 1rem", fontFamily: "var(--font-mono)", fontSize: "0.8rem", color: "var(--graphite)", lineHeight: 1.55 }}>
                 <span style={{ textDecoration: "line-through", color: "var(--muted)" }}>
                   AUD ${p.originalPriceAud.toFixed(2)}
                 </span>{" "}
@@ -238,19 +230,19 @@ export default async function ProductDetailPage({
                   fontSize: "0.76rem",
                 }}
               >
-                <div style={{ display: "flex", justifyContent: "space-between" }}>
+                <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "0.25rem 0.75rem" }}>
                   <span style={{ color: "var(--muted)" }}>Volume</span>
                   <strong>{p.wordCount.toLocaleString()} {p.unit}</strong>
                 </div>
-                <div style={{ display: "flex", justifyContent: "space-between" }}>
+                <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "0.25rem 0.75rem" }}>
                   <span style={{ color: "var(--muted)" }}>Level</span>
                   <strong>{p.levelLabel}</strong>
                 </div>
-                <div style={{ display: "flex", justifyContent: "space-between" }}>
+                <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "0.25rem 0.75rem" }}>
                   <span style={{ color: "var(--muted)" }}>Turnaround</span>
                   <strong>{p.deadlineLabel}</strong>
                 </div>
-                <div style={{ display: "flex", justifyContent: "space-between" }}>
+                <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "0.25rem 0.75rem" }}>
                   <span style={{ color: "var(--muted)" }}>Delivery</span>
                   <strong>Digital ($0.00 shipping)</strong>
                 </div>

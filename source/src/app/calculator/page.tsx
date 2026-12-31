@@ -8,9 +8,16 @@ import styles from "@/components/RegionHub.module.css";
 const PAGE_URL = `${SITE_URL}/calculator/`;
 
 export const metadata: Metadata = {
-  title: "Assignment Price Calculator (AUD & GBP) | Live Estimate Studio",
+  title: "Price Calculator (AUD & GBP)",
   description:
-    "Calculate an instant transparent estimate for ethical academic tutoring, draft feedback, proofreading, dissertation coaching, and PPT slide coaching in AUD, GBP, NZD, USD, CAD, and INR.",
+    "Instant AUD & GBP estimates for AU & UK undergraduate essay feedback, proofreading, dissertation coaching & PPTX slides. Transparent rates, no hidden fees.",
+  keywords: [
+    "assignment help cost Australia",
+    "assignment proofreading cost UK",
+    "essay feedback price calculator AUD",
+    "dissertation coaching price GBP",
+    "PPTX presentation coaching price",
+  ],
   alternates: { canonical: PAGE_URL },
   openGraph: {
     title: "AssignmentsPlus Live Price Calculator (AUD & GBP)",
@@ -18,20 +25,55 @@ export const metadata: Metadata = {
       "Multi-currency academic support calculator covering 13 disciplines, 4 academic levels, and 7 turnaround windows.",
     url: PAGE_URL,
     type: "website",
+    images: [
+      {
+        url: `${SITE_URL}/images/blog/campus.webp`,
+        width: 1200,
+        height: 630,
+        alt: "AssignmentsPlus Live Price Calculator for Australia and UK",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Assignment Help Price Calculator (AUD & GBP) | AssignmentsPlus",
+    description:
+      "Instant transparent estimates for Australian & UK undergraduate essays, coursework, dissertations, and PPTX coaching.",
+    images: [`${SITE_URL}/images/blog/campus.webp`],
   },
 };
 
 export default function CalculatorPage() {
-  const breadcrumb = buildBreadcrumbJsonLd([
-    { name: "Home", path: "/" },
-    { name: "Calculator", path: "/calculator" },
-  ]);
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": `${PAGE_URL}#app`,
+        name: "AssignmentsPlus Multi-Currency Price Calculator",
+        url: PAGE_URL,
+        applicationCategory: "EducationalApplication",
+        operatingSystem: "All",
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "AUD",
+        },
+        description:
+          "Free live quote estimator for Australian (AUD) and UK (GBP) undergraduate and postgraduate academic support.",
+      },
+      buildBreadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Calculator", path: "/calculator/" },
+      ]),
+    ],
+  };
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
       <section className={styles.hero}>
@@ -80,6 +122,7 @@ export default function CalculatorPage() {
             PPT presentations start at ₹{PRICING_CONFIG.pptSlideBaseInr} INR per slide.
           </p>
 
+          <p className={styles.swipeHint}>&larr; Swipe table horizontally to view all columns &rarr;</p>
           <div className={styles.tableWrap}>
             <table className={styles.table}>
               <thead>

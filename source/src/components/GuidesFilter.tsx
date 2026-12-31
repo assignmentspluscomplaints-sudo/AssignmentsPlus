@@ -49,7 +49,8 @@ export default function GuidesFilter({ guides }: { guides: StudyGuide[] }) {
                 background: filter === f ? "var(--ink)" : "#ffffff",
                 color: filter === f ? "#ffffff" : "var(--ink)",
                 borderRadius: "999px",
-                padding: "0.45rem 0.9rem",
+                padding: "0.48rem 0.9rem",
+                minHeight: "38px",
                 fontFamily: "var(--font-mono)",
                 fontSize: "0.74rem",
                 fontWeight: 600,
@@ -71,9 +72,13 @@ export default function GuidesFilter({ guides }: { guides: StudyGuide[] }) {
             border: "1px solid var(--rule-strong)",
             background: "var(--paper-card)",
             borderRadius: "999px",
-            padding: "0.55rem 1rem",
-            fontSize: "0.88rem",
-            minWidth: "240px",
+            padding: "0.62rem 1rem",
+            fontSize: "0.92rem",
+            width: "100%",
+            flex: "1 1 220px",
+            maxWidth: "360px",
+            minWidth: 0,
+            color: "var(--ink)",
           }}
         />
       </div>

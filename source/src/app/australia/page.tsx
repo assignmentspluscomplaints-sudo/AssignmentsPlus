@@ -10,19 +10,27 @@ const PAGE_URL = `${SITE_URL}/australia/`;
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Assignment Help & Ethical Academic Support Australia | AssignmentsPlus",
+    absolute: "Assignment Help Australia — Essay Feedback | AssignmentsPlus",
   },
   description:
-    "Ethical university assignment support, 1-on-1 tutoring, draft feedback, proofreading, and AGLC4 / APA 7th / Australian Harvard referencing help across Sydney, Melbourne, Brisbane, Perth & Adelaide. Live AUD calculator.",
+    "Ethical undergraduate assignment help, HD essay feedback, proofreading & AGLC4, APA 7th & AU Harvard coaching in Sydney, Melbourne & Brisbane (AUD).",
   keywords: [
     "assignment help Australia",
+    "undergraduate assignment help Australia",
+    "university assignment support Australia",
+    "High Distinction essay feedback",
+    "HD rubric breakdown Australia",
+    "essay proofreading Australia",
     "academic writing support Australia",
     "university tutoring Sydney Melbourne",
     "AGLC4 referencing help",
     "APA 7th referencing help Australia",
-    "nursing assignment feedback Australia",
-    "TAFE coursework support",
     "Australian Harvard referencing",
+    "nursing assignment feedback Australia",
+    "law IRAC assignment help Australia",
+    "honours thesis editing Australia",
+    "TAFE coursework support",
+    "TEQSA ethical academic support",
   ],
   alternates: {
     canonical: PAGE_URL,
@@ -33,12 +41,27 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Assignment Help & Academic Support Australia | AssignmentsPlus",
+    title: "Assignment Help Australia — Essay Feedback & Tutoring | AssignmentsPlus",
     description:
-      "AUD pricing calculator, AGLC4/APA 7th/Australian Harvard coaching, and 24/7 AEST/AEDT/AWST support for Australian university students.",
+      "Live AUD calculator, High Distinction (HD) rubric coaching, AGLC4/APA 7th/Australian Harvard checks, and 24/7 AEST/AEDT/AWST support for Australian undergraduates.",
     url: PAGE_URL,
     locale: "en_AU",
     type: "website",
+    images: [
+      {
+        url: `${SITE_URL}/images/blog/campus.webp`,
+        width: 1200,
+        height: 630,
+        alt: "AssignmentsPlus Australia — Undergraduate assignment feedback and tutoring",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Assignment Help Australia | AssignmentsPlus",
+    description:
+      "Ethical undergraduate essay feedback, proofreading & AGLC4 / APA 7th / AU Harvard coaching in AUD.",
+    images: [`${SITE_URL}/images/blog/campus.webp`],
   },
   other: {
     "geo.region": "AU",
@@ -56,12 +79,43 @@ const AU_FAQS = [
     a: "We deliver 1-on-1 tutoring, rubric decoding, margin feedback, proofreading, and citation audits. We never complete or submit assessed work on your behalf — you retain 100% authorship.",
   },
   {
+    q: "What is the difference between Credit, Distinction, and High Distinction in Australia?",
+    a: "Most Australian universities score Pass (50–64%), Credit (65–74%), Distinction (75–84%), and High Distinction (80%+ or 85%+ depending on institution). Moving from Credit to HD requires critical synthesis, precise peer-reviewed evidence, counter-arguments, and flawless AGLC4/APA 7th/Harvard referencing — the exact levers our draft feedback targets.",
+  },
+  {
     q: "What are the starting rates in AUD?",
     a: "Coursework support starts at AUD $16.50 per 1,000 words on a 14-day undergraduate baseline, essays from AUD $18.15, law from AUD $24.00, and dissertations from AUD $30.25. Presentations use a ₹120 INR base per slide converted to AUD.",
   },
   {
     q: "Which Australian time zones and cities do you support?",
     a: "24/7 coverage across AEST, AEDT, ACST, and AWST — supporting students in Sydney, Melbourne, Brisbane, Perth, Adelaide, Canberra, and Hobart.",
+  },
+];
+
+const AU_GRADE_BANDS = [
+  {
+    band: "High Distinction (HD)",
+    range: "80–100%*",
+    expectation: "Original synthesis of peer-reviewed literature, sharp thesis, nuanced critique, zero referencing drift.",
+    focus: "Rubric edge audit, counter-argument stress test & final Australian English polish.",
+  },
+  {
+    band: "Distinction (D)",
+    range: "70–79%*",
+    expectation: "Strong analytical structure with well-chosen evidence and consistent discipline terminology.",
+    focus: "Upgrading descriptive paragraphs into critical evaluation to push into HD.",
+  },
+  {
+    band: "Credit (C)",
+    range: "60–69%*",
+    expectation: "Accurate lecture summary and sound structure, but limited evaluation or uneven citation formatting.",
+    focus: "Paragraph-level PEEL/TEEL coaching + AGLC4 / APA 7th / AU Harvard footnote check.",
+  },
+  {
+    band: "Pass (P)",
+    range: "50–59%*",
+    expectation: "Meets baseline prompt requirements with heavy reliance on textbook descriptions.",
+    focus: "Brief decode, word-budget outline & source search strategy for rapid WAM recovery.",
   },
 ];
 
@@ -121,20 +175,31 @@ export default function AustraliaPage() {
       {
         "@type": "Service",
         "@id": `${PAGE_URL}#service`,
-        name: "AssignmentsPlus Australia — Ethical Academic Support & Tutoring",
+        name: "AssignmentsPlus Australia — Undergraduate Assignment Feedback & Tutoring",
         description: SITE.ethicalPromise,
         provider: { "@id": `${SITE_URL}/#organization` },
         areaServed: { "@type": "Country", name: "Australia" },
+        audience: {
+          "@type": "EducationalAudience",
+          educationalRole: "student",
+          audienceType: "Australian undergraduate and postgraduate university students",
+        },
+        offers: {
+          "@type": "Offer",
+          priceCurrency: "AUD",
+          price: "16.50",
+          url: `${SITE_URL}/calculator/`,
+        },
         availableChannel: {
           "@type": "ServiceChannel",
-          serviceUrl: `${SITE_URL}/contact`,
+          serviceUrl: `${SITE_URL}/contact/`,
           availableLanguage: "English",
         },
         url: PAGE_URL,
       },
       buildBreadcrumbJsonLd([
         { name: "Home", path: "/" },
-        { name: "Australia", path: "/australia" },
+        { name: "Australia", path: "/australia/" },
       ]),
       {
         "@type": "FAQPage",
@@ -217,6 +282,42 @@ export default function AustraliaPage() {
       </section>
 
       <section className={styles.sectionAlt}>
+        <div className="container">
+          <span className="eyebrow">
+            <span className="eyebrowDot" />
+            Undergraduate Grade-Goal Guide (Australia)
+          </span>
+          <h2 className={styles.h2}>How draft feedback moves Credit to High Distinction (HD).</h2>
+          <p className={styles.swipeHint}>&larr; Swipe table horizontally to view all columns &rarr;</p>
+          <div className={styles.tableWrap}>
+            <table className={styles.table}>
+              <thead>
+                <tr>
+                  <th>Grade Band</th>
+                  <th>Typical Mark</th>
+                  <th>What AU Markers Look For</th>
+                  <th>How AssignmentsPlus Helps</th>
+                </tr>
+              </thead>
+              <tbody>
+                {AU_GRADE_BANDS.map((row) => (
+                  <tr key={row.band}>
+                    <td style={{ fontWeight: 700 }}>{row.band}</td>
+                    <td className="mono">{row.range}</td>
+                    <td style={{ color: "var(--graphite)" }}>{row.expectation}</td>
+                    <td>{row.focus}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p style={{ fontFamily: "var(--font-mono)", fontSize: "0.7rem", color: "var(--muted)", marginTop: "0.75rem" }}>
+            *Exact HD/D/C/P cut-offs vary slightly by institution (some Australian universities start HD at 85%).
+          </p>
+        </div>
+      </section>
+
+      <section className={styles.section}>
         <div className="container">
           <span className="eyebrow">
             <span className="eyebrowDot" />

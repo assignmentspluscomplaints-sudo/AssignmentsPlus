@@ -22,15 +22,29 @@ export async function generateMetadata({
   if (!svc) return { title: "Service Not Found" };
   const url = `${SITE_URL}/services/${svc.slug}/`;
   return {
-    title: `${svc.title} (Australia & UK)`,
-    description: svc.summary,
+    title: `${svc.title} (AU & UK)`,
+    description: `${svc.summary} From AUD $${svc.startingAud.toFixed(2)} / GBP £${(svc.startingAud * 0.52).toFixed(2)} per 1,000 words.`,
     keywords: svc.keywords,
     alternates: { canonical: url },
     openGraph: {
-      title: `${svc.title} | AssignmentsPlus`,
+      title: `${svc.title} (Australia & UK) | AssignmentsPlus`,
       description: svc.summary,
       url,
       type: "website",
+      images: [
+        {
+          url: `${SITE_URL}/images/blog/campus.webp`,
+          width: 1200,
+          height: 630,
+          alt: `${svc.title} — AssignmentsPlus Australia & UK`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${svc.title} | AssignmentsPlus`,
+      description: svc.summary,
+      images: [`${SITE_URL}/images/blog/campus.webp`],
     },
   };
 }
@@ -59,21 +73,36 @@ export default async function ServiceDetailPage({
         description: svc.summary,
         serviceType: svc.category,
         provider: { "@id": `${SITE_URL}/#organization` },
+        audience: {
+          "@type": "EducationalAudience",
+          educationalRole: "student",
+          audienceType: "Australian and UK undergraduate and postgraduate university students",
+        },
         areaServed: [
           { "@type": "Country", name: "Australia" },
           { "@type": "Country", name: "United Kingdom" },
         ],
-        offers: {
-          "@type": "Offer",
-          priceCurrency: "AUD",
-          price: svc.startingAud.toFixed(2),
-          url: `${SITE_URL}/calculator`,
-        },
+        offers: [
+          {
+            "@type": "Offer",
+            priceCurrency: "AUD",
+            price: svc.startingAud.toFixed(2),
+            url: `${SITE_URL}/calculator/`,
+            areaServed: { "@type": "Country", name: "Australia" },
+          },
+          {
+            "@type": "Offer",
+            priceCurrency: "GBP",
+            price: (svc.startingAud * 0.52).toFixed(2),
+            url: `${SITE_URL}/calculator/`,
+            areaServed: { "@type": "Country", name: "United Kingdom" },
+          },
+        ],
       },
       buildBreadcrumbJsonLd([
         { name: "Home", path: "/" },
-        { name: "Services", path: "/services" },
-        { name: svc.shortTitle, path: `/services/${svc.slug}` },
+        { name: "Services", path: "/services/" },
+        { name: svc.shortTitle, path: `/services/${svc.slug}/` },
       ]),
       ...(svc.faqs.length > 0
         ? [

@@ -134,7 +134,7 @@ export const SITE = {
   legalName: "AssignmentsPlus Academic Support",
   tagline: "Academic Studio for Australia & the United Kingdom",
   description:
-    "Ethical academic tutoring, draft feedback, proofreading, and referencing coaching (AGLC4, APA 7th, Harvard, OSCOLA, MHRA) for university students across Australia and the United Kingdom. Founded by Umesh Kumar.",
+    "Ethical assignment help, essay feedback & proofreading for AU (HD, AGLC4, APA 7th) and UK (First-Class/2:1, OSCOLA, Harvard) undergraduate students.",
   ethicalPromise:
     "AssignmentsPlus provides 1-on-1 tutoring, structural draft feedback, proofreading, study planning, and referencing coaching. We do not complete assessed work for submission — you always remain the author of your coursework.",
   email: "assignmentsplus@assigmentsplus.in",
@@ -165,6 +165,10 @@ export const HOME_FAQS = [
     a: "Choose your subject, academic level, word or slide count, deadline, and currency (AUD or GBP) in our live calculator to see an instant estimate. Then share your brief, rubric, and current draft via our secure contact form to book 1-on-1 tutoring, draft feedback, proofreading, or referencing coaching aligned with your university's conventions.",
   },
   {
+    q: "Can you help improve my undergraduate essay to High Distinction (AU) or First-Class (UK)?",
+    a: "Yes — ethically and without writing for you. We map your working draft against Australian High Distinction (HD) / Distinction rubrics or UK First-Class (70%+) and 2:1 marking descriptors, pinpointing gaps in critical analysis, thesis structure, counter-arguments, and referencing so you can revise confidently in your own voice.",
+  },
+  {
     q: "Is AssignmentsPlus ethical and compliant with academic integrity rules?",
     a: "Yes. We provide tutoring, structural feedback, proofreading, referencing checks (AGLC4, APA 7th, Australian Harvard, UK Cite Them Right Harvard, OSCOLA, MHRA), and research planning. We do not submit or complete assessed coursework on your behalf — you always remain the author.",
   },
@@ -178,7 +182,7 @@ export const HOME_FAQS = [
   },
   {
     q: "Who founded AssignmentsPlus?",
-    a: "AssignmentsPlus was founded by Umesh Kumar (also known as Umesh Kumar Malik), a Bhiwani-based Senior Content Writer, Business Analytics specialist, and founder of sister platforms Help With My Assignments (helpwithmyassignments.com) and Assigments Plus (assigmentsplus.in). Full credentials are published on /umesh-kumar.",
+    a: "AssignmentsPlus was founded by Umesh Kumar (also known as Umesh Kumar Malik), a Bhiwani-based Senior Content Writer, Business Analytics specialist, and founder of sister platforms Help With My Assignments (helpwithmyassignments.com) and Assigments Plus (assigmentsplus.in). Full credentials are published on /umesh-kumar/.",
   },
   {
     q: "Are my drafts and personal details kept confidential?",
@@ -218,11 +222,15 @@ export function buildOrganizationJsonLd() {
         knowsLanguage: ["English"],
         knowsAbout: [
           "Academic Tutoring",
-          "Essay Proofreading & Draft Feedback",
+          "Undergraduate Essay Proofreading & Draft Feedback",
+          "Coursework Guidance UK & Australia",
+          "High Distinction (HD) Rubric Feedback",
+          "First-Class & 2:1 Critical Analysis Coaching",
           "AGLC4 Referencing",
           "OSCOLA Referencing",
           "APA 7th Referencing",
-          "Harvard Referencing",
+          "Cite Them Right Harvard Referencing",
+          "Australian Harvard Referencing",
           "Dissertation Coaching",
           "Business Analytics & Power BI",
         ],
