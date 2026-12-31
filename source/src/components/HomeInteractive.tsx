@@ -3,15 +3,16 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { CITATION_EXAMPLES } from "@/data/citations";
+import { SITE } from "@/lib/config";
 import styles from "./HomeInteractive.module.css";
 
 const CHAPTERS = [
-  { id: "hero", label: "01 Start" },
+  { id: "hero", label: "01 Cloth Hero" },
   { id: "hemispheres", label: "02 AU / UK" },
-  { id: "process", label: "03 Process" },
+  { id: "process", label: "03 Laser Flow" },
   { id: "quote", label: "04 Calc" },
-  { id: "citations", label: "05 Citations" },
-  { id: "services", label: "06 Services" },
+  { id: "citations", label: "05 Clinic" },
+  { id: "services", label: "06 Desks" },
   { id: "founder", label: "07 Founder" },
   { id: "faq", label: "08 FAQ" },
 ];
@@ -29,9 +30,7 @@ export function ScrollSpine() {
         const visible = entries
           .filter((e) => e.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target.id) {
-          setActive(visible[0].target.id);
-        }
+        if (visible[0]?.target.id) setActive(visible[0].target.id);
       },
       { rootMargin: "-25% 0px -45% 0px", threshold: [0.1, 0.35, 0.6] }
     );
@@ -58,6 +57,120 @@ export function ScrollSpine() {
   );
 }
 
+/**
+ * Scroll-Reactive Kinetic Hero with rotating giant #FF7900 logo '+' sculpture
+ * and horizontally splitting headline tied directly to scrollY + mouse tilt.
+ */
+export function KineticHero() {
+  const crossRef = useRef<HTMLDivElement | null>(null);
+  const l1Ref = useRef<HTMLSpanElement | null>(null);
+  const l2Ref = useRef<HTMLSpanElement | null>(null);
+  const l3Ref = useRef<HTMLSpanElement | null>(null);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let rafId = 0;
+    let tx = 0;
+    let ty = 0;
+    let curX = 0;
+    let curY = 0;
+
+    const onMove = (e: PointerEvent) => {
+      tx = (e.clientX / window.innerWidth - 0.5) * 2;
+      ty = (e.clientY / window.innerHeight - 0.5) * 2;
+    };
+
+    const tick = () => {
+      const sy = window.scrollY;
+      curX += (tx - curX) * 0.08;
+      curY += (ty - curY) * 0.08;
+
+      if (crossRef.current) {
+        const rot = sy * 0.22 + curX * 16;
+        const scale = Math.max(0.65, 1 + sy * 0.0005);
+        crossRef.current.style.transform = `translate3d(${curX * 26}px, calc(-50% + ${sy * 0.18 + curY * 22}px), 0) rotate(${rot.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+      }
+      if (l1Ref.current) {
+        l1Ref.current.style.transform = `translate3d(${(-sy * 0.18).toFixed(1)}px, 0, 0)`;
+      }
+      if (l2Ref.current) {
+        l2Ref.current.style.transform = `translate3d(${(sy * 0.22).toFixed(1)}px, 0, 0)`;
+      }
+      if (l3Ref.current) {
+        l3Ref.current.style.transform = `translate3d(${(-sy * 0.1).toFixed(1)}px, 0, 0)`;
+      }
+
+      rafId = requestAnimationFrame(tick);
+    };
+
+    window.addEventListener("pointermove", onMove, { passive: true });
+    rafId = requestAnimationFrame(tick);
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("pointermove", onMove);
+    };
+  }, []);
+
+  return (
+    <section id="hero" className={styles.kineticHero}>
+      {/* Giant Scroll-Rotating Signature Orange Plus Sculpture */}
+      <div ref={crossRef} className={styles.sculptureWrap} aria-hidden="true">
+        <div className={styles.sculptureCross}>
+          <div className={styles.sculptureBarH} />
+          <div className={styles.sculptureBarV} />
+        </div>
+      </div>
+
+      <div className={`container ${styles.heroInner}`}>
+        <div className={styles.livePill}>
+          <span className={styles.livePulse} aria-hidden="true" />
+          Move cursor to ripple cloth &middot; Click anywhere for shockwave
+        </div>
+
+        <h1 className={styles.splitTitle}>
+          <span ref={l1Ref} className={styles.splitLine}>
+            Assignments
+          </span>
+          <span ref={l2Ref} className={`${styles.splitLine} ${styles.splitOrange}`}>
+            + Elevated.
+          </span>
+          <span ref={l3Ref} className={`${styles.splitLine} serifItalic`} style={{ fontSize: "0.72em", fontWeight: 400, color: "rgba(255,255,255,0.88)" }}>
+            Australia &amp; UK Studio.
+          </span>
+        </h1>
+
+        <p className={styles.heroDesc}>
+          Ethical 1-on-1 tutoring, structural draft feedback, proofreading, and
+          citation audits across <strong>AGLC4, OSCOLA, APA 7th</strong> and{" "}
+          <strong>Harvard</strong> — built specifically for Australian (AUD) and
+          United Kingdom (GBP) university students. You always keep authorship.
+        </p>
+
+        <div className={styles.heroCtas}>
+          <a href="#quote" className="btnAccent">
+            Launch Price Calculator &darr;
+          </a>
+          <Link href="/australia" className="btnPrimary">
+            Australia Hub (AUD)
+          </Link>
+          <Link href="/uk" className="btnOutline">
+            UK Hub (GBP)
+          </Link>
+        </div>
+
+        <div className={styles.heroStats}>
+          {SITE.highlights.map((h) => (
+            <div key={h.label}>
+              <span className={styles.hStatVal}>{h.value}</span>
+              <span className={styles.hStatLab}>{h.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 const CITIES_TICKER = [
   "Sydney · USyd · UNSW · UTS",
   "Melbourne · UniMelb · Monash · RMIT",
@@ -80,13 +193,39 @@ const STYLES_TICKER = [
 ];
 
 export function DualMarquee() {
+  const wrapRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let lastY = window.scrollY;
+    let skew = 0;
+    let rafId = 0;
+
+    const tick = () => {
+      const y = window.scrollY;
+      const vel = y - lastY;
+      lastY = y;
+      skew += (Math.max(-9, Math.min(9, vel * 0.25)) - skew) * 0.14;
+      if (wrapRef.current) {
+        wrapRef.current.style.transform = `skewY(${(skew * 0.18).toFixed(2)}deg)`;
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, []);
+
   return (
-    <section className={styles.marqueeWrap} aria-label="Covered universities and citation systems">
+    <section
+      ref={wrapRef}
+      className={styles.marqueeWrap}
+      aria-label="Covered universities and citation systems"
+    >
       <div className={styles.marqueeDark}>
         <div className={styles.marqueeTrackLeft}>
           {[...CITIES_TICKER, ...CITIES_TICKER].map((text, i) => (
             <span key={`c-${i}`}>
-              {text} <span style={{ color: "#D9381E", marginLeft: "1.4rem" }}>✦</span>
+              {text} <span style={{ color: "#FF7900", marginLeft: "1.4rem" }}>+</span>
             </span>
           ))}
         </div>
@@ -95,12 +234,53 @@ export function DualMarquee() {
         <div className={styles.marqueeTrackRight}>
           {[...STYLES_TICKER, ...STYLES_TICKER].map((text, i) => (
             <span key={`s-${i}`}>
-              {text} <span style={{ opacity: 0.6, marginLeft: "1.4rem" }}>/</span>
+              {text} <span style={{ opacity: 0.55, marginLeft: "1.4rem" }}>//</span>
             </span>
           ))}
         </div>
       </div>
     </section>
+  );
+}
+
+/**
+ * 3D Perspective scroll-zoom wrapper for dramatic card reveals.
+ */
+export function ScrollScaleStage({ children }: { children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let rafId = 0;
+
+    const update = () => {
+      const el = ref.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const progress = Math.min(1, Math.max(0, (vh - rect.top) / (vh * 0.72)));
+      const scale = 0.92 + progress * 0.08;
+      const rotX = (1 - progress) * 10;
+      el.style.transform = `perspective(1200px) rotateX(${rotX.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+    };
+
+    const onScroll = () => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
+  return (
+    <div ref={ref} className={styles.scaleStage}>
+      {children}
+    </div>
   );
 }
 
@@ -201,7 +381,7 @@ export function HemisphereSwitcher() {
           </div>
 
           <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
-            <Link href={data.ctaHref} className="btnPrimary">
+            <Link href={data.ctaHref} className="btnAccent">
               {data.ctaLabel} &rarr;
             </Link>
             <Link href="/calculator" className="btnOutline">
@@ -238,7 +418,7 @@ export function HemisphereSwitcher() {
               margin: "0.65rem 0 0",
             }}
           >
-            *Independent study support — not affiliated with or endorsed by listed institutions.
+            *Independent study support — not affiliated with listed institutions.
           </p>
         </div>
       </div>
@@ -306,6 +486,7 @@ export function ScrollProcessStory() {
   }, []);
 
   const current = PROCESS_STEPS[step];
+  const railPct = ((step + 1) / PROCESS_STEPS.length) * 100;
 
   return (
     <div className={styles.storyGrid}>
@@ -334,6 +515,9 @@ export function ScrollProcessStory() {
       </div>
 
       <div className={styles.stepsCol}>
+        <div className={styles.railTrack} aria-hidden="true">
+          <div className={styles.railFill} style={{ height: `${railPct}%` }} />
+        </div>
         {PROCESS_STEPS.map((item, i) => (
           <div
             key={item.num}
@@ -393,7 +577,7 @@ export function CitationDoctor() {
 
       <div className={styles.doctorCompare}>
         <div className={`${styles.compareCard} ${styles.compareWrong}`}>
-          <span className={styles.compareTag} style={{ color: "var(--vermilion-deep)" }}>
+          <span className={styles.compareTag} style={{ color: "#b91c1c" }}>
             Common Error &times; · {active.sourceType}
           </span>
           <p className={styles.compareSample}>{active.wrong}</p>
@@ -401,7 +585,7 @@ export function CitationDoctor() {
         </div>
 
         <div className={`${styles.compareCard} ${styles.compareRight}`}>
-          <span className={styles.compareTag} style={{ color: "var(--emerald)" }}>
+          <span className={styles.compareTag} style={{ color: "#047857" }}>
             Corrected {active.label} &#10003;
           </span>
           <p className={styles.compareSample}>{active.right}</p>

@@ -29,12 +29,13 @@
     white-space: nowrap;
   }
   .calcBtn {
-    background: rgba(246, 242, 234, 0.1);
-    color: var(--paper);
-    border: 1px solid rgba(246, 242, 234, 0.22);
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.24);
   }
   .bookBtn {
-    background: var(--vermilion);
-    color: #fff;
+    background: var(--brand);
+    color: #07070a;
+    font-weight: 700;
   }
 }

@@ -6,10 +6,12 @@ import {
   DualMarquee,
   FaqAccordion,
   HemisphereSwitcher,
+  KineticHero,
   ScrollProcessStory,
+  ScrollScaleStage,
   ScrollSpine,
 } from "@/components/HomeInteractive";
-import { FOUNDER, HOME_FAQS, SITE, SITE_URL, SISTER_SITES } from "@/lib/config";
+import { FOUNDER, HOME_FAQS, SITE_URL, SISTER_SITES } from "@/lib/config";
 import { SERVICES } from "@/data/services";
 import { STUDY_GUIDES } from "@/data/guides";
 import styles from "./page.module.css";
@@ -46,87 +48,12 @@ export default function HomePage() {
       />
       <ScrollSpine />
 
-      {/* 01 HERO */}
-      <section id="hero" className={styles.hero}>
-        <div className="container">
-          <div className={styles.heroGrid}>
-            <div>
-              <span className="eyebrow">
-                <span className="eyebrowDot" />
-                Australia &amp; United Kingdom · Ethical Academic Studio
-              </span>
-
-              <h1 className={styles.heroTitle}>
-                Turn rough drafts into{" "}
-                <span className="serifItalic">distinction</span>{" "}
-                <span className={styles.heroTitleAccent}>thinking.</span>
-              </h1>
-
-              <p className={styles.heroSub}>
-                Bespoke 1-on-1 tutoring, structural draft feedback, proofreading,
-                and citation audits across <strong>AGLC4, OSCOLA, APA 7th</strong>{" "}
-                and <strong>Harvard</strong> — crafted for Australian (AUD) and UK
-                (GBP) university students. You always keep authorship.
-              </p>
-
-              <div className={styles.heroCtas}>
-                <a href="#quote" className="btnAccent">
-                  Open Price Calculator &darr;
-                </a>
-                <Link href="/australia" className="btnOutline">
-                  Australia Hub (AUD)
-                </Link>
-                <Link href="/uk" className="btnOutline">
-                  UK Hub (GBP)
-                </Link>
-              </div>
-
-              <div className={styles.statStrip}>
-                {SITE.highlights.map((h) => (
-                  <div key={h.label}>
-                    <span className={styles.statVal}>{h.value}</span>
-                    <span className={styles.statLab}>{h.label}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className={styles.heroCardWrap}>
-              <div className={styles.heroCard}>
-                <div className={styles.cardStampRow}>
-                  <span>Annotated Margin Preview</span>
-                  <span className={styles.gradeBadge}>HD / 70%+ Lens</span>
-                </div>
-                <p className={styles.excerptPaper}>
-                  &ldquo;Many scholars discuss workplace flexibility after 2020.{" "}
-                  <span className={styles.redUnderline}>
-                    It is proven that remote work always boosts output.
-                  </span>{" "}
-                  (Smith, p. 12).&rdquo;
-                </p>
-                <div className={styles.marginNote}>
-                  <strong>Tutor note:</strong> Replace &ldquo;proven/always&rdquo; with
-                  calibrated evidence. Contrast two peer-reviewed studies and add
-                  the year + correct APA 7th / CTR Harvard punctuation.
-                </div>
-                <div className={styles.quickPriceBar}>
-                  <span>From AUD $16.50 / GBP £8.58</span>
-                  <Link
-                    href="/calculator"
-                    style={{ color: "var(--vermilion)", fontWeight: 700 }}
-                  >
-                    Estimate yours &rarr;
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* 01 KINETIC CLOTH HERO */}
+      <KineticHero />
 
       <DualMarquee />
 
-      {/* 02 HEMISPHERE SWITCHER */}
+      {/* 02 3D SCROLL-ZOOM HEMISPHERE SWITCHER */}
       <section id="hemispheres" className={styles.section}>
         <div className="container">
           <Reveal>
@@ -144,12 +71,14 @@ export default function HomePage() {
                 below to inspect local pricing, spelling norms, and university coverage.
               </p>
             </div>
-            <HemisphereSwitcher />
           </Reveal>
+          <ScrollScaleStage>
+            <HemisphereSwitcher />
+          </ScrollScaleStage>
         </div>
       </section>
 
-      {/* 03 STICKY PROCESS WALKTHROUGH */}
+      {/* 03 LASER-SCRUBBED PROCESS WALKTHROUGH */}
       <section id="process" className={styles.sectionAlt}>
         <div className="container">
           <Reveal>
@@ -162,8 +91,9 @@ export default function HomePage() {
                 Watch a blank prompt become a <span className="serifItalic">sharp</span> argument.
               </h2>
               <p className={styles.sectionDesc}>
-                Scroll through each stage below to see how AssignmentsPlus guides your
-                thinking ethically from brief decode to Turnitin-ready polish.
+                Scroll down to scrub the glowing rail through each stage and see how
+                AssignmentsPlus guides your thinking ethically from brief decode to
+                Turnitin-ready polish.
               </p>
             </div>
           </Reveal>
@@ -171,17 +101,17 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 04 DARK CALCULATOR CHAPTER */}
+      {/* 04 LIVE QUOTE STUDIO */}
       <section id="quote" className={styles.sectionDark}>
         <div className="container">
           <Reveal>
             <div className={styles.sectionHead}>
-              <span className="eyebrow" style={{ color: "rgba(246,242,234,0.65)" }}>
+              <span className="eyebrow">
                 <span className="eyebrowDot" />
                 04 · Live Quote Studio
               </span>
               <h2 className={styles.sectionTitle}>
-                Instant transparent pricing in <span className="serifItalic">AUD &amp; GBP.</span>
+                Instant transparent pricing in <span className="serifItalic" style={{ color: "var(--brand)" }}>AUD &amp; GBP.</span>
               </h2>
               <p className={styles.sectionDesc}>
                 Powered by the exact same multi-currency formula used across our sister
@@ -190,7 +120,7 @@ export default function HomePage() {
                   href={SISTER_SITES.helpWithMyAssignments.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{ color: "#fff", textDecoration: "underline", textUnderlineOffset: "3px" }}
+                  style={{ color: "#ff7900", textDecoration: "underline", textUnderlineOffset: "3px" }}
                 >
                   Help With My Assignments
                 </a>{" "}
@@ -203,17 +133,17 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 05 CITATION DOCTOR SANDBOX */}
-      <section id="citations" className={styles.section}>
+      {/* 05 HIGH-CONTRAST CHALK CITATION DOCTOR ROOM */}
+      <section id="citations" className={styles.sectionChalk}>
         <div className="container">
           <Reveal>
             <div className={styles.sectionHead}>
-              <span className="eyebrow">
+              <span className="eyebrow" style={{ color: "#4b4b56" }}>
                 <span className="eyebrowDot" />
                 05 · Interactive Referencing Lab
               </span>
               <h2 className={styles.sectionTitle}>
-                The <span className="serifItalic">Citation Doctor</span> clinic.
+                The <span className="serifItalic" style={{ color: "#e06500" }}>Citation Doctor</span> clinic.
               </h2>
               <p className={styles.sectionDesc}>
                 Spot the exact punctuation mistakes that quietly cost Australian and UK
@@ -226,7 +156,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 06 SERVICES BENTO */}
+      {/* 06 3D TILT SPOTLIGHT SERVICES BENTO */}
       <section id="services" className={styles.sectionAlt}>
         <div className="container">
           <Reveal>
@@ -239,8 +169,9 @@ export default function HomePage() {
                 16 specialist support desks.
               </h2>
               <p className={styles.sectionDesc}>
-                From AGLC4 and OSCOLA law reviews to nursing reflections, MBA analytics,
-                Python code walkthroughs, and doctoral chapters.
+                Hover any card to feel the 3D spotlight tilt — from AGLC4 and OSCOLA
+                law reviews to nursing reflections, MBA analytics, Python walkthroughs,
+                and doctoral chapters.
               </p>
             </div>
 
@@ -249,6 +180,7 @@ export default function HomePage() {
                 <Link
                   key={svc.slug}
                   href={`/services/${svc.slug}`}
+                  data-tilt
                   className={`${styles.bentoCard} ${idx === 0 ? styles.bentoWide : ""}`}
                 >
                   <div>
@@ -260,14 +192,14 @@ export default function HomePage() {
                     <span>
                       From AUD ${svc.startingAud.toFixed(2)} / £{(svc.startingAud * 0.52).toFixed(2)}
                     </span>
-                    <span style={{ fontWeight: 700 }}>Explore &rarr;</span>
+                    <span style={{ fontWeight: 700, color: "var(--brand)" }}>Explore &rarr;</span>
                   </div>
                 </Link>
               ))}
             </div>
 
-            <div style={{ marginTop: "1.75rem" }}>
-              <Link href="/services" className="btnPrimary">
+            <div style={{ marginTop: "1.85rem" }}>
+              <Link href="/services" className="btnAccent">
                 Browse All 16 Support Services &rarr;
               </Link>
             </div>
@@ -279,23 +211,23 @@ export default function HomePage() {
       <section id="founder" className={styles.section}>
         <div className="container">
           <Reveal>
-            <div className={styles.founderCard}>
+            <div className={styles.founderCard} data-tilt>
               <div className={styles.founderImgWrap}>
                 <img
                   src={FOUNDER.imagePath}
-                  alt="Umesh Kumar — Founder of AssignmentsPlus, Help With My Assignments, and Assigments Plus"
+                  alt="Umesh Kumar — Founder of AssignmentsPlus and Help With My Assignments"
                   width={800}
                   height={1200}
                   loading="lazy"
                 />
               </div>
-              <div>
+              <div style={{ position: "relative", zIndex: 1 }}>
                 <span className="eyebrow">
                   <span className="eyebrowDot" />
                   07 · Meet the Founder
                 </span>
                 <h2 className={styles.sectionTitle} style={{ marginTop: "0.65rem" }}>
-                  Built by <span className="serifItalic">Umesh Kumar</span>
+                  Built by <span className="serifItalic" style={{ color: "var(--brand)" }}>Umesh Kumar</span>
                 </h2>
                 <p className={styles.sectionDesc} style={{ marginBottom: "1rem" }}>
                   {FOUNDER.shortBio} Based in Bhiwani, Haryana, India, he holds an{" "}
@@ -305,30 +237,22 @@ export default function HomePage() {
                 </p>
                 <p
                   style={{
-                    color: "var(--graphite)",
+                    color: "rgba(255,255,255,0.7)",
                     fontSize: "0.94rem",
                     marginBottom: "1.5rem",
                   }}
                 >
-                  His mission unites Management, Commerce, Business Analytics (Power BI),
-                  and ethical academic coaching across three connected platforms:
-                  AssignmentsPlus,{" "}
+                  Uniting Management, Commerce, Business Analytics (Power BI), and
+                  ethical academic coaching across{" "}
+                  <strong style={{ color: "#fff" }}>AssignmentsPlus</strong> (assigmentsplus.in)
+                  and sister platform{" "}
                   <a
                     href={SISTER_SITES.helpWithMyAssignments.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    style={{ textDecoration: "underline", textUnderlineOffset: "3px" }}
+                    style={{ color: "var(--brand)", textDecoration: "underline", textUnderlineOffset: "3px" }}
                   >
                     Help With My Assignments
-                  </a>
-                  , and{" "}
-                  <a
-                    href={SISTER_SITES.assigmentsPlusIn.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{ textDecoration: "underline", textUnderlineOffset: "3px" }}
-                  >
-                    Assigments Plus
                   </a>
                   .
                 </p>
@@ -351,7 +275,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 08 GUIDES & FAQ */}
+      {/* 08 GUIDES */}
       <section className={styles.sectionAlt}>
         <div className="container">
           <Reveal>
@@ -367,7 +291,12 @@ export default function HomePage() {
 
             <div className={styles.guidesGrid}>
               {featuredGuides.map((g) => (
-                <Link key={g.slug} href={`/guides/${g.slug}`} className={styles.guideCard}>
+                <Link
+                  key={g.slug}
+                  href={`/guides/${g.slug}`}
+                  data-tilt
+                  className={styles.guideCard}
+                >
                   <div className={styles.guideThumb}>
                     <img src={g.image} alt={g.imageAlt} loading="lazy" />
                   </div>
@@ -382,7 +311,7 @@ export default function HomePage() {
               ))}
             </div>
 
-            <div style={{ marginTop: "1.6rem" }}>
+            <div style={{ marginTop: "1.75rem" }}>
               <Link href="/guides" className="btnOutline">
                 Read All 12 Study Guides &rarr;
               </Link>
@@ -391,6 +320,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* FAQ */}
       <section id="faq" className={styles.section}>
         <div className="container" style={{ maxWidth: "880px" }}>
           <Reveal>
@@ -407,31 +337,39 @@ export default function HomePage() {
             <div
               style={{
                 marginTop: "2.5rem",
-                padding: "2rem",
+                padding: "2.25rem",
                 borderRadius: "var(--r-lg)",
-                background: "var(--obsidian)",
-                color: "var(--paper)",
+                background: "linear-gradient(135deg, #ff7900 0%, #e06000 100%)",
+                color: "#07070a",
                 display: "flex",
                 flexWrap: "wrap",
                 justifyContent: "space-between",
                 alignItems: "center",
                 gap: "1.25rem",
+                boxShadow: "0 20px 60px rgba(255,121,0,0.3)",
               }}
             >
               <div>
-                <h3 style={{ margin: "0 0 0.35rem", fontSize: "1.45rem" }}>
+                <h3 style={{ margin: "0 0 0.35rem", fontSize: "1.55rem", fontWeight: 800 }}>
                   Ready to sharpen your next draft?
                 </h3>
-                <p style={{ margin: 0, color: "rgba(246,242,234,0.72)", fontSize: "0.95rem" }}>
-                  Get a transparent AUD or GBP quote in seconds and submit your brief confidentially.
+                <p style={{ margin: 0, opacity: 0.88, fontSize: "0.96rem", fontWeight: 500 }}>
+                  Get a transparent AUD or GBP quote in seconds and submit confidentially.
                 </p>
               </div>
               <div style={{ display: "flex", flexWrap: "wrap", gap: "0.7rem" }}>
-                <Link href="/contact" className="btnAccent">
+                <Link
+                  href="/contact"
+                  style={{
+                    background: "#07070a",
+                    color: "#fff",
+                    padding: "0.9rem 1.55rem",
+                    borderRadius: "999px",
+                    fontWeight: 700,
+                    fontSize: "0.94rem",
+                  }}
+                >
                   Book Tutoring / Feedback &rarr;
-                </Link>
-                <Link href="/calculator" className="btnGhostLight">
-                  Open Calculator
                 </Link>
               </div>
             </div>

@@ -3,12 +3,12 @@
   border-bottom: 1px solid var(--rule);
 }
 
-.heroUk {
-  background: linear-gradient(180deg, rgba(27, 63, 139, 0.06) 0%, rgba(246, 242, 234, 0) 100%);
+.heroAu {
+  background: linear-gradient(180deg, rgba(255, 121, 0, 0.14) 0%, rgba(7, 7, 10, 0) 100%);
 }
 
-.heroAu {
-  background: linear-gradient(180deg, rgba(217, 56, 30, 0.06) 0%, rgba(246, 242, 234, 0) 100%);
+.heroUk {
+  background: linear-gradient(180deg, rgba(59, 130, 246, 0.14) 0%, rgba(7, 7, 10, 0) 100%);
 }
 
 .title {
@@ -167,8 +167,9 @@
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  background: var(--obsidian);
-  color: var(--paper);
+  background: var(--brand);
+  color: #07070a;
+  font-weight: 700;
 }
 
 .contactGrid {

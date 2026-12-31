@@ -162,11 +162,11 @@ export default function ContactForm() {
     <form
       onSubmit={handleSubmit}
       style={{
-        background: "var(--paper-card)",
-        border: "1.5px solid var(--ink)",
+        background: "rgba(18, 19, 26, 0.9)",
+        border: "1px solid rgba(255, 121, 0, 0.4)",
         borderRadius: "var(--r-lg)",
         padding: "clamp(1.4rem, 3vw, 2.25rem)",
-        boxShadow: "8px 8px 0 var(--ink)",
+        boxShadow: "0 24px 70px rgba(0, 0, 0, 0.5)",
         display: "grid",
         gap: "1.1rem",
       }}

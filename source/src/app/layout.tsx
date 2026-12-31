@@ -4,6 +4,8 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import MobileBar from "@/components/MobileBar";
+import ClothStage from "@/components/ClothStage";
+import MotionShell from "@/components/MotionShell";
 import { SITE, SITE_URL, buildOrganizationJsonLd } from "@/lib/config";
 
 const bricolage = Bricolage_Grotesque({
@@ -29,7 +31,7 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#F6F2EA",
+  themeColor: "#07070A",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -141,6 +143,8 @@ export default function RootLayout({
         />
       </head>
       <body>
+        <ClothStage />
+        <MotionShell />
         <a href="#main-content" className="srOnly">
           Skip to main content
         </a>

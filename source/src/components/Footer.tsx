@@ -15,15 +15,27 @@ export default function Footer() {
               style={{
                 display: "inline-flex",
                 alignItems: "center",
-                gap: "0.6rem",
+                gap: "0.7rem",
                 fontWeight: 800,
-                fontSize: "1.25rem",
+                fontSize: "1.28rem",
                 letterSpacing: "-0.03em",
               }}
             >
-              <img src="/brand-mark.svg" alt="" width={30} height={30} aria-hidden="true" />
+              <span
+                style={{
+                  width: 34,
+                  height: 34,
+                  borderRadius: 8,
+                  overflow: "hidden",
+                  background: "#fff",
+                  display: "inline-flex",
+                  boxShadow: "0 0 20px rgba(255,121,0,0.4)",
+                }}
+              >
+                <img src="/logo.png" alt="AssignmentsPlus logo" width={34} height={34} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+              </span>
               <span>
-                Assignments<span style={{ color: "#D9381E" }}>Plus</span>
+                Assignments<span style={{ color: "#FF7900" }}>Plus</span>
               </span>
             </Link>
             <p className={styles.brandText}>

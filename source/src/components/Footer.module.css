@@ -1,6 +1,6 @@
 .footer {
   background: var(--obsidian);
-  color: var(--paper);
+  color: #f5f5f7;
   padding-top: clamp(3.5rem, 6vw, 5.5rem);
   padding-bottom: 2rem;
   border-top: 1px solid var(--rule-dark);
@@ -87,9 +87,9 @@
 }
 
 .sisterLink {
-  color: var(--paper);
+  color: #ffffff;
   text-decoration: underline;
-  text-decoration-color: var(--vermilion);
+  text-decoration-color: var(--brand);
   text-underline-offset: 4px;
   font-weight: 500;
 }
@@ -103,14 +103,14 @@
   font-size: clamp(3.1rem, 11.4vw, 10.5rem);
   line-height: 0.88;
   letter-spacing: -0.045em;
-  color: rgba(246, 242, 234, 0.08);
+  color: rgba(255, 255, 255, 0.08);
   user-select: none;
   padding: 1.5rem 0 0.75rem;
   white-space: nowrap;
 }
 
 .giantPlus {
-  color: rgba(217, 56, 30, 0.45);
+  color: rgba(255, 121, 0, 0.72);
 }
 
 .bottomRow {
@@ -131,7 +131,7 @@
 }
 
 .bottomLinks a:hover {
-  color: var(--paper);
+  color: #ffffff;
 }
 
 @media (max-width: 960px) {

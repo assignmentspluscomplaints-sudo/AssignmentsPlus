@@ -45,9 +45,9 @@ export default function GuidesFilter({ guides }: { guides: StudyGuide[] }) {
               type="button"
               onClick={() => setFilter(f)}
               style={{
-                border: "1px solid var(--ink)",
-                background: filter === f ? "var(--ink)" : "var(--paper-card)",
-                color: filter === f ? "var(--paper)" : "var(--ink)",
+                border: "1px solid var(--brand)",
+                background: filter === f ? "var(--brand)" : "rgba(255,255,255,0.04)",
+                color: filter === f ? "#07070a" : "#f5f5f7",
                 borderRadius: "999px",
                 padding: "0.45rem 0.9rem",
                 fontFamily: "var(--font-mono)",

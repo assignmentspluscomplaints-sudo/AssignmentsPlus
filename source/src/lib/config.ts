@@ -146,7 +146,7 @@ export const SITE = {
     process.env.NEXT_PUBLIC_WEB3FORMS_KEY ||
     "e9c615c5-d640-4bc4-9af7-23f8bc824888",
   foundingDate: "2022-06-01",
-  logoUrl: `${SITE_URL}/brand-mark.svg`,
+  logoUrl: `${SITE_URL}/logo.png`,
   highlights: [
     { value: "24/7", label: "AU & UK Time Zones" },
     { value: "100+", label: "University Subjects" },

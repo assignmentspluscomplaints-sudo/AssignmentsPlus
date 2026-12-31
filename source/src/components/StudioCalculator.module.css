@@ -15,9 +15,10 @@
 }
 
 .controlsDark {
-  background: var(--obsidian-elev);
-  border-color: var(--rule-dark);
-  color: var(--paper);
+  background: rgba(18, 19, 26, 0.88);
+  backdrop-filter: blur(14px);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #fff;
 }
 
 .groupLabel {
@@ -60,15 +61,16 @@
 }
 
 .currPillActive {
-  background: var(--ink);
-  color: var(--paper);
-  border-color: var(--ink);
+  background: var(--brand);
+  color: #07070a;
+  border-color: var(--brand);
+  font-weight: 700;
 }
 
 .controlsDark .currPillActive {
-  background: var(--vermilion);
-  border-color: var(--vermilion);
-  color: #fff;
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #07070a;
 }
 
 .select {
@@ -120,15 +122,15 @@
 }
 
 .chipActive {
-  background: var(--ink);
-  color: var(--paper);
-  border-color: var(--ink);
+  background: #ffffff;
+  color: #07070a;
+  border-color: #ffffff;
 }
 
 .controlsDark .chipActive {
-  background: var(--paper);
-  color: var(--obsidian);
-  border-color: var(--paper);
+  background: #ffffff;
+  color: #07070a;
+  border-color: #ffffff;
 }
 
 .deadlineGrid {
@@ -221,40 +223,41 @@
 .ticket {
   position: sticky;
   top: 6.5rem;
-  background: var(--paper-card);
-  color: var(--ink);
-  border: 1.5px solid var(--ink);
+  background: #ffffff;
+  color: #09090c;
+  border: 2px solid #09090c;
   border-radius: var(--r-md);
   padding: clamp(1.3rem, 2.5vw, 1.8rem);
-  box-shadow: 8px 8px 0 var(--ink);
+  box-shadow: 10px 10px 0 #ff7900;
 }
 
 .controlsDark ~ .ticket {
-  background: var(--paper);
-  color: var(--ink);
-  box-shadow: 8px 8px 0 var(--vermilion);
-  border-color: var(--paper);
+  background: #ffffff;
+  color: #09090c;
+  box-shadow: 10px 10px 0 #ff7900;
+  border-color: #ffffff;
 }
 
 .ticketHead {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1.5px dashed var(--rule-strong);
+  border-bottom: 1.5px dashed rgba(9, 9, 12, 0.25);
   padding-bottom: 0.85rem;
   margin-bottom: 1.1rem;
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+  color: #3f3f48;
 }
 
 .ticketStamp {
-  background: var(--vermilion);
-  color: #fff;
+  background: #ff7900;
+  color: #09090c;
   padding: 0.25rem 0.55rem;
   border-radius: var(--r-xs);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .priceDisplay {
@@ -280,7 +283,7 @@
 .priceDec {
   font-family: var(--font-mono);
   font-size: 1.25rem;
-  color: var(--graphite);
+  color: #4b4b56;
 }
 
 .strikeRow {
@@ -295,20 +298,20 @@
 
 .strikePrice {
   text-decoration: line-through;
-  color: var(--muted);
+  color: #6b6b78;
 }
 
 .savePill {
-  background: rgba(19, 111, 82, 0.12);
-  color: var(--emerald);
+  background: rgba(16, 185, 129, 0.14);
+  color: #047857;
   padding: 0.22rem 0.55rem;
   border-radius: var(--r-pill);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .breakdown {
-  border-top: 1px dashed var(--rule-strong);
-  border-bottom: 1px dashed var(--rule-strong);
+  border-top: 1px dashed rgba(9, 9, 12, 0.22);
+  border-bottom: 1px dashed rgba(9, 9, 12, 0.22);
   padding: 0.85rem 0;
   margin-bottom: 1rem;
   display: grid;
@@ -324,7 +327,7 @@
 }
 
 .bKey {
-  color: var(--muted);
+  color: #5b5b66;
 }
 
 .bVal {
@@ -339,7 +342,7 @@
   display: grid;
   gap: 0.4rem;
   font-size: 0.83rem;
-  color: var(--ink-soft);
+  color: #27272e;
 }
 
 .includes li {
@@ -362,15 +365,16 @@
   gap: 0.5rem;
   padding: 0.92rem 1.2rem;
   border-radius: var(--r-pill);
-  background: var(--ink);
-  color: var(--paper);
+  background: #09090c;
+  color: #ffffff;
   font-size: 0.94rem;
   font-weight: 700;
-  transition: background 0.2s, transform 0.2s;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
 }
 
 .ticketCta:hover {
-  background: var(--vermilion);
+  background: #ff7900;
+  color: #09090c;
   transform: translateY(-2px);
 }
 
@@ -378,7 +382,7 @@
   margin: 0.75rem 0 0;
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  color: var(--muted);
+  color: #5b5b66;
   text-align: center;
 }
 

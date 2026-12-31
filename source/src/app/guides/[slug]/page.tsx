@@ -121,11 +121,12 @@ export default async function GuideDetailPage({
 
           <div
             style={{
-              background: "var(--obsidian)",
-              color: "var(--paper)",
+              background: "rgba(255, 121, 0, 0.12)",
+              color: "#f5f5f7",
               borderRadius: "var(--r-md)",
               padding: "1.35rem 1.5rem",
-              borderLeft: "4px solid var(--vermilion)",
+              border: "1px solid rgba(255, 121, 0, 0.38)",
+              borderLeft: "4px solid var(--brand)",
             }}
           >
             <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.68rem", letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--vermilion)", fontWeight: 700, display: "block", marginBottom: "0.4rem" }}>

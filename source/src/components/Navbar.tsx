@@ -69,13 +69,14 @@ export default function Navbar() {
 
       <div className={styles.navInner}>
         <Link href="/" className={styles.brand} aria-label="AssignmentsPlus Home">
-          <img
-            src="/brand-mark.svg"
-            alt=""
-            width={28}
-            height={28}
-            aria-hidden="true"
-          />
+          <span className={styles.logoBox}>
+            <img
+              src="/logo.png"
+              alt="AssignmentsPlus logo"
+              width={32}
+              height={32}
+            />
+          </span>
           <span>
             Assignments<span className={styles.brandPlus}>Plus</span>
           </span>
