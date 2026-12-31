@@ -94,19 +94,22 @@ export default function ContactForm() {
       payload.append("subject", `[AssignmentsPlus · ${form.region}] ${form.supportType} — ${form.fullName}`);
       payload.append("from_name", form.fullName);
       payload.append("replyto", form.email);
+      payload.append("name", form.fullName);
+      payload.append("email", form.email);
       payload.append("Region", form.region);
-      payload.append("Full Name", form.fullName);
-      payload.append("Email", form.email);
       payload.append("Phone / WhatsApp", form.phone || "Not provided");
       payload.append("Support Type", form.supportType);
       payload.append("Deadline", form.deadline || "Flexible");
-      payload.append("Message", form.message);
+      payload.append("message", form.message);
 
       const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
+        headers: {
+          Accept: "application/json",
+        },
         body: payload,
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       if (res.ok && data.success) {
         setStatus({
           type: "success",
@@ -160,6 +163,8 @@ export default function ContactForm() {
 
   return (
     <form
+      action="https://api.web3forms.com/submit"
+      method="POST"
       onSubmit={handleSubmit}
       style={{
         background: "#ffffff",
@@ -173,11 +178,21 @@ export default function ContactForm() {
       toolname="submit_academic_enquiry"
       tooldescription="Submit an ethical academic support enquiry to AssignmentsPlus."
     >
+      <input type="hidden" name="access_key" value={SITE.web3FormsKey} />
+      <input
+        type="hidden"
+        name="subject"
+        value={`[AssignmentsPlus · ${form.region}] ${form.supportType || "General Enquiry"} — ${form.fullName || "Client"}`}
+      />
+      <input type="hidden" name="from_name" value={form.fullName || "AssignmentsPlus Website"} />
+      <input type="hidden" name="replyto" value={form.email} />
+
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", gap: "1rem" }}>
         <div style={{ minWidth: 0 }}>
           <label htmlFor="ap-name" style={labelStyle}>Full Name *</label>
           <input
             id="ap-name"
+            name="name"
             type="text"
             required
             style={inputStyle}
@@ -190,6 +205,7 @@ export default function ContactForm() {
           <label htmlFor="ap-email" style={labelStyle}>Email *</label>
           <input
             id="ap-email"
+            name="email"
             type="email"
             required
             style={inputStyle}
@@ -205,6 +221,7 @@ export default function ContactForm() {
           <label htmlFor="ap-phone" style={labelStyle}>Phone / WhatsApp</label>
           <input
             id="ap-phone"
+            name="phone"
             type="tel"
             style={inputStyle}
             value={form.phone}
@@ -216,6 +233,7 @@ export default function ContactForm() {
           <label htmlFor="ap-region" style={labelStyle}>Country Desk</label>
           <select
             id="ap-region"
+            name="region"
             style={inputStyle}
             value={form.region}
             onChange={(e) =>
@@ -234,6 +252,7 @@ export default function ContactForm() {
           <label htmlFor="ap-type" style={labelStyle}>Support Type *</label>
           <select
             id="ap-type"
+            name="support_type"
             required
             style={inputStyle}
             value={form.supportType}
@@ -249,6 +268,7 @@ export default function ContactForm() {
           <label htmlFor="ap-deadline" style={labelStyle}>Target Deadline</label>
           <input
             id="ap-deadline"
+            name="deadline"
             type="date"
             style={inputStyle}
             value={form.deadline}
@@ -261,6 +281,7 @@ export default function ContactForm() {
         <label htmlFor="ap-message" style={labelStyle}>Brief, Word Count &amp; Feedback Needed *</label>
         <textarea
           id="ap-message"
+          name="message"
           rows={5}
           required
           style={{ ...inputStyle, resize: "vertical" }}

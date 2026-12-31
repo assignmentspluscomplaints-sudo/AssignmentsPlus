@@ -144,7 +144,7 @@ export const SITE = {
   whatsappHref: "https://wa.me/918307449029",
   web3FormsKey:
     process.env.NEXT_PUBLIC_WEB3FORMS_KEY ||
-    "e9c615c5-d640-4bc4-9af7-23f8bc824888",
+    "babd3816-d34e-4f4e-9f24-404238062261",
   foundingDate: "2022-06-01",
   logoUrl: `${SITE_URL}/logo.png`,
   highlights: [
