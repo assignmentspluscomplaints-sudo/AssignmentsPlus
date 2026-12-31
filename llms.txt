@@ -15,6 +15,10 @@
 - [Australia Hub](https://assigmentsplus.in/australia): Australian university support (AGLC4, APA 7th, Australian Harvard, AUD pricing).
 - [United Kingdom Hub](https://assigmentsplus.in/uk): UK university support (OSCOLA, Cite Them Right Harvard, MHRA, GBP pricing).
 - [Umesh Kumar — Founder Profile](https://assigmentsplus.in/umesh-kumar): Verified biography, education (MCA KUK, BLIS IGNOU), certifications, and ventures.
+- [Shop — 50 Fixed Packages](https://assigmentsplus.in/shop/): Calculator-priced PPTX presentations (5–30 slides), essays, law, nursing, MBA, engineering & dissertation coaching in AUD & GBP.
+- [Google Shopping Feed (AU)](https://assigmentsplus.in/google-shopping.xml): Merchant Center RSS 2.0 XML product feed (50 products in AUD).
+- [Google Shopping Feed (UK)](https://assigmentsplus.in/google-shopping-uk.xml): Merchant Center RSS 2.0 XML product feed (50 products in GBP).
+- [Products JSON Catalog](https://assigmentsplus.in/products.json): Machine-readable JSON feed of all 50 packages.
 - [Price Calculator](https://assigmentsplus.in/calculator): Multi-currency quote studio matching helpwithmyassignments.com rates.
 - [All Services](https://assigmentsplus.in/services): 16 specialist tutoring, feedback, proofreading & citation-audit desks.
 - [Study Guides](https://assigmentsplus.in/guides): Free answer-first AU & UK academic guides authored by Umesh Kumar.

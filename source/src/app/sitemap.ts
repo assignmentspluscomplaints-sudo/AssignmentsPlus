@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/config";
 import { SERVICES } from "@/data/services";
 import { STUDY_GUIDES } from "@/data/guides";
+import { SHOPPING_PRODUCTS } from "@/data/products";
 
 export const dynamic = "force-static";
 
@@ -46,6 +47,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       },
     },
     { url: `${SITE_URL}/umesh-kumar`, lastModified: now, changeFrequency: "monthly", priority: 0.95 },
+    { url: `${SITE_URL}/shop`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: `${SITE_URL}/calculator`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: `${SITE_URL}/services`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: `${SITE_URL}/guides`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
@@ -70,5 +72,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...core, ...serviceEntries, ...guideEntries];
+  const productEntries: MetadataRoute.Sitemap = SHOPPING_PRODUCTS.map((p) => ({
+    url: `${SITE_URL}/shop/${p.slug}/`,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: 0.8,
+  }));
+
+  return [...core, ...serviceEntries, ...guideEntries, ...productEntries];
 }

@@ -66,7 +66,10 @@ export default function Footer() {
             <ul className={styles.list}>
               <li><Link className={styles.link} href="/australia">Australia Hub (en-AU)</Link></li>
               <li><Link className={styles.link} href="/uk">United Kingdom Hub (en-GB)</Link></li>
+              <li><Link className={styles.link} href="/shop">Shop (50 Packages)</Link></li>
               <li><Link className={styles.link} href="/calculator">Price Calculator</Link></li>
+              <li><a className={styles.link} href="/google-shopping.xml">Google Shopping XML (AU)</a></li>
+              <li><a className={styles.link} href="/google-shopping-uk.xml">Google Shopping XML (UK)</a></li>
               <li><Link className={styles.link} href="/guides">Study Guides &amp; Blog</Link></li>
               <li><Link className={styles.link} href="/contact">Contact &amp; Book</Link></li>
               <li><a className={styles.link} href="/llms.txt">llms.txt (AI Index)</a></li>

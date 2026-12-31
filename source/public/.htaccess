@@ -34,7 +34,7 @@ Options -Indexes
   </IfModule>
 </FilesMatch>
 
-<FilesMatch "^(llms\.txt|llms-full\.txt|robots\.txt|index\.md|sitemap\.xml|rss\.xml)$">
+<FilesMatch "^(llms\.txt|llms-full\.txt|robots\.txt|index\.md|sitemap\.xml|rss\.xml|google-shopping\.xml|google-shopping-uk\.xml|products\.json)$">
   <IfModule mod_headers.c>
     Header set Access-Control-Allow-Origin "*"
     Header set X-Robots-Tag "all"

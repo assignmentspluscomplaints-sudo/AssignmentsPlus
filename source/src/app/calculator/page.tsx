@@ -53,6 +53,11 @@ export default function CalculatorPage() {
             Select your currency (AUD, GBP, NZD, USD, CAD, or INR), support discipline,
             academic level, word or slide count, and deadline to see your live estimate.
           </p>
+          <div style={{ marginTop: "1.2rem" }}>
+            <Link href="/shop" className="btnOutline">
+              Browse 50 Pre-Priced Packages (incl. 10 &amp; 12 Slide PPTX) &rarr;
+            </Link>
+          </div>
         </div>
       </section>
 

@@ -6,10 +6,11 @@ import { useEffect, useState } from "react";
 import styles from "./Navbar.module.css";
 
 const NAV_LINKS = [
+  { href: "/shop", label: "Shop" },
   { href: "/services", label: "Services" },
   { href: "/calculator", label: "Calculator" },
   { href: "/australia", label: "Australia" },
-  { href: "/uk", label: "United Kingdom" },
+  { href: "/uk", label: "UK" },
   { href: "/guides", label: "Guides" },
   { href: "/umesh-kumar", label: "Umesh Kumar" },
 ];
