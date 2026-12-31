@@ -115,6 +115,14 @@ export const metadata: Metadata = {
     },
   },
   ...(Object.keys(verification).length > 0 ? { verification } : {}),
+  icons: {
+    icon: [
+      { url: "/favicon.png", type: "image/png", sizes: "64x64" },
+      { url: "/brand-mark.svg", type: "image/svg+xml" },
+    ],
+    shortcut: "/favicon.png",
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   category: "education",
   applicationName: SITE.name,
   referrer: "origin-when-cross-origin",

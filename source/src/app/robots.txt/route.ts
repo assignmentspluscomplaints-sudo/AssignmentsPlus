@@ -48,7 +48,12 @@ export async function GET() {
     );
   }
 
-  lines.push(`Sitemap: ${SITE_URL}/sitemap.xml`, `Host: ${SITE_URL}`, ``);
+  lines.push(
+    `Sitemap: ${SITE_URL}/sitemap.xml`,
+    `Sitemap: ${SITE_URL}/sitemap-images.xml`,
+    `Host: ${SITE_URL}`,
+    ``
+  );
 
   return new Response(lines.join("\n"), {
     status: 200,

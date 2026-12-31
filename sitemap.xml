@@ -1,555 +1,918 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-<url>
-<loc>https://assigmentsplus.in/</loc>
-<xhtml:link rel="alternate" hreflang="en-AU" href="https://assigmentsplus.in/australia/" />
-<xhtml:link rel="alternate" hreflang="en-GB" href="https://assigmentsplus.in/uk/" />
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>1</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/australia/</loc>
-<xhtml:link rel="alternate" hreflang="en-AU" href="https://assigmentsplus.in/australia/" />
-<xhtml:link rel="alternate" hreflang="en-GB" href="https://assigmentsplus.in/uk/" />
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.95</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/uk/</loc>
-<xhtml:link rel="alternate" hreflang="en-GB" href="https://assigmentsplus.in/uk/" />
-<xhtml:link rel="alternate" hreflang="en-AU" href="https://assigmentsplus.in/australia/" />
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.95</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/umesh-kumar/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>monthly</changefreq>
-<priority>0.95</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.92</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/calculator/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.9</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/services/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.9</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/guides/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.9</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/about/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>monthly</changefreq>
-<priority>0.75</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/contact/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>monthly</changefreq>
-<priority>0.85</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/privacy-policy/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>yearly</changefreq>
-<priority>0.35</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/terms/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>yearly</changefreq>
-<priority>0.35</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/refund-policy/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>yearly</changefreq>
-<priority>0.4</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/services/assignment-support/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.85</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/services/essay-feedback/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.85</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/services/dissertation-coaching/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.85</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/services/law-aglc-oscola/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.85</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/services/nursing-healthcare/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.85</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/services/mba-strategy/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.85</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/services/finance-accounting/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.85</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/services/programming-cs/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.85</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/services/engineering-reports/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.85</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/services/research-paper-guidance/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.85</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/services/case-study-analysis/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.85</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/services/coursework-guidance/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.85</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/services/psychology-lab-reports/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.85</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/services/science-lab-reports/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.85</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/services/editing-proofreading/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.85</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/services/urgent-draft-review/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.85</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/guides/aglc4-referencing-guide-australia/</loc>
-<lastmod>2026-12-28T00:00:00.000Z</lastmod>
-<changefreq>monthly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/guides/oscola-referencing-guide-uk/</loc>
-<lastmod>2026-12-28T00:00:00.000Z</lastmod>
-<changefreq>monthly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/guides/apa-7-referencing-guide-au-uk/</loc>
-<lastmod>2026-12-27T00:00:00.000Z</lastmod>
-<changefreq>monthly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/guides/harvard-referencing-guide-au-uk/</loc>
-<lastmod>2026-12-27T00:00:00.000Z</lastmod>
-<changefreq>monthly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/guides/balancing-part-time-work-uni-australia/</loc>
-<lastmod>2026-12-26T00:00:00.000Z</lastmod>
-<changefreq>monthly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/guides/balancing-part-time-work-uni-uk/</loc>
-<lastmod>2026-12-26T00:00:00.000Z</lastmod>
-<changefreq>monthly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/guides/first-class-critical-analysis-essay-uk/</loc>
-<lastmod>2026-12-25T00:00:00.000Z</lastmod>
-<changefreq>monthly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/guides/nursing-reflection-gibbs-au-uk/</loc>
-<lastmod>2026-12-28T00:00:00.000Z</lastmod>
-<changefreq>monthly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/guides/mba-business-report-working-students/</loc>
-<lastmod>2026-12-28T00:00:00.000Z</lastmod>
-<changefreq>monthly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/guides/editing-checklist-turnitin-au-uk/</loc>
-<lastmod>2026-12-30T00:00:00.000Z</lastmod>
-<changefreq>monthly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/guides/dissertation-plan-working-students-uk/</loc>
-<lastmod>2026-12-30T00:00:00.000Z</lastmod>
-<changefreq>monthly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/guides/academic-integrity-au-uk/</loc>
-<lastmod>2026-12-30T00:00:00.000Z</lastmod>
-<changefreq>monthly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/5-slide-pptx-presentation-coaching/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/8-slide-pptx-presentation-coaching/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/10-slide-pptx-presentation-coaching/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/12-slide-pptx-presentation-coaching/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/15-slide-pptx-presentation-coaching/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/20-slide-pptx-presentation-coaching/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/25-slide-pptx-presentation-coaching/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/30-slide-pptx-presentation-coaching/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/10-slide-pptx-masters-7-days/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/12-slide-pptx-express-48-hours/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/1000-word-essay-feedback-coaching/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/1500-word-essay-feedback-coaching/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/2000-word-essay-feedback-coaching/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/2500-word-essay-feedback-coaching/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/3000-word-essay-feedback-coaching/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/2000-word-masters-essay-feedback/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/1500-word-essay-express-48-hours/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/2000-word-essay-priority-24-hours/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/1500-word-law-irac-review/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/2000-word-law-aglc4-oscola-feedback/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/3000-word-law-research-paper-review/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/2500-word-masters-law-llm-feedback/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/4000-word-law-dissertation-chapter/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/1500-word-law-express-48h/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/1500-word-nursing-gibbs-reflection/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/2000-word-nursing-care-plan-feedback/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/2500-word-nursing-picot-review/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/3000-word-masters-nursing-feedback/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/1500-word-nursing-express-48h/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/1500-word-business-case-study/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/2000-word-business-case-study/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/3000-word-business-case-study/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/2500-word-mba-strategy-report/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/3500-word-mba-analytics-report/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/5000-word-mba-capstone-coaching/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/1000-word-coursework-support/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/2000-word-coursework-support/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/2000-word-research-paper-guidance/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/3000-word-research-paper-guidance/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/4000-word-research-paper-masters/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/1500-word-programming-code-review/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/2500-word-computer-science-report/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/2000-word-engineering-report-review/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/3000-word-engineering-report-review/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/4000-word-engineering-masters-report/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/1500-word-science-lab-report-review/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/5000-word-dissertation-chapter-coaching/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/8000-word-dissertation-coaching/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/12000-word-masters-dissertation-coaching/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://assigmentsplus.in/shop/15000-word-phd-thesis-chapter-review/</loc>
-<lastmod>2026-12-31T08:10:41.756Z</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://assigmentsplus.in/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://assigmentsplus.in/australia/" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://assigmentsplus.in/uk/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://assigmentsplus.in/" />
+    <image:image>
+      <image:loc>https://assigmentsplus.in/logo.png</image:loc>
+      <image:title>AssignmentsPlus Official Logo</image:title>
+      <image:caption>AssignmentsPlus transparent Swiss orange plus logo</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/campus.webp</image:loc>
+      <image:title>AssignmentsPlus Australia &amp; UK Academic Studio</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/australia/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://assigmentsplus.in/australia/" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://assigmentsplus.in/uk/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://assigmentsplus.in/" />
+    <image:image>
+      <image:loc>https://assigmentsplus.in/auuniversities/melbourne.png</image:loc>
+      <image:title>University of Melbourne formatting reference</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/auuniversities/usyd.png</image:loc>
+      <image:title>University of Sydney formatting reference</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/auuniversities/unsw.png</image:loc>
+      <image:title>UNSW Sydney formatting reference</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/auuniversities/Monash.png</image:loc>
+      <image:title>Monash University formatting reference</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/uk/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="en-AU" href="https://assigmentsplus.in/australia/" />
+    <xhtml:link rel="alternate" hreflang="en-GB" href="https://assigmentsplus.in/uk/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://assigmentsplus.in/" />
+    <image:image>
+      <image:loc>https://assigmentsplus.in/ukuniversities/University of Manchester.png</image:loc>
+      <image:title>University of Manchester formatting reference</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/ukuniversities/University of Birmingham.png</image:loc>
+      <image:title>University of Birmingham formatting reference</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/ukuniversities/University of Nottingham.png</image:loc>
+      <image:title>University of Nottingham formatting reference</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/umesh-kumar/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/umesh-kumar-founder.webp</image:loc>
+      <image:title>Umesh Kumar — Founder of AssignmentsPlus &amp; Help With My Assignments</image:title>
+      <image:caption>Official founder portrait of Umesh Kumar (Umesh Kumar Malik), Bhiwani, Haryana, India</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/calculator/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/services/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/guides/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/contact/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/about/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/sitemap/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.60</priority>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/privacy-policy/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.35</priority>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/terms/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.35</priority>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/refund-policy/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.40</priority>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/services/assignment-support/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/services/essay-feedback/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/services/dissertation-coaching/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/services/law-aglc-oscola/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/services/nursing-healthcare/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/services/mba-strategy/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/services/finance-accounting/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/services/programming-cs/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/services/engineering-reports/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/services/research-paper-guidance/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/services/case-study-analysis/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/services/coursework-guidance/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/services/psychology-lab-reports/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/services/science-lab-reports/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/services/editing-proofreading/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/services/urgent-draft-review/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/guides/aglc4-referencing-guide-australia/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.86</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/law.webp</image:loc>
+      <image:title>AGLC4 Referencing Guide for Australian Law Students (With Examples)</image:title>
+      <image:caption>Australian law library books representing AGLC4 referencing rules</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/guides/oscola-referencing-guide-uk/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.86</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/law.webp</image:loc>
+      <image:title>OSCOLA Referencing Guide for UK Law Students (Quick Masterclass)</image:title>
+      <image:caption>UK law statutes and legal referencing guide for OSCOLA</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/guides/apa-7-referencing-guide-au-uk/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.86</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/writing.webp</image:loc>
+      <image:title>APA 7th Referencing Guide for Australian &amp; UK Universities</image:title>
+      <image:caption>Academic desk with APA 7th citation notes</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/guides/harvard-referencing-guide-au-uk/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.86</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/research.webp</image:loc>
+      <image:title>Australian Harvard vs. UK Cite Them Right Harvard: Key Differences</image:title>
+      <image:caption>University student comparing Australian and UK Harvard citation guides</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/guides/balancing-part-time-work-uni-australia/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.86</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/campus.webp</image:loc>
+      <image:title>Balancing Part-Time Work &amp; University Assignments in Australia</image:title>
+      <image:caption>Australian university campus courtyard</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/guides/balancing-part-time-work-uni-uk/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.86</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/campus.webp</image:loc>
+      <image:title>Balancing Part-Time Shifts &amp; First-Class Essays in the UK</image:title>
+      <image:caption>UK university campus architecture</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/guides/first-class-critical-analysis-essay-uk/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.86</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/writing.webp</image:loc>
+      <image:title>How to Write a First-Class (70%+) Critical Analysis Essay in the UK</image:title>
+      <image:caption>Notebook and pen outlining a critical analysis essay</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/guides/nursing-reflection-gibbs-au-uk/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.86</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/data.webp</image:loc>
+      <image:title>Nursing Reflective Writing: Gibbs &amp; Driscoll Cycles (AU &amp; UK)</image:title>
+      <image:caption>Healthcare student reviewing nursing reflection notes</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/guides/mba-business-report-working-students/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.86</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/business.webp</image:loc>
+      <image:title>MBA Business Report Structure for Working Professionals (AU &amp; UK)</image:title>
+      <image:caption>Business strategy report and analytics charts</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/guides/editing-checklist-turnitin-au-uk/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.86</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/ux.webp</image:loc>
+      <image:title>12-Point Proofreading &amp; Pre-Submission Checklist Before Turnitin</image:title>
+      <image:caption>Pre-submission proofreading checklist on desk</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/guides/dissertation-plan-working-students-uk/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.86</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/tech.webp</image:loc>
+      <image:title>Dissertation Time-Management Plan for Working Students (UK &amp; AU)</image:title>
+      <image:caption>Laptop and printed timeline for dissertation planning</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/guides/academic-integrity-au-uk/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.86</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/ai.webp</image:loc>
+      <image:title>Academic Integrity &amp; Ethical Study Support in Australia and the UK</image:title>
+      <image:caption>Student reviewing university academic integrity guidelines</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/5-slide-pptx-presentation-coaching/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/ux.webp</image:loc>
+      <image:title>5-Slide PPTX Presentation Coaching &amp; Design Feedback (AP-PPT-05-UG-14D)</image:title>
+      <image:caption>5-slide PowerPoint structure, visual hierarchy, speaker-note &amp; citation feedback (14-day undergraduate rate). — AUD $10.91 / GBP £5.67</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/8-slide-pptx-presentation-coaching/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/ux.webp</image:loc>
+      <image:title>8-Slide PPTX Presentation Coaching &amp; Speaker Notes (AP-PPT-08-UG-14D)</image:title>
+      <image:caption>8-slide PowerPoint review for undergraduate seminars with layout polish &amp; citation checks. — AUD $17.45 / GBP £9.08</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/10-slide-pptx-presentation-coaching/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/ux.webp</image:loc>
+      <image:title>10-Slide PPTX Presentation Coaching &amp; Review (AP-PPT-10-UG-14D)</image:title>
+      <image:caption>Popular 10-slide PowerPoint deck coaching — exact ₹120/slide base rate converted to AUD &amp; GBP. — AUD $21.82 / GBP £11.35</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/12-slide-pptx-presentation-coaching/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/ux.webp</image:loc>
+      <image:title>12-Slide PPTX Presentation Coaching &amp; Review (AP-PPT-12-UG-14D)</image:title>
+      <image:caption>12-slide PowerPoint coaching package tailored for 10-minute AU &amp; UK university assessments. — AUD $26.18 / GBP £13.61</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/15-slide-pptx-presentation-coaching/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/business.webp</image:loc>
+      <image:title>15-Slide PPTX Presentation Coaching &amp; Visual Audit (AP-PPT-15-UG-14D)</image:title>
+      <image:caption>15-slide PowerPoint feedback for group projects, case pitches &amp; module capstones. — AUD $32.73 / GBP £17.02</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/20-slide-pptx-presentation-coaching/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/business.webp</image:loc>
+      <image:title>20-Slide PPTX Presentation Coaching &amp; Structure Plan (AP-PPT-20-UG-14D)</image:title>
+      <image:caption>20-slide PowerPoint structural audit for extended seminar decks &amp; viva presentations. — AUD $43.64 / GBP £22.69</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/25-slide-pptx-presentation-coaching/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/data.webp</image:loc>
+      <image:title>25-Slide PPTX Presentation Coaching (Extended Deck) (AP-PPT-25-UG-14D)</image:title>
+      <image:caption>25-slide PowerPoint coaching for project showcases, research briefings &amp; honours decks. — AUD $54.55 / GBP £28.36</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/30-slide-pptx-presentation-coaching/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/data.webp</image:loc>
+      <image:title>30-Slide PPTX Presentation Coaching (Full Showcase) (AP-PPT-30-UG-14D)</image:title>
+      <image:caption>30-slide PowerPoint full-deck review with executive narrative, visuals &amp; speaker timing. — AUD $65.45 / GBP £34.04</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/10-slide-pptx-masters-7-days/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/business.webp</image:loc>
+      <image:title>10-Slide PPTX Masters / MBA Deck Coaching (7 Days) (AP-PPT-10-MS-7D)</image:title>
+      <image:caption>Postgraduate 10-slide MBA/Masters pitch deck review delivered within 7 days. — AUD $32.40 / GBP £16.85</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/12-slide-pptx-express-48-hours/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/ux.webp</image:loc>
+      <image:title>12-Slide PPTX Express Presentation Review (48 Hours) (AP-PPT-12-UG-48H)</image:title>
+      <image:caption>Fast 48-hour express feedback on a 12-slide PowerPoint assessment deck. — AUD $36.65 / GBP £19.06</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/1000-word-essay-feedback-coaching/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/writing.webp</image:loc>
+      <image:title>1,000-Word Essay Feedback &amp; Proofreading (AP-ESS-1000-UG-14D)</image:title>
+      <image:caption>Annotated feedback, structure &amp; referencing review for a 1,000-word undergraduate essay. — AUD $18.15 / GBP £9.44</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/1500-word-essay-feedback-coaching/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/writing.webp</image:loc>
+      <image:title>1,500-Word Essay Feedback &amp; Structure Coaching (AP-ESS-1500-UG-14D)</image:title>
+      <image:caption>1,500-word university essay margin comments, rubric check &amp; APA 7 / Harvard citation audit. — AUD $27.22 / GBP £14.16</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/2000-word-essay-feedback-coaching/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/writing.webp</image:loc>
+      <image:title>2,000-Word Essay Feedback &amp; Citation Audit (AP-ESS-2000-UG-14D)</image:title>
+      <image:caption>Our flagship 2,000-word undergraduate essay feedback package (AUD &amp; GBP calculator rate). — AUD $36.30 / GBP £18.88</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/2500-word-essay-feedback-coaching/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/research.webp</image:loc>
+      <image:title>2,500-Word Critical Analysis Essay Feedback (AP-ESS-2500-UG-14D)</image:title>
+      <image:caption>Deep critical-evaluation review for 2,500-word HD / First-Class target essays. — AUD $45.38 / GBP £23.60</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/3000-word-essay-feedback-coaching/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/research.webp</image:loc>
+      <image:title>3,000-Word Extended Essay Feedback &amp; Editing (AP-ESS-3000-UG-14D)</image:title>
+      <image:caption>Comprehensive editing &amp; rubric alignment for a 3,000-word long-form essay. — AUD $54.45 / GBP £28.31</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/2000-word-masters-essay-feedback/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/campus.webp</image:loc>
+      <image:title>2,000-Word Masters Essay Coaching &amp; Feedback (AP-ESS-2000-MS-14D)</image:title>
+      <image:caption>Postgraduate-level critical synthesis &amp; tone review for a 2,000-word Masters essay. — AUD $49.01 / GBP £25.48</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/1500-word-essay-express-48-hours/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/writing.webp</image:loc>
+      <image:title>1,500-Word Essay Express Review (48 Hours) (AP-ESS-1500-UG-48H)</image:title>
+      <image:caption>Fast 48-hour express feedback and proofreading pass on a 1,500-word draft. — AUD $38.11 / GBP £19.82</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/2000-word-essay-priority-24-hours/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/writing.webp</image:loc>
+      <image:title>2,000-Word Essay Priority Review (24 Hours) (AP-ESS-2000-UG-24H)</image:title>
+      <image:caption>Priority 24-hour draft feedback &amp; Turnitin readiness check for urgent AU/UK deadlines. — AUD $58.08 / GBP £30.20</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/1500-word-law-irac-review/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/law.webp</image:loc>
+      <image:title>1,500-Word Law IRAC Problem Question Review (AP-LAW-1500-UG-14D)</image:title>
+      <image:caption>Issue-spotting, IRAC reasoning &amp; AGLC4 / OSCOLA footnote check for a 1,500-word law paper. — AUD $36.00 / GBP £18.72</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/2000-word-law-aglc4-oscola-feedback/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/law.webp</image:loc>
+      <image:title>2,000-Word Law Essay Feedback (AGLC4 / OSCOLA) (AP-LAW-2000-UG-14D)</image:title>
+      <image:caption>Full legal argument critique and AGLC4 / OSCOLA pinpoint audit for a 2,000-word essay. — AUD $48.00 / GBP £24.96</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/3000-word-law-research-paper-review/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/law.webp</image:loc>
+      <image:title>3,000-Word Law Research Paper Review (AP-LAW-3000-UG-14D)</image:title>
+      <image:caption>Extended legal essay coaching with table-of-cases &amp; bibliography formatting check. — AUD $72.00 / GBP £37.44</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/2500-word-masters-law-llm-feedback/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/law.webp</image:loc>
+      <image:title>2,500-Word LLM / JD Law Paper Feedback (AP-LAW-2500-MS-14D)</image:title>
+      <image:caption>Postgraduate JD/LLM legal reasoning &amp; scholarly citation review (AU &amp; UK). — AUD $81.00 / GBP £42.12</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/4000-word-law-dissertation-chapter/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/law.webp</image:loc>
+      <image:title>4,000-Word Law Extended Research Chapter Review (AP-LAW-4000-UG-14D)</image:title>
+      <image:caption>Deep review for 4,000-word honours legal research papers &amp; moot memorials. — AUD $96.00 / GBP £49.92</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/1500-word-law-express-48h/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/law.webp</image:loc>
+      <image:title>1,500-Word Law Footnote &amp; Clarity Audit (48 Hours) (AP-LAW-1500-UG-48H)</image:title>
+      <image:caption>Fast 48-hour AGLC4 or OSCOLA footnote compliance audit + clarity polish. — AUD $50.40 / GBP £26.21</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/1500-word-nursing-gibbs-reflection/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/data.webp</image:loc>
+      <image:title>1,500-Word Nursing Reflection Coaching (Gibbs / Driscoll) (AP-NUR-1500-UG-14D)</image:title>
+      <image:caption>Balance description vs. analysis in a 1,500-word NMBA/NMC-aligned nursing reflection. — AUD $33.75 / GBP £17.55</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/2000-word-nursing-care-plan-feedback/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/data.webp</image:loc>
+      <image:title>2,000-Word Nursing Care Plan &amp; Evidence Review (AP-NUR-2000-UG-14D)</image:title>
+      <image:caption>Evidence-based nursing care plan &amp; PICOT feedback aligned with ACSQHC / NICE. — AUD $45.00 / GBP £23.40</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/2500-word-nursing-picot-review/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/data.webp</image:loc>
+      <image:title>2,500-Word Nursing PICOT &amp; Literature Review (AP-NUR-2500-UG-14D)</image:title>
+      <image:caption>Critical appraisal &amp; clinical synthesis review for a 2,500-word nursing assessment. — AUD $56.25 / GBP £29.25</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/3000-word-masters-nursing-feedback/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/data.webp</image:loc>
+      <image:title>3,000-Word Masters Healthcare Report Feedback (AP-NUR-3000-MS-14D)</image:title>
+      <image:caption>Postgraduate healthcare policy, leadership &amp; evidence-synthesis coaching. — AUD $91.13 / GBP £47.39</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/1500-word-nursing-express-48h/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/data.webp</image:loc>
+      <image:title>1,500-Word Nursing Draft Express Check (48 Hours) (AP-NUR-1500-UG-48H)</image:title>
+      <image:caption>Fast 48-hour confidentiality, Gibbs balance &amp; APA 7th nursing review. — AUD $47.25 / GBP £24.57</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/1500-word-business-case-study/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/business.webp</image:loc>
+      <image:title>1,500-Word Business Case Study Coaching (AP-CAS-1500-UG-14D)</image:title>
+      <image:caption>SWOT/PESTLE framework linkage &amp; recommendation critique for a 1,500-word case study. — AUD $36.30 / GBP £18.88</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/2000-word-business-case-study/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/business.webp</image:loc>
+      <image:title>2,000-Word Business Case Study Review (AP-CAS-2000-UG-14D)</image:title>
+      <image:caption>Comprehensive analysis, framework depth &amp; financial commentary check (2,000 words). — AUD $48.40 / GBP £25.17</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/3000-word-business-case-study/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/finance.webp</image:loc>
+      <image:title>3,000-Word Strategic Case Study Audit (AP-CAS-3000-UG-14D)</image:title>
+      <image:caption>Extended 3,000-word case evaluation with KPI roadmap &amp; feasibility critique. — AUD $72.60 / GBP £37.75</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/2500-word-mba-strategy-report/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/business.webp</image:loc>
+      <image:title>2,500-Word MBA Strategy Report Coaching (AP-MBA-2500-MS-14D)</image:title>
+      <image:caption>Executive-grade MBA report structure, Power BI / chart insight &amp; ROI feedback. — AUD $92.81 / GBP £48.26</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/3500-word-mba-analytics-report/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/finance.webp</image:loc>
+      <image:title>3,500-Word MBA Business Analytics Report Review (AP-MBA-3500-MS-14D)</image:title>
+      <image:caption>Deep review of MBA reports combining financial modeling, Excel &amp; Power BI narratives. — AUD $129.94 / GBP £67.57</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/5000-word-mba-capstone-coaching/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/business.webp</image:loc>
+      <image:title>5,000-Word MBA Capstone Project Coaching (AP-MBA-5000-MS-14D)</image:title>
+      <image:caption>End-to-end structural feedback for a 5,000-word MBA capstone or consultancy report. — AUD $185.63 / GBP £96.53</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/1000-word-coursework-support/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/campus.webp</image:loc>
+      <image:title>1,000-Word Coursework Support &amp; Proofreading (AP-CW-1000-UG-14D)</image:title>
+      <image:caption>Our most affordable entry package — 1,000-word coursework review &amp; citation check. — AUD $16.50 / GBP £8.58</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/2000-word-coursework-support/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/campus.webp</image:loc>
+      <image:title>2,000-Word Coursework Guidance &amp; Feedback (AP-CW-2000-UG-14D)</image:title>
+      <image:caption>Full rubric alignment, clarity edit &amp; citation check on a 2,000-word module task. — AUD $33.00 / GBP £17.16</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/2000-word-research-paper-guidance/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/research.webp</image:loc>
+      <image:title>2,000-Word Research Paper Synthesis Review (AP-RES-2000-UG-14D)</image:title>
+      <image:caption>Source-quality audit, thematic synthesis &amp; IMRaD check for a 2,000-word paper. — AUD $43.56 / GBP £22.65</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/3000-word-research-paper-guidance/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/research.webp</image:loc>
+      <image:title>3,000-Word Research Paper Feedback &amp; Audit (AP-RES-3000-UG-14D)</image:title>
+      <image:caption>Extended peer-reviewed evidence check &amp; structural feedback (3,000 words). — AUD $65.34 / GBP £33.98</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/4000-word-research-paper-masters/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/research.webp</image:loc>
+      <image:title>4,000-Word Masters Research Paper Review (AP-RES-4000-MS-14D)</image:title>
+      <image:caption>Postgraduate research synthesis, tone &amp; methodology review (4,000 words). — AUD $117.61 / GBP £61.16</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/1500-word-programming-code-review/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/cyber.webp</image:loc>
+      <image:title>Programming &amp; Code Review Coaching (1,500-Word Eq.) (AP-PRG-1500-UG-14D)</image:title>
+      <image:caption>Python, Java, JS, SQL or C++ debugging walkthrough &amp; documentation feedback. — AUD $39.93 / GBP £20.76</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/2500-word-computer-science-report/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/ai.webp</image:loc>
+      <image:title>2,500-Word Computer Science &amp; AI Report Review (AP-PRG-2500-UG-14D)</image:title>
+      <image:caption>Technical review for ML, cybersecurity, networking &amp; database reports. — AUD $66.55 / GBP £34.61</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/2000-word-engineering-report-review/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/tech.webp</image:loc>
+      <image:title>2,000-Word Engineering Design Report Review (AP-ENG-2000-UG-14D)</image:title>
+      <image:caption>IMRaD clarity, equation numbering, figure captions &amp; IEEE citation audit. — AUD $52.00 / GBP £27.04</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/3000-word-engineering-report-review/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/tech.webp</image:loc>
+      <image:title>3,000-Word Engineering Technical Report Coaching (AP-ENG-3000-UG-14D)</image:title>
+      <image:caption>Extended design-tradeoff, risk &amp; standards-referencing review (3,000 words). — AUD $78.00 / GBP £40.56</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/4000-word-engineering-masters-report/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/agile.webp</image:loc>
+      <image:title>4,000-Word Masters Engineering Report Review (AP-ENG-4000-MS-14D)</image:title>
+      <image:caption>Postgraduate engineering capstone &amp; methodology documentation review. — AUD $140.40 / GBP £73.01</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/1500-word-science-lab-report-review/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/data.webp</image:loc>
+      <image:title>1,500-Word Science / Psychology Lab Report Review (AP-LAB-1500-UG-14D)</image:title>
+      <image:caption>APA 7th stats notation, error analysis &amp; IMRaD check for a 1,500-word lab report. — AUD $29.70 / GBP £15.44</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/5000-word-dissertation-chapter-coaching/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/research.webp</image:loc>
+      <image:title>5,000-Word Dissertation Chapter Coaching (AP-DIS-5000-UG-14D)</image:title>
+      <image:caption>Focused chapter coaching for proposals, lit reviews or methodology sections. — AUD $151.25 / GBP £78.65</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/8000-word-dissertation-coaching/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/campus.webp</image:loc>
+      <image:title>8,000-Word Undergraduate Dissertation Review (AP-DIS-8000-UG-14D)</image:title>
+      <image:caption>Full-project structure, cohesion &amp; citation review for an 8,000-word dissertation. — AUD $242.00 / GBP £125.84</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/12000-word-masters-dissertation-coaching/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/campus.webp</image:loc>
+      <image:title>12,000-Word Masters Dissertation Coaching (AP-DIS-12000-MS-14D)</image:title>
+      <image:caption>Complete 12,000-word UK/AU Masters dissertation structural &amp; editing review. — AUD $490.05 / GBP £254.83</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://assigmentsplus.in/shop/15000-word-phd-thesis-chapter-review/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.84</priority>
+    <image:image>
+      <image:loc>https://assigmentsplus.in/images/blog/research.webp</image:loc>
+      <image:title>15,000-Word Doctoral Thesis Review (21+ Days) (AP-THS-15000-PHD-21D)</image:title>
+      <image:caption>Calm 21+ day doctoral review covering argument originality, structure &amp; citations. — AUD $799.43 / GBP £415.70</image:caption>
+    </image:image>
+  </url>
 </urlset>

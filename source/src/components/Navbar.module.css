@@ -78,26 +78,23 @@
 }
 
 .logoBox {
-  width: 30px;
-  height: 30px;
-  border-radius: 7px;
-  overflow: hidden;
-  background: #fff;
-  border: 1px solid var(--rule-strong);
+  width: 28px;
+  height: 28px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  background: transparent;
   transition: transform 0.35s var(--ease-spring);
 }
 
 .brand:hover .logoBox {
-  transform: rotate(90deg) scale(1.06);
+  transform: rotate(90deg) scale(1.08);
 }
 
 .logoBox img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .brandPlus {

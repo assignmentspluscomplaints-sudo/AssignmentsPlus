@@ -23,16 +23,13 @@ export default function Footer() {
             >
               <span
                 style={{
-                  width: 34,
-                  height: 34,
-                  borderRadius: 8,
-                  overflow: "hidden",
-                  background: "#fff",
+                  width: 32,
+                  height: 32,
                   display: "inline-flex",
-                  boxShadow: "0 0 20px rgba(255,121,0,0.4)",
+                  background: "transparent",
                 }}
               >
-                <img src="/logo.png" alt="AssignmentsPlus logo" width={34} height={34} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                <img src="/logo.png" alt="AssignmentsPlus logo" width={32} height={32} style={{ width: "100%", height: "100%", objectFit: "contain" }} />
               </span>
               <span>
                 Assignments<span style={{ color: "#FF7900" }}>Plus</span>
@@ -128,7 +125,9 @@ export default function Footer() {
         <div className={styles.bottomRow}>
           <span>&copy; {year} AssignmentsPlus. All rights reserved.</span>
           <div className={styles.bottomLinks}>
+            <Link href="/sitemap/">HTML Sitemap</Link>
             <a href="/sitemap.xml">sitemap.xml</a>
+            <a href="/sitemap-images.xml">images.xml</a>
             <a href="/rss.xml">rss.xml</a>
             <a href="/robots.txt">robots.txt</a>
             <a href="/.well-known/mcp/server-card.json">MCP Card</a>
