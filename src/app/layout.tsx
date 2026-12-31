@@ -1,0 +1,154 @@
+import type { Metadata, Viewport } from "next";
+import { Bricolage_Grotesque, Fraunces, JetBrains_Mono } from "next/font/google";
+import "./globals.css";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import MobileBar from "@/components/MobileBar";
+import { SITE, SITE_URL, buildOrganizationJsonLd } from "@/lib/config";
+
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  variable: "--font-bricolage",
+  display: "swap",
+  weight: ["400", "500", "600", "700", "800"],
+});
+
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-fraunces",
+  display: "swap",
+  style: ["normal", "italic"],
+  weight: ["400", "500", "600", "700"],
+});
+
+const jetbrains = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains",
+  display: "swap",
+  weight: ["400", "500", "600"],
+});
+
+export const viewport: Viewport = {
+  themeColor: "#F6F2EA",
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+};
+
+const verification: Metadata["verification"] = {};
+if (process.env.GOOGLE_SITE_VERIFICATION) {
+  verification.google = process.env.GOOGLE_SITE_VERIFICATION;
+}
+if (process.env.BING_SITE_VERIFICATION) {
+  verification.other = { "msvalidate.01": process.env.BING_SITE_VERIFICATION };
+}
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "AssignmentsPlus — Academic Support & Tutoring Studio for Australia & UK",
+    template: "%s | AssignmentsPlus",
+  },
+  description: SITE.description,
+  keywords: [
+    "AssignmentsPlus",
+    "assignment help Australia",
+    "assignment help UK",
+    "academic support studio",
+    "university tutoring Australia UK",
+    "AGLC4 referencing help",
+    "OSCOLA referencing help",
+    "APA 7th referencing guide",
+    "essay feedback Australia",
+    "dissertation coaching UK",
+    "Umesh Kumar",
+  ],
+  authors: [{ name: "Umesh Kumar", url: `${SITE_URL}/umesh-kumar` }],
+  creator: "Umesh Kumar",
+  publisher: SITE.name,
+  alternates: {
+    canonical: SITE_URL,
+    languages: {
+      "en-AU": `${SITE_URL}/australia`,
+      "en-GB": `${SITE_URL}/uk`,
+      "x-default": SITE_URL,
+    },
+    types: {
+      "application/rss+xml": `${SITE_URL}/rss.xml`,
+      "text/markdown": `${SITE_URL}/index.md`,
+    },
+  },
+  openGraph: {
+    type: "website",
+    siteName: SITE.name,
+    url: SITE_URL,
+    title: "AssignmentsPlus — Academic Support Studio for Australia & UK",
+    description: SITE.description,
+    locale: "en_AU",
+    alternateLocale: ["en_GB"],
+    images: [
+      {
+        url: `${SITE_URL}/images/blog/campus.webp`,
+        width: 1200,
+        height: 630,
+        alt: "AssignmentsPlus — Ethical academic tutoring and draft feedback for Australia and UK",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "AssignmentsPlus — Australia & UK Academic Studio",
+    description: SITE.description,
+    images: [`${SITE_URL}/images/blog/campus.webp`],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  ...(Object.keys(verification).length > 0 ? { verification } : {}),
+  category: "education",
+  applicationName: SITE.name,
+  referrer: "origin-when-cross-origin",
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const orgJsonLd = buildOrganizationJsonLd();
+
+  return (
+    <html
+      lang="en"
+      className={`${bricolage.variable} ${fraunces.variable} ${jetbrains.variable}`}
+    >
+      <head>
+        <link rel="describedby" href="/llms.txt" type="text/plain" title="LLM Site Summary" />
+        <link rel="alternate" href="/llms-full.txt" type="text/plain" title="Full LLM Context" />
+        <link rel="alternate" href="/index.md" type="text/markdown" title="Markdown Representation" />
+        <link rel="service-meta" href="/.well-known/mcp/server-card.json" type="application/json" title="MCP Server Card" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
+        />
+      </head>
+      <body>
+        <a href="#main-content" className="srOnly">
+          Skip to main content
+        </a>
+        <Navbar />
+        <main id="main-content">{children}</main>
+        <Footer />
+        <MobileBar />
+      </body>
+    </html>
+  );
+}

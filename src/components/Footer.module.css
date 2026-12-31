@@ -1,0 +1,147 @@
+.footer {
+  background: var(--obsidian);
+  color: var(--paper);
+  padding-top: clamp(3.5rem, 6vw, 5.5rem);
+  padding-bottom: 2rem;
+  border-top: 1px solid var(--rule-dark);
+  position: relative;
+  overflow: hidden;
+}
+
+.topGrid {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(3, 1fr);
+  gap: clamp(2rem, 4vw, 3rem);
+  padding-bottom: 3rem;
+  border-bottom: 1px solid var(--rule-dark);
+}
+
+.brandText {
+  color: rgba(246, 242, 234, 0.72);
+  font-size: 0.94rem;
+  max-width: 34ch;
+  margin: 1rem 0 1.4rem;
+  line-height: 1.65;
+}
+
+.badgeRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--rule-dark);
+  border-radius: var(--r-pill);
+  color: rgba(246, 242, 234, 0.8);
+}
+
+.colTitle {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(246, 242, 234, 0.5);
+  margin: 0 0 1rem;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.link {
+  font-size: 0.92rem;
+  color: rgba(246, 242, 234, 0.84);
+  transition: color 0.2s;
+}
+
+.link:hover {
+  color: var(--vermilion);
+}
+
+.sisterNote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--rule-dark);
+  font-size: 0.86rem;
+  color: rgba(246, 242, 234, 0.7);
+}
+
+.sisterLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.sisterLink {
+  color: var(--paper);
+  text-decoration: underline;
+  text-decoration-color: var(--vermilion);
+  text-underline-offset: 4px;
+  font-weight: 500;
+}
+
+.sisterLink:hover {
+  color: var(--vermilion);
+}
+
+.giantWord {
+  font-weight: 800;
+  font-size: clamp(3.1rem, 11.4vw, 10.5rem);
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+  color: rgba(246, 242, 234, 0.08);
+  user-select: none;
+  padding: 1.5rem 0 0.75rem;
+  white-space: nowrap;
+}
+
+.giantPlus {
+  color: rgba(217, 56, 30, 0.45);
+}
+
+.bottomRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: rgba(246, 242, 234, 0.56);
+}
+
+.bottomLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.1rem;
+}
+
+.bottomLinks a:hover {
+  color: var(--paper);
+}
+
+@media (max-width: 960px) {
+  .topGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .topGrid {
+    grid-template-columns: 1fr;
+  }
+}

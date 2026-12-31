@@ -1,0 +1,252 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { STUDY_GUIDES, getGuideBySlug } from "@/data/guides";
+import { getServiceBySlug } from "@/data/services";
+import { FOUNDER, SITE, SITE_URL, buildBreadcrumbJsonLd } from "@/lib/config";
+import { FaqAccordion } from "@/components/HomeInteractive";
+import styles from "@/components/RegionHub.module.css";
+
+export function generateStaticParams() {
+  return STUDY_GUIDES.map((g) => ({ slug: g.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const g = getGuideBySlug(slug);
+  if (!g) return { title: "Guide Not Found" };
+  const url = `${SITE_URL}/guides/${g.slug}`;
+  return {
+    title: g.metaTitle,
+    description: g.excerpt,
+    authors: [{ name: FOUNDER.name, url: FOUNDER.profileUrl }],
+    alternates: { canonical: url },
+    openGraph: {
+      title: g.title,
+      description: g.excerpt,
+      url,
+      type: "article",
+      publishedTime: g.publishedAt,
+      modifiedTime: g.updatedAt,
+      authors: [FOUNDER.profileUrl],
+      images: [{ url: `${SITE_URL}${g.image}`, alt: g.imageAlt }],
+    },
+  };
+}
+
+export default async function GuideDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const g = getGuideBySlug(slug);
+  if (!g) notFound();
+
+  const url = `${SITE_URL}/guides/${g.slug}`;
+  const svc = getServiceBySlug(g.relatedServiceSlug);
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": `${url}#article`,
+        headline: g.title,
+        description: g.excerpt,
+        image: `${SITE_URL}${g.image}`,
+        datePublished: g.publishedAt,
+        dateModified: g.updatedAt,
+        author: { "@id": `${FOUNDER.profileUrl}#person` },
+        publisher: { "@id": `${SITE_URL}/#organization` },
+        mainEntityOfPage: url,
+        inLanguage: g.region === "Australia" ? "en-AU" : g.region === "United Kingdom" ? "en-GB" : "en",
+      },
+      buildBreadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Guides", path: "/guides" },
+        { name: g.category, path: `/guides/${g.slug}` },
+      ]),
+      ...(g.faqs.length > 0
+        ? [
+            {
+              "@type": "FAQPage",
+              "@id": `${url}#faq`,
+              mainEntity: g.faqs.map((f) => ({
+                "@type": "Question",
+                name: f.q,
+                acceptedAnswer: { "@type": "Answer", text: f.a },
+              })),
+            },
+          ]
+        : []),
+    ],
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
+      <section className={styles.hero}>
+        <div className="container" style={{ maxWidth: "900px" }}>
+          <nav className="breadcrumb" aria-label="Breadcrumb">
+            <Link href="/">Home</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/guides">Guides</Link>
+            <span aria-hidden="true">/</span>
+            <span className="breadcrumbCurrent">{g.category}</span>
+          </nav>
+
+          <span className="eyebrow">
+            <span className="eyebrowDot" />
+            {g.region} · {g.category} · {g.readTime}
+          </span>
+          <h1 className={styles.title} style={{ maxWidth: "22ch", fontSize: "clamp(2.1rem, 4.6vw, 3.6rem)" }}>
+            {g.title}
+          </h1>
+          <p style={{ fontFamily: "var(--font-mono)", fontSize: "0.76rem", color: "var(--muted)", margin: "0 0 1.4rem" }}>
+            By{" "}
+            <Link href="/umesh-kumar" style={{ color: "var(--ink)", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: "3px" }}>
+              Umesh Kumar
+            </Link>{" "}
+            · Updated {g.updatedAt} · Reviewed for {SITE.name}
+          </p>
+
+          <div
+            style={{
+              background: "var(--obsidian)",
+              color: "var(--paper)",
+              borderRadius: "var(--r-md)",
+              padding: "1.35rem 1.5rem",
+              borderLeft: "4px solid var(--vermilion)",
+            }}
+          >
+            <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.68rem", letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--vermilion)", fontWeight: 700, display: "block", marginBottom: "0.4rem" }}>
+              Quick Answer Summary
+            </span>
+            <p style={{ margin: 0, fontSize: "0.98rem", lineHeight: 1.65 }}>
+              {g.quickAnswer}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <article className={styles.section}>
+        <div className="container" style={{ maxWidth: "820px" }}>
+          <img
+            src={g.image}
+            alt={g.imageAlt}
+            style={{
+              width: "100%",
+              aspectRatio: "16 / 9",
+              objectFit: "cover",
+              borderRadius: "var(--r-md)",
+              border: "1px solid var(--ink)",
+              marginBottom: "2rem",
+            }}
+          />
+
+          <div className="prose">
+            {g.sections.map((sec) => (
+              <section key={sec.heading}>
+                <h2>{sec.heading}</h2>
+                {sec.body.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+                {sec.bullets && (
+                  <ul>
+                    {sec.bullets.map((b) => (
+                      <li key={b}>{b}</li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            ))}
+
+            {g.sisterLink && (
+              <div
+                style={{
+                  margin: "2rem 0",
+                  padding: "1.2rem 1.35rem",
+                  background: "var(--paper-deep)",
+                  border: "1px solid var(--rule-strong)",
+                  borderRadius: "var(--r-sm)",
+                }}
+              >
+                <p style={{ margin: 0, fontSize: "0.94rem" }}>
+                  <strong>Further Reading:</strong> {g.sisterLink.context}{" "}
+                  <a
+                    href={g.sisterLink.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {g.sisterLink.label} &rarr;
+                  </a>
+                </p>
+              </div>
+            )}
+          </div>
+
+          {svc && (
+            <div
+              style={{
+                marginTop: "2.25rem",
+                padding: "1.65rem",
+                background: "var(--paper-card)",
+                border: "1.5px solid var(--ink)",
+                borderRadius: "var(--r-md)",
+                boxShadow: "6px 6px 0 var(--vermilion)",
+                display: "flex",
+                flexWrap: "wrap",
+                justifyContent: "space-between",
+                alignItems: "center",
+                gap: "1rem",
+              }}
+            >
+              <div style={{ maxWidth: "48ch" }}>
+                <span className="eyebrow">
+                  <span className="eyebrowDot" />
+                  Need Draft Feedback on This Topic?
+                </span>
+                <h2 style={{ margin: "0.4rem 0 0.35rem", fontSize: "1.3rem" }}>
+                  {svc.title}
+                </h2>
+                <p style={{ margin: 0, fontSize: "0.9rem", color: "var(--graphite)" }}>
+                  From AUD ${svc.startingAud.toFixed(2)} / £{(svc.startingAud * 0.52).toFixed(2)} per 1,000 words — ethical feedback preserving your authorship.
+                </p>
+              </div>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "0.6rem" }}>
+                <Link href={`/services/${svc.slug}`} className="btnPrimary">
+                  View Desk &rarr;
+                </Link>
+                <Link href="/calculator" className="btnOutline">
+                  Calculator
+                </Link>
+              </div>
+            </div>
+          )}
+
+          {g.faqs.length > 0 && (
+            <div style={{ marginTop: "2.75rem" }}>
+              <span className="eyebrow">
+                <span className="eyebrowDot" />
+                Quick FAQ
+              </span>
+              <h2 className={styles.h2} style={{ marginBottom: "1rem" }}>
+                Frequently Asked Questions
+              </h2>
+              <FaqAccordion items={g.faqs} />
+            </div>
+          )}
+        </div>
+      </article>
+    </>
+  );
+}

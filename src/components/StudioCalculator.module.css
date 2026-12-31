@@ -1,0 +1,404 @@
+.wrap {
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr;
+  gap: clamp(1.25rem, 3vw, 2.25rem);
+  align-items: start;
+}
+
+.controls {
+  background: var(--paper-card);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-lg);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  display: grid;
+  gap: 1.35rem;
+}
+
+.controlsDark {
+  background: var(--obsidian-elev);
+  border-color: var(--rule-dark);
+  color: var(--paper);
+}
+
+.groupLabel {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--graphite);
+  margin-bottom: 0.55rem;
+}
+
+.controlsDark .groupLabel {
+  color: rgba(246, 242, 234, 0.65);
+}
+
+.currencyRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.currPill {
+  border: 1px solid var(--rule-strong);
+  background: transparent;
+  color: inherit;
+  border-radius: var(--r-pill);
+  padding: 0.42rem 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.controlsDark .currPill {
+  border-color: var(--rule-dark);
+}
+
+.currPillActive {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.controlsDark .currPillActive {
+  background: var(--vermilion);
+  border-color: var(--vermilion);
+  color: #fff;
+}
+
+.select {
+  width: 100%;
+  appearance: none;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: var(--r-sm);
+  padding: 0.82rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.controlsDark .select {
+  background: var(--obsidian);
+  color: var(--paper);
+  border-color: var(--rule-dark);
+}
+
+.twoCol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+
+.chipGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: 0.45rem;
+}
+
+.chip {
+  border: 1px solid var(--rule-strong);
+  background: transparent;
+  color: inherit;
+  border-radius: var(--r-sm);
+  padding: 0.6rem 0.55rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s var(--ease-out);
+}
+
+.controlsDark .chip {
+  border-color: var(--rule-dark);
+}
+
+.chipActive {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.controlsDark .chipActive {
+  background: var(--paper);
+  color: var(--obsidian);
+  border-color: var(--paper);
+}
+
+.deadlineGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.35rem;
+}
+
+.deadlineBtn {
+  border: 1px solid var(--rule-strong);
+  background: transparent;
+  color: inherit;
+  border-radius: var(--r-xs);
+  padding: 0.55rem 0.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s;
+}
+
+.controlsDark .deadlineBtn {
+  border-color: var(--rule-dark);
+}
+
+.deadlineBtnActive {
+  background: var(--vermilion);
+  border-color: var(--vermilion);
+  color: #fff;
+}
+
+.rangeRow {
+  display: grid;
+  grid-template-columns: 1fr 110px;
+  gap: 0.9rem;
+  align-items: center;
+}
+
+.range {
+  width: 100%;
+  accent-color: var(--vermilion);
+  cursor: pointer;
+}
+
+.numInput {
+  width: 100%;
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: var(--r-sm);
+  padding: 0.65rem 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-align: right;
+}
+
+.controlsDark .numInput {
+  background: var(--obsidian);
+  color: var(--paper);
+  border-color: var(--rule-dark);
+}
+
+.toggleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 0.95rem;
+  border: 1px dashed var(--rule-strong);
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.controlsDark .toggleRow {
+  border-color: var(--rule-dark);
+}
+
+.toggleRow input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--vermilion);
+  cursor: pointer;
+}
+
+/* Tactile Ticket Receipt */
+.ticket {
+  position: sticky;
+  top: 6.5rem;
+  background: var(--paper-card);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--r-md);
+  padding: clamp(1.3rem, 2.5vw, 1.8rem);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+.controlsDark ~ .ticket {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 8px 8px 0 var(--vermilion);
+  border-color: var(--paper);
+}
+
+.ticketHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1.5px dashed var(--rule-strong);
+  padding-bottom: 0.85rem;
+  margin-bottom: 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.ticketStamp {
+  background: var(--vermilion);
+  color: #fff;
+  padding: 0.25rem 0.55rem;
+  border-radius: var(--r-xs);
+  font-weight: 600;
+}
+
+.priceDisplay {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  margin: 0.35rem 0;
+}
+
+.priceSymbol {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--vermilion);
+}
+
+.priceWhole {
+  font-size: clamp(2.8rem, 5vw, 3.85rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+
+.priceDec {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  color: var(--graphite);
+}
+
+.strikeRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  margin-bottom: 1.1rem;
+}
+
+.strikePrice {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.savePill {
+  background: rgba(19, 111, 82, 0.12);
+  color: var(--emerald);
+  padding: 0.22rem 0.55rem;
+  border-radius: var(--r-pill);
+  font-weight: 600;
+}
+
+.breakdown {
+  border-top: 1px dashed var(--rule-strong);
+  border-bottom: 1px dashed var(--rule-strong);
+  padding: 0.85rem 0;
+  margin-bottom: 1rem;
+  display: grid;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.bRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.bKey {
+  color: var(--muted);
+}
+
+.bVal {
+  font-weight: 600;
+  text-align: right;
+}
+
+.includes {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.2rem;
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.83rem;
+  color: var(--ink-soft);
+}
+
+.includes li {
+  display: flex;
+  gap: 0.45rem;
+  align-items: flex-start;
+}
+
+.check {
+  color: var(--emerald);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.ticketCta {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.92rem 1.2rem;
+  border-radius: var(--r-pill);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.94rem;
+  font-weight: 700;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.ticketCta:hover {
+  background: var(--vermilion);
+  transform: translateY(-2px);
+}
+
+.ticketFoot {
+  margin: 0.75rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 960px) {
+  .wrap {
+    grid-template-columns: 1fr;
+  }
+  .ticket {
+    position: static;
+  }
+}
+
+@media (max-width: 560px) {
+  .twoCol {
+    grid-template-columns: 1fr;
+  }
+  .deadlineGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .rangeRow {
+    grid-template-columns: 1fr 90px;
+  }
+}

@@ -1,0 +1,308 @@
+.hero {
+  padding: clamp(2.5rem, 6vw, 4.75rem) 0 clamp(2.75rem, 5vw, 4rem);
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+
+.h1 {
+  font-size: clamp(3.1rem, 7.2vw, 6rem);
+  line-height: 0.94;
+  letter-spacing: -0.048em;
+  font-weight: 800;
+  margin: 0.75rem 0 0.85rem;
+}
+
+.roleLine {
+  font-size: clamp(1.05rem, 1.8vw, 1.28rem);
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin: 0 0 1.2rem;
+}
+
+.metaPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.4rem;
+}
+
+.metaPill {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.36rem 0.72rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-pill);
+  background: var(--paper-card);
+}
+
+.bio {
+  font-size: 1.03rem;
+  line-height: 1.7;
+  color: var(--graphite);
+  max-width: 60ch;
+  margin: 0 0 1.65rem;
+}
+
+.bio a {
+  color: var(--vermilion-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.portraitBox {
+  position: relative;
+}
+
+.portraitFrame {
+  border: 1.5px solid var(--ink);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--obsidian);
+  box-shadow: 12px 12px 0 var(--vermilion);
+  aspect-ratio: 4 / 5;
+}
+
+.portraitFrame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.portraitCap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--graphite);
+}
+
+.verified {
+  background: rgba(19, 111, 82, 0.12);
+  color: var(--emerald);
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--r-pill);
+  font-weight: 600;
+}
+
+.section {
+  padding: clamp(3rem, 6vw, 4.75rem) 0;
+}
+
+.sectionAlt {
+  padding: clamp(3rem, 6vw, 4.75rem) 0;
+  background: var(--paper-deep);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.h2 {
+  font-size: clamp(1.75rem, 3.4vw, 2.6rem);
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  margin: 0.55rem 0 1.25rem;
+}
+
+.ventureGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.ventureCard {
+  background: var(--paper-card);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--r-md);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.ventureTag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--vermilion);
+  font-weight: 600;
+}
+
+.ventureTitle {
+  font-size: 1.35rem;
+  margin: 0.4rem 0 0.6rem;
+}
+
+.ventureText {
+  font-size: 0.92rem;
+  color: var(--graphite);
+  margin: 0;
+}
+
+.ventureLink {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--vermilion);
+  text-underline-offset: 4px;
+}
+
+.timeline {
+  display: grid;
+  gap: 1rem;
+}
+
+.timeCard {
+  background: var(--paper-card);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-md);
+  padding: 1.45rem 1.65rem;
+}
+
+.timeTop {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  align-items: baseline;
+}
+
+.timeRole {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.timePeriod {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--vermilion);
+  font-weight: 600;
+}
+
+.timeMeta {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--muted);
+  margin: 0.25rem 0 0.75rem;
+}
+
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.85rem;
+}
+
+.chip {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 0.28rem 0.6rem;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--rule-strong);
+  background: var(--paper);
+}
+
+.twoCol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.credCard {
+  background: var(--paper-card);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-md);
+  padding: 1.3rem 1.45rem;
+  margin-bottom: 0.9rem;
+}
+
+.credTitle {
+  font-size: 1.08rem;
+  margin: 0 0 0.25rem;
+}
+
+.credIssuer {
+  font-weight: 600;
+  color: var(--cobalt);
+  font-size: 0.92rem;
+  margin: 0 0 0.2rem;
+}
+
+.credPeriod {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin: 0 0 0.55rem;
+}
+
+.skillCloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.skillTag {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--ink);
+  border-radius: var(--r-pill);
+  background: var(--paper-card);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.pressBox {
+  margin-top: 1.5rem;
+  background: var(--obsidian);
+  color: var(--paper);
+  border-radius: var(--r-md);
+  padding: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.guideList {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+}
+
+.guideLinkCard {
+  background: var(--paper-card);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-sm);
+  padding: 1.1rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.guideLinkCard:hover {
+  border-color: var(--ink);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 960px) {
+  .heroGrid,
+  .ventureGrid,
+  .twoCol,
+  .guideList {
+    grid-template-columns: 1fr;
+  }
+}

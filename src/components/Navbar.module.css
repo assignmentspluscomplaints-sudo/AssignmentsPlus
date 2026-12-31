@@ -1,0 +1,224 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  background: rgba(246, 242, 234, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--rule);
+  transition: background 0.3s var(--ease-out);
+}
+
+.topbar {
+  border-bottom: 1px solid var(--rule);
+  background: var(--obsidian);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.topbarInner {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0.42rem var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.clocks {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.clockItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+
+.liveDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #3ee29c;
+  display: inline-block;
+}
+
+.topbarNote {
+  opacity: 0.78;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.navInner {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0.85rem var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.brandPlus {
+  color: var(--vermilion);
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.link {
+  position: relative;
+  color: var(--ink-soft);
+  padding: 0.25rem 0;
+  transition: color 0.2s var(--ease-out);
+  white-space: nowrap;
+}
+
+.link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1.5px;
+  background: var(--vermilion);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s var(--ease-out);
+}
+
+.link:hover,
+.linkActive {
+  color: var(--ink);
+}
+
+.link:hover::after,
+.linkActive::after {
+  transform: scaleX(1);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.regionSwitch {
+  display: inline-flex;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-pill);
+  padding: 2px;
+  background: var(--paper-card);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.regionLink {
+  padding: 0.28rem 0.6rem;
+  border-radius: var(--r-pill);
+  color: var(--graphite);
+  transition: background 0.2s, color 0.2s;
+}
+
+.regionLinkActive {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.ctaBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.58rem 1.05rem;
+  border-radius: var(--r-pill);
+  background: var(--vermilion);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.ctaBtn:hover {
+  background: var(--vermilion-deep);
+  transform: translateY(-1px);
+}
+
+.menuBtn {
+  display: none;
+  background: transparent;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-xs);
+  padding: 0.45rem 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.mobileDrawer {
+  display: none;
+  border-top: 1px solid var(--rule);
+  background: var(--paper);
+  padding: 1rem var(--gutter) 1.5rem;
+}
+
+.mobileDrawerOpen {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.mobileLink {
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 1rem;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+@media (max-width: 1024px) {
+  .links {
+    display: none;
+  }
+  .menuBtn {
+    display: inline-flex;
+    align-items: center;
+  }
+  .topbarNote {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .regionSwitch,
+  .ctaBtn {
+    display: none;
+  }
+}

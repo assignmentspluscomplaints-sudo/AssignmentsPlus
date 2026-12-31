@@ -1,0 +1,212 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { SERVICES, getServiceBySlug } from "@/data/services";
+import { getGuideBySlug } from "@/data/guides";
+import StudioCalculator from "@/components/StudioCalculator";
+import { FaqAccordion } from "@/components/HomeInteractive";
+import { SITE, SITE_URL, buildBreadcrumbJsonLd } from "@/lib/config";
+import styles from "@/components/RegionHub.module.css";
+
+export function generateStaticParams() {
+  return SERVICES.map((s) => ({ slug: s.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const svc = getServiceBySlug(slug);
+  if (!svc) return { title: "Service Not Found" };
+  const url = `${SITE_URL}/services/${svc.slug}`;
+  return {
+    title: `${svc.title} (Australia & UK)`,
+    description: svc.summary,
+    keywords: svc.keywords,
+    alternates: { canonical: url },
+    openGraph: {
+      title: `${svc.title} | AssignmentsPlus`,
+      description: svc.summary,
+      url,
+      type: "website",
+    },
+  };
+}
+
+export default async function ServiceDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const svc = getServiceBySlug(slug);
+  if (!svc) notFound();
+
+  const url = `${SITE_URL}/services/${svc.slug}`;
+  const relatedGuides = svc.relatedGuideSlugs
+    .map((s) => getGuideBySlug(s))
+    .filter((g): g is NonNullable<typeof g> => Boolean(g));
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": `${url}#service`,
+        name: svc.title,
+        description: svc.summary,
+        serviceType: svc.category,
+        provider: { "@id": `${SITE_URL}/#organization` },
+        areaServed: [
+          { "@type": "Country", name: "Australia" },
+          { "@type": "Country", name: "United Kingdom" },
+        ],
+        offers: {
+          "@type": "Offer",
+          priceCurrency: "AUD",
+          price: svc.startingAud.toFixed(2),
+          url: `${SITE_URL}/calculator`,
+        },
+      },
+      buildBreadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Services", path: "/services" },
+        { name: svc.shortTitle, path: `/services/${svc.slug}` },
+      ]),
+      ...(svc.faqs.length > 0
+        ? [
+            {
+              "@type": "FAQPage",
+              "@id": `${url}#faq`,
+              mainEntity: svc.faqs.map((f) => ({
+                "@type": "Question",
+                name: f.q,
+                acceptedAnswer: { "@type": "Answer", text: f.a },
+              })),
+            },
+          ]
+        : []),
+    ],
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
+      <section className={styles.hero}>
+        <div className="container">
+          <nav className="breadcrumb" aria-label="Breadcrumb">
+            <Link href="/">Home</Link>
+            <span aria-hidden="true">/</span>
+            <Link href="/services">Services</Link>
+            <span aria-hidden="true">/</span>
+            <span className="breadcrumbCurrent">{svc.shortTitle}</span>
+          </nav>
+
+          <span className="eyebrow">
+            <span className="eyebrowDot" />
+            {svc.category} Desk · From AUD ${svc.startingAud.toFixed(2)} / £{(svc.startingAud * 0.52).toFixed(2)}
+          </span>
+          <h1 className={styles.title}>{svc.title}</h1>
+          <p className={styles.lead}>{svc.summary}</p>
+
+          <div className={styles.pillRow}>
+            {svc.referencing.map((r) => (
+              <span key={r} className={styles.pill}>{r}</span>
+            ))}
+          </div>
+
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
+            <a href="#svc-calc" className="btnAccent">Calculate Estimate &darr;</a>
+            <Link href="/contact" className="btnPrimary">Book This Desk &rarr;</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <div className="container">
+          <div className={styles.grid2}>
+            <div className={styles.card}>
+              <span className={styles.cardTag}>Australia · en-AU</span>
+              <h2 className={styles.cardTitle}>Australian University Alignment</h2>
+              <p className={styles.cardText}>{svc.auFocus}</p>
+            </div>
+            <div className={styles.card}>
+              <span className={styles.cardTag}>United Kingdom · en-GB</span>
+              <h2 className={styles.cardTitle}>UK University Alignment</h2>
+              <p className={styles.cardText}>{svc.ukFocus}</p>
+            </div>
+          </div>
+
+          <div style={{ marginTop: "2.25rem", background: "var(--paper-card)", border: "1.5px solid var(--ink)", borderRadius: "var(--r-md)", padding: "1.65rem" }}>
+            <span className="eyebrow">
+              <span className="eyebrowDot" />
+              What You Receive
+            </span>
+            <h2 className={styles.h2} style={{ marginTop: "0.5rem" }}>Ethical deliverables</h2>
+            <ul style={{ margin: 0, paddingLeft: "1.25rem", display: "grid", gap: "0.55rem", fontSize: "0.98rem" }}>
+              {svc.deliverables.map((d) => (
+                <li key={d}>{d}</li>
+              ))}
+            </ul>
+            <p style={{ margin: "1.15rem 0 0", fontSize: "0.86rem", color: "var(--muted)" }}>
+              {SITE.ethicalPromise}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="svc-calc" className={styles.sectionDark}>
+        <div className="container">
+          <div style={{ maxWidth: "60ch", marginBottom: "1.75rem" }}>
+            <span className="eyebrow" style={{ color: "rgba(246,242,234,0.65)" }}>
+              <span className="eyebrowDot" />
+              Pre-configured Estimate
+            </span>
+            <h2 className={styles.h2}>Estimate {svc.shortTitle} in AUD or GBP.</h2>
+          </div>
+          <StudioCalculator defaultCurrency="AUD" defaultType={svc.pricingType} theme="dark" />
+        </div>
+      </section>
+
+      {relatedGuides.length > 0 && (
+        <section className={styles.sectionAlt}>
+          <div className="container">
+            <span className="eyebrow">
+              <span className="eyebrowDot" />
+              Related Study Guides
+            </span>
+            <h2 className={styles.h2}>Free tutorials by Umesh Kumar</h2>
+            <div className={styles.grid2}>
+              {relatedGuides.map((g) => (
+                <Link key={g.slug} href={`/guides/${g.slug}`} className={styles.card}>
+                  <span className={styles.cardTag}>{g.region} · {g.readTime}</span>
+                  <h3 className={styles.cardTitle}>{g.title}</h3>
+                  <p className={styles.cardText}>{g.excerpt}</p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {svc.faqs.length > 0 && (
+        <section className={styles.section}>
+          <div className="container" style={{ maxWidth: "860px" }}>
+            <span className="eyebrow">
+              <span className="eyebrowDot" />
+              Desk FAQ
+            </span>
+            <h2 className={styles.h2}>Questions about {svc.shortTitle}</h2>
+            <FaqAccordion items={svc.faqs} />
+          </div>
+        </section>
+      )}
+    </>
+  );
+}

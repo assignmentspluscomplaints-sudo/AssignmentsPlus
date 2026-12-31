@@ -1,0 +1,40 @@
+.bar {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 90;
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 0.55rem;
+    padding: 0.65rem 0.9rem calc(0.65rem + env(safe-area-inset-bottom, 0px));
+    background: rgba(13, 14, 18, 0.95);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--rule-dark);
+  }
+  .calcBtn,
+  .bookBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.72rem 0.8rem;
+    border-radius: var(--r-pill);
+    font-size: 0.84rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .calcBtn {
+    background: rgba(246, 242, 234, 0.1);
+    color: var(--paper);
+    border: 1px solid rgba(246, 242, 234, 0.22);
+  }
+  .bookBtn {
+    background: var(--vermilion);
+    color: #fff;
+  }
+}
