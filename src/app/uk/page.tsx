@@ -77,7 +77,7 @@ const UK_LOGOS = [
   "Coventry University.png",
   "De Montfort University.png",
   "Northumbria University.png",
-  "Middlesex University London.png",
+  "Middlesex University.png",
 ];
 
 const UK_FEATURES = [
