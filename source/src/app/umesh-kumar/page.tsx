@@ -433,11 +433,11 @@ export default function UmeshKumarPage() {
 
           <div className={styles.pressBox}>
             <div style={{ maxWidth: "64ch" }}>
-              <span className="eyebrow" style={{ color: "rgba(246,242,234,0.6)" }}>
+              <span className="eyebrow" style={{ color: "var(--graphite)" }}>
                 <span className="eyebrowDot" />
                 Short Speaker / Press Bio
               </span>
-              <p style={{ margin: "0.5rem 0 0", fontSize: "0.92rem", color: "rgba(246,242,234,0.86)" }}>
+              <p style={{ margin: "0.5rem 0 0", fontSize: "0.92rem", color: "var(--ink-soft)" }}>
                 {PRESS_BIO}
               </p>
             </div>

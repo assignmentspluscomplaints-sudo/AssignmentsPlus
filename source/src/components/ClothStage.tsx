@@ -238,17 +238,17 @@ export default function ClothStage() {
       // 3. Draw woven cloth with strain-based #FF7900 orange illumination
       ctx.clearRect(0, 0, width, height);
 
-      // Soft orange aura following pointer
+      // Soft warm orange aura following pointer
       if (pointer.active) {
-        const g = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 340);
-        g.addColorStop(0, "rgba(255, 121, 0, 0.16)");
-        g.addColorStop(0.5, "rgba(255, 121, 0, 0.05)");
+        const g = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 320);
+        g.addColorStop(0, "rgba(255, 121, 0, 0.09)");
+        g.addColorStop(0.55, "rgba(255, 121, 0, 0.025)");
         g.addColorStop(1, "rgba(255, 121, 0, 0)");
         ctx.fillStyle = g;
         ctx.fillRect(0, 0, width, height);
       }
 
-      // Draw horizontal warp threads
+      // Draw horizontal silk warp threads (delicate charcoal + orange under strain!)
       ctx.lineWidth = 1;
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols - 1; c++) {
@@ -256,12 +256,12 @@ export default function ClothStage() {
           const b = nodes[r * cols + c + 1];
           const strain = Math.min(
             1,
-            (Math.hypot(a.x - a.ox, a.y - a.oy) + Math.hypot(b.x - b.ox, b.y - b.oy)) / 42
+            (Math.hypot(a.x - a.ox, a.y - a.oy) + Math.hypot(b.x - b.ox, b.y - b.oy)) / 40
           );
-          if (strain > 0.22) {
-            ctx.strokeStyle = `rgba(255, 121, 0, ${(0.09 + strain * 0.42).toFixed(3)})`;
+          if (strain > 0.24) {
+            ctx.strokeStyle = `rgba(255, 121, 0, ${(0.12 + strain * 0.42).toFixed(3)})`;
           } else {
-            ctx.strokeStyle = `rgba(255, 255, 255, ${(0.055 + strain * 0.12).toFixed(3)})`;
+            ctx.strokeStyle = `rgba(14, 14, 17, ${(0.045 + strain * 0.08).toFixed(3)})`;
           }
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
@@ -270,19 +270,19 @@ export default function ClothStage() {
         }
       }
 
-      // Draw vertical weft threads
+      // Draw vertical silk weft threads
       for (let c = 0; c < cols; c++) {
         for (let r = 0; r < rows - 1; r++) {
           const a = nodes[r * cols + c];
           const b = nodes[(r + 1) * cols + c];
           const strain = Math.min(
             1,
-            (Math.hypot(a.x - a.ox, a.y - a.oy) + Math.hypot(b.x - b.ox, b.y - b.oy)) / 42
+            (Math.hypot(a.x - a.ox, a.y - a.oy) + Math.hypot(b.x - b.ox, b.y - b.oy)) / 40
           );
-          if (strain > 0.22) {
-            ctx.strokeStyle = `rgba(255, 121, 0, ${(0.09 + strain * 0.42).toFixed(3)})`;
+          if (strain > 0.24) {
+            ctx.strokeStyle = `rgba(255, 121, 0, ${(0.12 + strain * 0.42).toFixed(3)})`;
           } else {
-            ctx.strokeStyle = `rgba(255, 255, 255, ${(0.05 + strain * 0.11).toFixed(3)})`;
+            ctx.strokeStyle = `rgba(14, 14, 17, ${(0.04 + strain * 0.075).toFixed(3)})`;
           }
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
@@ -291,12 +291,12 @@ export default function ClothStage() {
         }
       }
 
-      // Draw luminous '+' knots at stretched intersections
+      // Draw crisp tiny orange knots at stretched intersections
       for (let i = 0; i < nodes.length; i++) {
         const n = nodes[i];
         const disp = Math.hypot(n.x - n.ox, n.y - n.oy);
-        if (disp > 10) {
-          const alpha = Math.min(0.85, (disp - 10) / 28);
+        if (disp > 11) {
+          const alpha = Math.min(0.75, (disp - 11) / 28);
           ctx.fillStyle = `rgba(255, 121, 0, ${alpha.toFixed(3)})`;
           ctx.fillRect(n.x - 1.5, n.y - 1.5, 3, 3);
         }

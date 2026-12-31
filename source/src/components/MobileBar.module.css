@@ -13,9 +13,9 @@
     grid-template-columns: 1fr 1.25fr;
     gap: 0.55rem;
     padding: 0.65rem 0.9rem calc(0.65rem + env(safe-area-inset-bottom, 0px));
-    background: rgba(13, 14, 18, 0.95);
+    background: rgba(255, 255, 255, 0.94);
     backdrop-filter: blur(12px);
-    border-top: 1px solid var(--rule-dark);
+    border-top: 1px solid var(--rule-strong);
   }
   .calcBtn,
   .bookBtn {
@@ -29,13 +29,12 @@
     white-space: nowrap;
   }
   .calcBtn {
-    background: rgba(255, 255, 255, 0.1);
-    color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: #f6f6f8;
+    color: var(--ink);
+    border: 1px solid var(--rule-strong);
   }
   .bookBtn {
     background: var(--brand);
-    color: #07070a;
-    font-weight: 700;
+    color: #fff;
   }
 }

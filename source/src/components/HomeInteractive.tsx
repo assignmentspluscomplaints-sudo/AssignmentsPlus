@@ -134,7 +134,7 @@ export function KineticHero() {
           <span ref={l2Ref} className={`${styles.splitLine} ${styles.splitOrange}`}>
             + Elevated.
           </span>
-          <span ref={l3Ref} className={`${styles.splitLine} serifItalic`} style={{ fontSize: "0.72em", fontWeight: 400, color: "rgba(255,255,255,0.88)" }}>
+          <span ref={l3Ref} className={`${styles.splitLine} serifItalic`} style={{ fontSize: "0.7em", fontWeight: 400, color: "rgba(14,14,17,0.72)" }}>
             Australia &amp; UK Studio.
           </span>
         </h1>

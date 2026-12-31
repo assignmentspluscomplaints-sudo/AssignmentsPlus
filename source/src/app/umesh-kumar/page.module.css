@@ -60,11 +60,11 @@
 }
 
 .portraitFrame {
-  border: 2px solid var(--brand);
+  border: 1px solid var(--rule-strong);
   border-radius: var(--r-lg);
   overflow: hidden;
-  background: var(--obsidian);
-  box-shadow: 12px 12px 0 var(--brand);
+  background: #f6f6f8;
+  box-shadow: 0 24px 60px rgba(14, 14, 17, 0.08);
   aspect-ratio: 4 / 5;
 }
 
@@ -264,9 +264,9 @@
 
 .pressBox {
   margin-top: 1.5rem;
-  background: rgba(18, 19, 26, 0.92);
-  border: 1px solid rgba(255, 121, 0, 0.4);
-  color: #f5f5f7;
+  background: #f6f6f8;
+  border: 1px solid var(--rule-strong);
+  color: var(--ink);
   border-radius: var(--r-md);
   padding: 1.5rem;
   display: flex;

@@ -121,11 +121,11 @@ export default async function GuideDetailPage({
 
           <div
             style={{
-              background: "rgba(255, 121, 0, 0.12)",
-              color: "#f5f5f7",
+              background: "rgba(255, 121, 0, 0.06)",
+              color: "var(--ink)",
               borderRadius: "var(--r-md)",
               padding: "1.35rem 1.5rem",
-              border: "1px solid rgba(255, 121, 0, 0.38)",
+              border: "1px solid rgba(255, 121, 0, 0.25)",
               borderLeft: "4px solid var(--brand)",
             }}
           >

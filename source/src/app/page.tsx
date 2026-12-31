@@ -237,14 +237,14 @@ export default function HomePage() {
                 </p>
                 <p
                   style={{
-                    color: "rgba(255,255,255,0.7)",
+                    color: "var(--graphite)",
                     fontSize: "0.94rem",
                     marginBottom: "1.5rem",
                   }}
                 >
                   Uniting Management, Commerce, Business Analytics (Power BI), and
                   ethical academic coaching across{" "}
-                  <strong style={{ color: "#fff" }}>AssignmentsPlus</strong> (assigmentsplus.in)
+                  <strong style={{ color: "var(--ink)" }}>AssignmentsPlus</strong> (assigmentsplus.in)
                   and sister platform{" "}
                   <a
                     href={SISTER_SITES.helpWithMyAssignments.url}
@@ -339,14 +339,14 @@ export default function HomePage() {
                 marginTop: "2.5rem",
                 padding: "2.25rem",
                 borderRadius: "var(--r-lg)",
-                background: "linear-gradient(135deg, #ff7900 0%, #e06000 100%)",
-                color: "#07070a",
+                background: "#ff7900",
+                color: "#ffffff",
                 display: "flex",
                 flexWrap: "wrap",
                 justifyContent: "space-between",
                 alignItems: "center",
                 gap: "1.25rem",
-                boxShadow: "0 20px 60px rgba(255,121,0,0.3)",
+                boxShadow: "0 20px 50px rgba(255,121,0,0.22)",
               }}
             >
               <div>

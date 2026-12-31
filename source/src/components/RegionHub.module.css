@@ -4,11 +4,11 @@
 }
 
 .heroAu {
-  background: linear-gradient(180deg, rgba(255, 121, 0, 0.14) 0%, rgba(7, 7, 10, 0) 100%);
+  background: linear-gradient(180deg, rgba(255, 121, 0, 0.06) 0%, rgba(255, 255, 255, 0) 100%);
 }
 
 .heroUk {
-  background: linear-gradient(180deg, rgba(59, 130, 246, 0.14) 0%, rgba(7, 7, 10, 0) 100%);
+  background: linear-gradient(180deg, rgba(37, 99, 235, 0.05) 0%, rgba(255, 255, 255, 0) 100%);
 }
 
 .title {
@@ -167,8 +167,8 @@
   font-size: 0.72rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  background: var(--brand);
-  color: #07070a;
+  background: #f6f6f8;
+  color: var(--ink);
   font-weight: 700;
 }
 

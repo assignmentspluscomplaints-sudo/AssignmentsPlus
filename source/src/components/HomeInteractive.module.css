@@ -1,26 +1,26 @@
-/* Scroll Progress Spine */
+/* Minimalist Vertical Scroll Spine */
 .spine {
   position: fixed;
-  right: 1.15rem;
+  right: 1.2rem;
   top: 50%;
   transform: translateY(-50%);
   z-index: 60;
   display: flex;
   flex-direction: column;
-  gap: 0.72rem;
-  padding: 0.7rem 0.45rem;
+  gap: 0.7rem;
+  padding: 0.65rem 0.42rem;
   border-radius: var(--r-pill);
-  background: rgba(7, 7, 10, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid var(--rule-strong);
+  backdrop-filter: blur(10px);
 }
 
 .spineBtn {
   position: relative;
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 2px;
-  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  border: 1.25px solid rgba(14, 14, 17, 0.3);
   background: transparent;
   padding: 0;
   cursor: pointer;
@@ -31,22 +31,21 @@
   background: var(--brand);
   border-color: var(--brand);
   transform: rotate(45deg) scale(1.25);
-  box-shadow: 0 0 12px var(--brand);
 }
 
 .spineLabel {
   position: absolute;
-  right: 20px;
+  right: 18px;
   top: 50%;
   transform: translateY(-50%);
-  background: var(--brand);
-  color: #07070a;
+  background: var(--ink);
+  color: #fff;
   font-family: var(--font-mono);
-  font-size: 0.65rem;
-  font-weight: 700;
+  font-size: 0.63rem;
+  font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding: 0.24rem 0.55rem;
+  padding: 0.22rem 0.52rem;
   border-radius: 4px;
   white-space: nowrap;
   opacity: 0;
@@ -64,23 +63,23 @@
   }
 }
 
-/* Kinetic Hero Stage */
+/* Minimalist Kinetic Hero */
 .kineticHero {
   position: relative;
-  min-height: calc(92svh - 90px);
+  min-height: calc(90svh - 86px);
   display: flex;
   align-items: center;
-  padding: clamp(2.5rem, 6vw, 4.5rem) 0;
+  padding: clamp(3rem, 7vw, 5.5rem) 0;
   overflow: hidden;
 }
 
 .sculptureWrap {
   position: absolute;
-  right: clamp(-6rem, -1vw, 3rem);
+  right: clamp(-5rem, 1vw, 4rem);
   top: 50%;
   transform: translateY(-50%);
-  width: clamp(280px, 38vw, 520px);
-  height: clamp(280px, 38vw, 520px);
+  width: clamp(260px, 34vw, 470px);
+  height: clamp(260px, 34vw, 470px);
   pointer-events: none;
   z-index: 0;
   opacity: 0.92;
@@ -91,14 +90,14 @@
   position: relative;
   width: 100%;
   height: 100%;
-  filter: drop-shadow(0 0 70px rgba(255, 121, 0, 0.36));
+  filter: drop-shadow(0 30px 60px rgba(255, 121, 0, 0.16));
 }
 
 .sculptureBarH,
 .sculptureBarV {
   position: absolute;
-  background: linear-gradient(135deg, #ff7900 0%, #ff9d42 50%, #e06000 100%);
-  border-radius: 6px;
+  background: var(--brand);
+  border-radius: 4px;
 }
 
 .sculptureBarH {
@@ -124,34 +123,34 @@
 .livePill {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.42rem 0.9rem;
+  gap: 0.55rem;
+  padding: 0.38rem 0.85rem;
   border-radius: var(--r-pill);
-  border: 1px solid rgba(255, 121, 0, 0.45);
-  background: rgba(255, 121, 0, 0.1);
+  border: 1px solid var(--rule-strong);
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(8px);
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.11em;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #ffb066;
-  margin-bottom: 1.35rem;
+  color: var(--graphite);
+  margin-bottom: 1.5rem;
 }
 
 .livePulse {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 2px;
   background: var(--brand);
-  box-shadow: 0 0 12px var(--brand);
 }
 
 .splitTitle {
-  font-size: clamp(3.1rem, 8.6vw, 7.6rem);
-  line-height: 0.9;
-  letter-spacing: -0.05em;
+  font-size: clamp(3rem, 8.2vw, 7.2rem);
+  line-height: 0.92;
+  letter-spacing: -0.048em;
   font-weight: 800;
   margin: 0 0 1.4rem;
-  color: #fff;
+  color: var(--ink);
 }
 
 .splitLine {
@@ -161,79 +160,77 @@
 
 .splitOrange {
   color: var(--brand);
-  text-shadow: 0 0 60px rgba(255, 121, 0, 0.28);
 }
 
 .heroDesc {
-  font-size: clamp(1.02rem, 1.6vw, 1.24rem);
-  color: rgba(255, 255, 255, 0.76);
-  max-width: 56ch;
+  font-size: clamp(1rem, 1.5vw, 1.18rem);
+  color: var(--graphite);
+  max-width: 54ch;
   margin: 0 0 1.9rem;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 .heroCtas {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.85rem;
-  margin-bottom: 2.3rem;
+  gap: 0.8rem;
+  margin-bottom: 2.5rem;
 }
 
 .heroStats {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 180px));
+  grid-template-columns: repeat(4, minmax(0, 175px));
   gap: 1.15rem;
   padding-top: 1.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1px solid var(--rule-strong);
 }
 
 .hStatVal {
-  font-size: clamp(1.35rem, 2.3vw, 1.7rem);
-  font-weight: 800;
-  color: #fff;
+  font-size: clamp(1.25rem, 2.1vw, 1.55rem);
+  font-weight: 700;
+  color: var(--ink);
   display: block;
   letter-spacing: -0.03em;
 }
 
 .hStatLab {
   font-family: var(--font-mono);
-  font-size: 0.67rem;
-  letter-spacing: 0.1em;
+  font-size: 0.66rem;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .sculptureWrap {
-    opacity: 0.22;
+    opacity: 0.16;
     right: -4rem;
-    top: 22%;
+    top: 24%;
   }
   .heroStats {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-/* Marquee */
+/* Minimal Marquee */
 .marqueeWrap {
   overflow: hidden;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
   will-change: transform;
 }
 
 .marqueeDark {
-  background: rgba(13, 14, 19, 0.92);
-  color: #fff;
-  padding: 0.95rem 0;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--ink);
+  padding: 0.88rem 0;
 }
 
 .marqueeAccent {
   background: var(--brand);
-  color: #07070a;
-  padding: 0.78rem 0;
-  border-top: none;
-  font-weight: 700;
+  color: #ffffff;
+  padding: 0.7rem 0;
+  font-weight: 600;
 }
 
 .marqueeTrackLeft,
@@ -242,17 +239,17 @@
   width: max-content;
   gap: 2.25rem;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
 .marqueeTrackLeft {
-  animation: marqueeLeft 32s linear infinite;
+  animation: marqueeLeft 34s linear infinite;
 }
 
 .marqueeTrackRight {
-  animation: marqueeRight 28s linear infinite;
+  animation: marqueeRight 30s linear infinite;
 }
 
 .marqueeWrap:hover .marqueeTrackLeft,
@@ -260,7 +257,6 @@
   animation-play-state: paused;
 }
 
-/* 3D Scroll Scale Wrapper */
 .scaleStage {
   transform-origin: center top;
   will-change: transform;
@@ -268,90 +264,92 @@
 
 /* Hemisphere Switcher */
 .hemiCard {
-  background: rgba(18, 19, 26, 0.88);
-  backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--rule-strong);
   border-radius: var(--r-lg);
   overflow: hidden;
-  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 24px 64px rgba(14, 14, 17, 0.05);
 }
 
 .hemiTabs {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid var(--rule);
 }
 
 .hemiTab {
-  padding: 1.2rem 1.5rem;
+  padding: 1.15rem 1.5rem;
   border: none;
-  background: transparent;
-  color: rgba(255, 255, 255, 0.55);
-  font-size: clamp(1rem, 2vw, 1.25rem);
-  font-weight: 700;
+  background: #f6f6f8;
+  color: var(--graphite);
+  font-size: clamp(0.98rem, 1.8vw, 1.16rem);
+  font-weight: 600;
   letter-spacing: -0.02em;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.65rem;
+  gap: 0.6rem;
   transition: all 0.25s;
 }
 
 .hemiTab:first-child {
-  border-right: 1px solid rgba(255, 255, 255, 0.14);
+  border-right: 1px solid var(--rule);
 }
 
 .hemiTabActiveAu {
-  background: var(--brand);
-  color: #07070a;
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow: inset 0 -2.5px 0 var(--brand);
 }
 
 .hemiTabActiveUk {
-  background: var(--cobalt);
-  color: #fff;
+  background: #ffffff;
+  color: var(--ink);
+  box-shadow: inset 0 -2.5px 0 var(--cobalt);
 }
 
 .hemiBody {
-  padding: clamp(1.5rem, 3.5vw, 2.75rem);
+  padding: clamp(1.6rem, 3.8vw, 3rem);
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
-  gap: clamp(1.5rem, 3vw, 2.75rem);
+  gap: clamp(1.5rem, 3vw, 3rem);
   align-items: center;
 }
 
 .hemiTitle {
-  font-size: clamp(1.6rem, 3vw, 2.45rem);
+  font-size: clamp(1.55rem, 2.8vw, 2.25rem);
   letter-spacing: -0.03em;
-  line-height: 1.08;
+  line-height: 1.12;
   margin: 0.6rem 0 0.85rem;
-  color: #fff;
+  color: var(--ink);
 }
 
 .hemiDesc {
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 1rem;
-  margin: 0 0 1.25rem;
-  max-width: 56ch;
+  color: var(--graphite);
+  font-size: 0.98rem;
+  margin: 0 0 1.35rem;
+  max-width: 54ch;
 }
 
 .hemiMeta {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 0.85rem;
+  gap: 0.75rem;
   margin-bottom: 1.5rem;
 }
 
 .metaBox {
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid var(--rule);
   border-radius: var(--r-sm);
   padding: 0.78rem 0.95rem;
-  background: rgba(255, 255, 255, 0.03);
+  background: #f9f9fb;
 }
 
 .metaK {
   font-family: var(--font-mono);
-  font-size: 0.67rem;
+  font-size: 0.66rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
@@ -360,38 +358,47 @@
 }
 
 .metaV {
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 600;
-  color: #fff;
+  color: var(--ink);
 }
 
 .logoWall {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 0.8rem;
+  gap: 0.75rem;
 }
 
 .logoTile {
   background: #ffffff;
+  border: 1px solid var(--rule);
   border-radius: var(--r-sm);
   padding: 0.85rem;
   height: 76px;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.25s var(--ease-spring), box-shadow 0.25s;
+  transition: transform 0.25s var(--ease-spring), border-color 0.25s;
 }
 
 .logoTile:hover {
-  transform: translateY(-4px) scale(1.03);
-  box-shadow: 0 10px 26px rgba(255, 121, 0, 0.28);
+  transform: translateY(-3px);
+  border-color: rgba(255, 121, 0, 0.45);
 }
 
 .logoTile img {
-  max-height: 44px;
+  max-height: 42px;
   max-width: 100%;
   width: auto;
   object-fit: contain;
+  filter: grayscale(100%);
+  opacity: 0.75;
+  transition: filter 0.25s, opacity 0.25s;
+}
+
+.logoTile:hover img {
+  filter: grayscale(0%);
+  opacity: 1;
 }
 
 @media (max-width: 900px) {
@@ -409,23 +416,23 @@
   }
 }
 
-/* Sticky Scroll Story with Laser Rail */
+/* Sticky Process Timeline */
 .storyGrid {
   display: grid;
   grid-template-columns: 0.95fr 1.05fr;
-  gap: clamp(1.75rem, 4vw, 3.5rem);
+  gap: clamp(1.75rem, 4vw, 3.75rem);
   align-items: start;
 }
 
 .stickyDesk {
   position: sticky;
   top: 7.2rem;
-  background: #0e1017;
-  color: #fff;
+  background: #ffffff;
+  color: var(--ink);
   border-radius: var(--r-lg);
   padding: clamp(1.4rem, 3vw, 2.1rem);
-  border: 1px solid rgba(255, 121, 0, 0.35);
-  box-shadow: 0 28px 80px rgba(255, 121, 0, 0.14);
+  border: 1px solid var(--rule-strong);
+  box-shadow: 0 24px 64px rgba(14, 14, 17, 0.06);
 }
 
 .deskHeader {
@@ -433,30 +440,30 @@
   justify-content: space-between;
   align-items: center;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.6);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--muted);
+  border-bottom: 1px solid var(--rule);
   padding-bottom: 0.8rem;
   margin-bottom: 1.2rem;
 }
 
 .deskBadge {
-  color: #07070a;
+  color: #fff;
   background: var(--brand);
   padding: 0.24rem 0.6rem;
   border-radius: 4px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .deskDoc {
-  background: #171923;
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #f9f9fb;
+  color: var(--ink);
+  border: 1px solid var(--rule);
   border-radius: var(--r-sm);
   padding: 1.35rem;
-  min-height: 255px;
+  min-height: 250px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -465,27 +472,27 @@
 
 .deskDocTitle {
   font-family: var(--font-serif);
-  font-size: 1.22rem;
+  font-size: 1.2rem;
   font-weight: 600;
   margin: 0 0 0.55rem;
-  color: #fff;
+  color: var(--ink);
 }
 
 .deskDocText {
   font-size: 0.92rem;
   line-height: 1.65;
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--graphite);
   margin: 0;
 }
 
 .deskHighlight {
-  background: rgba(255, 121, 0, 0.14);
+  background: rgba(255, 121, 0, 0.08);
   border-left: 3px solid var(--brand);
   padding: 0.7rem 0.9rem;
   border-radius: 0 6px 6px 0;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
-  color: #ffbe80;
+  font-size: 0.73rem;
+  color: #b85000;
 }
 
 .deskProgressBar {
@@ -496,21 +503,20 @@
 }
 
 .deskBarSeg {
-  height: 4px;
+  height: 3px;
   border-radius: var(--r-pill);
-  background: rgba(255, 255, 255, 0.14);
-  transition: background 0.3s, box-shadow 0.3s;
+  background: var(--rule-strong);
+  transition: background 0.3s;
 }
 
 .deskBarSegActive {
   background: var(--brand);
-  box-shadow: 0 0 10px var(--brand);
 }
 
 .stepsCol {
   position: relative;
   display: grid;
-  gap: 1.2rem;
+  gap: 1.15rem;
   padding-left: 1.5rem;
 }
 
@@ -519,38 +525,37 @@
   left: 0;
   top: 0;
   bottom: 0;
-  width: 3px;
-  background: rgba(255, 255, 255, 0.12);
+  width: 2.5px;
+  background: var(--rule-strong);
   border-radius: 99px;
 }
 
 .railFill {
   width: 100%;
   background: var(--brand);
-  box-shadow: 0 0 12px var(--brand);
   border-radius: 99px;
   transition: height 0.25s ease-out;
 }
 
 .stepCard {
-  background: rgba(18, 19, 26, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--rule);
   border-radius: var(--r-md);
-  padding: clamp(1.35rem, 3vw, 2rem);
+  padding: clamp(1.35rem, 3vw, 1.95rem);
   cursor: pointer;
   transition: all 0.3s var(--ease-out);
 }
 
 .stepCardActive {
-  border-color: var(--brand);
-  background: rgba(255, 121, 0, 0.08);
-  transform: translateX(8px);
-  box-shadow: 0 12px 40px rgba(255, 121, 0, 0.14);
+  border-color: rgba(255, 121, 0, 0.5);
+  background: #ffffff;
+  transform: translateX(6px);
+  box-shadow: 0 16px 40px rgba(14, 14, 17, 0.06);
 }
 
 .stepNum {
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   color: var(--brand);
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -558,15 +563,15 @@
 }
 
 .stepTitle {
-  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  font-size: clamp(1.2rem, 2.1vw, 1.48rem);
   letter-spacing: -0.025em;
-  margin: 0.45rem 0 0.6rem;
-  color: #fff;
+  margin: 0.42rem 0 0.55rem;
+  color: var(--ink);
 }
 
 .stepText {
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 0.96rem;
+  color: var(--graphite);
+  font-size: 0.95rem;
   margin: 0;
 }
 
@@ -579,39 +584,39 @@
   }
 }
 
-/* Citation Doctor Sandbox (High-Contrast Chalk Room!) */
+/* Citation Doctor Sandbox */
 .doctorBox {
   background: #ffffff;
-  color: #09090c;
-  border: 2px solid #09090c;
+  color: var(--ink);
+  border: 1px solid var(--rule-strong);
   border-radius: var(--r-lg);
-  padding: clamp(1.35rem, 3vw, 2.25rem);
-  box-shadow: 12px 12px 0 var(--brand);
+  padding: clamp(1.4rem, 3.2vw, 2.4rem);
+  box-shadow: 0 24px 64px rgba(14, 14, 17, 0.05);
 }
 
 .doctorTabs {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-bottom: 1.35rem;
+  margin-bottom: 1.4rem;
 }
 
 .docTab {
-  border: 1.5px solid rgba(9, 9, 12, 0.25);
-  background: transparent;
-  color: #09090c;
+  border: 1px solid var(--rule-strong);
+  background: #f6f6f8;
+  color: var(--graphite);
   border-radius: var(--r-pill);
-  padding: 0.52rem 1rem;
+  padding: 0.48rem 0.95rem;
   font-family: var(--font-mono);
-  font-size: 0.76rem;
-  font-weight: 600;
+  font-size: 0.74rem;
+  font-weight: 500;
   cursor: pointer;
   transition: all 0.2s;
 }
 
 .docTabActive {
-  background: #09090c;
-  border-color: #09090c;
+  background: var(--ink);
+  border-color: var(--ink);
   color: #fff;
 }
 
@@ -624,22 +629,22 @@
 .compareCard {
   border-radius: var(--r-sm);
   padding: 1.2rem 1.3rem;
-  border: 1.5px solid rgba(9, 9, 12, 0.14);
+  border: 1px solid var(--rule);
 }
 
 .compareWrong {
-  background: rgba(239, 68, 68, 0.08);
-  border-color: rgba(239, 68, 68, 0.4);
+  background: rgba(239, 68, 68, 0.05);
+  border-color: rgba(239, 68, 68, 0.28);
 }
 
 .compareRight {
-  background: rgba(16, 185, 129, 0.09);
-  border-color: rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.06);
+  border-color: rgba(16, 185, 129, 0.32);
 }
 
 .compareTag {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   font-weight: 700;
@@ -649,25 +654,25 @@
 
 .compareSample {
   font-family: var(--font-serif);
-  font-size: 1.05rem;
+  font-size: 1.04rem;
   margin: 0 0 0.65rem;
   line-height: 1.5;
-  color: #09090c;
+  color: var(--ink);
 }
 
 .compareNote {
-  font-size: 0.85rem;
-  color: #3f3f48;
+  font-size: 0.84rem;
+  color: var(--graphite);
   margin: 0;
 }
 
 .copyBtn {
   margin-top: 0.85rem;
-  border: 1.5px solid #047857;
-  background: #047857;
+  border: 1px solid #059669;
+  background: #059669;
   color: #fff;
   border-radius: var(--r-pill);
-  padding: 0.42rem 0.9rem;
+  padding: 0.4rem 0.9rem;
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 600;
@@ -675,7 +680,7 @@
 }
 
 .copyBtn:hover {
-  background: #065f46;
+  background: #047857;
 }
 
 @media (max-width: 760px) {
@@ -687,19 +692,19 @@
 /* Accordion FAQ */
 .faqList {
   display: grid;
-  gap: 0.75rem;
+  gap: 0.65rem;
 }
 
 .faqItem {
-  background: rgba(18, 19, 26, 0.88);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--rule);
   border-radius: var(--r-sm);
   overflow: hidden;
   transition: border-color 0.2s;
 }
 
 .faqItem:hover {
-  border-color: rgba(255, 121, 0, 0.45);
+  border-color: rgba(255, 121, 0, 0.4);
 }
 
 .faqBtn {
@@ -712,15 +717,15 @@
   align-items: center;
   gap: 1rem;
   text-align: left;
-  font-size: 1rem;
-  font-weight: 650;
-  color: #fff;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--ink);
   cursor: pointer;
 }
 
 .faqIcon {
   font-family: var(--font-mono);
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   color: var(--brand);
   flex-shrink: 0;
 }
@@ -728,7 +733,7 @@
 .faqAns {
   padding: 0 1.35rem 1.2rem;
   margin: 0;
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 0.95rem;
+  color: var(--graphite);
+  font-size: 0.94rem;
   line-height: 1.65;
 }
