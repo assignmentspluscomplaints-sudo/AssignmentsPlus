@@ -141,7 +141,7 @@ export const SITE = {
   supportEmail: "assignmentsplus@assigmentsplus.in",
   phone: "+91 830 744 9029",
   phoneHref: "tel:+918307449029",
-  whatsappHref: "https://wa.me/918307449029",
+  whatsappHref: "https://api.whatsapp.com/send?phone=918307449029",
   web3FormsKey:
     process.env.NEXT_PUBLIC_WEB3FORMS_KEY ||
     "babd3816-d34e-4f4e-9f24-404238062261",

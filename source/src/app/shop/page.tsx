@@ -174,17 +174,49 @@ export default function ShopPage() {
             </p>
 
             <h3 className={styles.cardTitle} style={{ marginTop: "1.1rem" }}>
+              Package Categories &amp; Starting Rates
+            </h3>
+            <div className={styles.tableWrap} style={{ marginTop: "0.6rem" }}>
+              <table className={styles.table}>
+                <thead>
+                  <tr>
+                    <th>Category</th>
+                    <th>Packages</th>
+                    <th>From (AUD)</th>
+                    <th>From (GBP)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {Array.from(new Set(SHOPPING_PRODUCTS.map((p) => p.category))).map((cat) => {
+                    const list = SHOPPING_PRODUCTS.filter((p) => p.category === cat);
+                    const minAud = Math.min(...list.map((p) => p.priceAud));
+                    const minGbp = Math.min(...list.map((p) => p.priceGbp));
+                    return (
+                      <tr key={cat}>
+                        <td style={{ fontWeight: 600 }}>{cat}</td>
+                        <td className="mono">{list.length}</td>
+                        <td className="mono">${minAud.toFixed(2)}</td>
+                        <td className="mono">£{minGbp.toFixed(2)}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+
+            <h3 className={styles.cardTitle} style={{ marginTop: "1.1rem" }}>
               Digital Delivery &amp; 7-Day Clarification
             </h3>
             <p className={styles.prodPromise} style={{ marginTop: "0.35rem" }}>
               Select any package to inspect the full review checklist and ethical
               authorship guarantees under TEQSA (Australia) and QAA (UK) standards.
             </p>
-            <p className={styles.prodPromise}>
-              Every digital booking carries $0.00 shipping, 7 days of free follow-up
-              clarification on margin comments, and clear pre-review cancellation
-              protection under our Refund &amp; Revision Policy.
-            </p>
+            <ul className={styles.prodList} style={{ marginTop: "0.55rem" }}>
+              <li><strong>$0.00 Digital Delivery:</strong> Encrypted HTTPS brief intake and feedback reports delivered worldwide.</li>
+              <li><strong>Rubric-Mapped Margin Notes:</strong> Clear guidance aligned with HD (AU) and First-Class/2:1 (UK) criteria.</li>
+              <li><strong>Referencing &amp; Language Audit:</strong> AGLC4, OSCOLA, APA 7th, Harvard, MHRA, and AU/UK spelling checks.</li>
+              <li><strong>7-Day Free Clarification:</strong> Ask follow-up questions on any tutor comment before final submission.</li>
+            </ul>
 
             <h3 className={styles.cardTitle} style={{ marginTop: "1.1rem" }}>
               Authorship-First Support Across AU &amp; UK

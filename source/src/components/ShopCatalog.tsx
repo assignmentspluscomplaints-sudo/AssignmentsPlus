@@ -75,14 +75,14 @@ export default function ShopCatalog() {
         Showing {filtered.length} of {SHOPPING_PRODUCTS.length} calculator-priced packages
       </p>
 
-      <div className={styles.grid}>
+      <ul className={styles.grid} aria-label="Coaching packages catalog">
         {filtered.map((p) => {
           const price = currency === "AUD" ? p.priceAud : p.priceGbp;
           const orig = currency === "AUD" ? p.originalPriceAud : p.originalPriceGbp;
           const sym = currency === "AUD" ? "$" : "£";
 
           return (
-            <article key={p.sku} data-tilt className={styles.card}>
+            <li key={p.sku} data-tilt className={styles.card}>
               <div className={styles.imgWrap}>
                 <img src={p.image} alt={p.name} width={1200} height={675} loading="lazy" className={styles.img} />
                 <span className={styles.badgeVol}>
@@ -116,10 +116,10 @@ export default function ShopCatalog() {
                   <span className={styles.cta} aria-hidden="true">View &rarr;</span>
                 </div>
               </div>
-            </article>
+            </li>
           );
         })}
-      </div>
+      </ul>
     </div>
   );
 }
