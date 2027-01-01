@@ -189,6 +189,28 @@ export default async function GuideDetailPage({
                     ))}
                   </ul>
                 )}
+                {sec.table && (
+                  <div className={styles.tableWrap} style={{ margin: "1rem 0" }}>
+                    <table className={styles.table}>
+                      <thead>
+                        <tr>
+                          {sec.table.headers.map((h) => (
+                            <th key={h}>{h}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {sec.table.rows.map((row, ri) => (
+                          <tr key={ri}>
+                            {row.map((cell, ci) => (
+                              <td key={ci}>{cell}</td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
               </section>
             ))}
 
@@ -305,6 +327,38 @@ export default async function GuideDetailPage({
               <FaqAccordion items={g.faqs} />
             </div>
           )}
+
+          {(() => {
+            const idx = STUDY_GUIDES.findIndex((x) => x.slug === g.slug);
+            const nextGuides = [
+              STUDY_GUIDES[(idx + 1) % STUDY_GUIDES.length],
+              STUDY_GUIDES[(idx + 2) % STUDY_GUIDES.length],
+            ];
+            return (
+              <div style={{ marginTop: "2.75rem" }}>
+                <span className="eyebrow">
+                  <span className="eyebrowDot" />
+                  Continue Reading
+                </span>
+                <h2 className={styles.h2} style={{ marginBottom: "1rem" }}>
+                  Related Study Guides
+                </h2>
+                <div className={styles.grid2}>
+                  {nextGuides.map((ng) => (
+                    <article key={ng.slug} className={styles.card}>
+                      <span className={styles.cardTag}>{ng.region} · {ng.readTime}</span>
+                      <p className={styles.cardTitle}>
+                        <Link href={`/guides/${ng.slug}/`} className={styles.stretchedLink}>
+                          {ng.metaTitle}
+                        </Link>
+                      </p>
+                      <p className={styles.cardText}>{ng.excerpt}</p>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            );
+          })()}
         </div>
       </article>
     </>

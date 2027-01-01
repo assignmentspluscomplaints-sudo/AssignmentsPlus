@@ -65,19 +65,19 @@ export async function GET() {
       alternates: regionalAlternates,
       images: [
         {
-          loc: `${SITE_URL}/auuniversities/melbourne.png`,
+          loc: `${SITE_URL}/auuniversities/melbourne.webp`,
           title: "University of Melbourne formatting reference",
         },
         {
-          loc: `${SITE_URL}/auuniversities/usyd.png`,
+          loc: `${SITE_URL}/auuniversities/usyd.webp`,
           title: "University of Sydney formatting reference",
         },
         {
-          loc: `${SITE_URL}/auuniversities/unsw.png`,
+          loc: `${SITE_URL}/auuniversities/unsw.webp`,
           title: "UNSW Sydney formatting reference",
         },
         {
-          loc: `${SITE_URL}/auuniversities/Monash.png`,
+          loc: `${SITE_URL}/auuniversities/Monash.webp`,
           title: "Monash University formatting reference",
         },
       ],
@@ -90,15 +90,15 @@ export async function GET() {
       alternates: regionalAlternates,
       images: [
         {
-          loc: `${SITE_URL}/ukuniversities/${encodeURIComponent("University of Manchester.png")}`,
+          loc: `${SITE_URL}/ukuniversities/${encodeURIComponent("University of Manchester.webp")}`,
           title: "University of Manchester formatting reference",
         },
         {
-          loc: `${SITE_URL}/ukuniversities/${encodeURIComponent("University of Birmingham.png")}`,
+          loc: `${SITE_URL}/ukuniversities/${encodeURIComponent("University of Birmingham.webp")}`,
           title: "University of Birmingham formatting reference",
         },
         {
-          loc: `${SITE_URL}/ukuniversities/${encodeURIComponent("University of Nottingham.png")}`,
+          loc: `${SITE_URL}/ukuniversities/${encodeURIComponent("University of Nottingham.webp")}`,
           title: "University of Nottingham formatting reference",
         },
       ],

@@ -2,6 +2,10 @@ export interface GuideSection {
   heading: string;
   body: string[];
   bullets?: string[];
+  table?: {
+    headers: string[];
+    rows: string[][];
+  };
 }
 
 export interface StudyGuide {
@@ -78,6 +82,29 @@ export const STUDY_GUIDES: StudyGuide[] = [
           "Earlier source interrupted by another footnote: Mabo (n 2) 48.",
         ],
       },
+      {
+        heading: "4. AGLC4 Worked Reference Table (Cases, Legislation, Journals, Books & AI)",
+        body: [
+          "Copy the punctuation pattern below for the most frequently assessed Australian law sources. Notice that bibliography entries omit the trailing full stop and invert the first author's name only.",
+        ],
+        table: {
+          headers: ["Source Type", "Footnote Format (Ends in .)", "Common Mistake to Avoid"],
+          rows: [
+            ["High Court (Reported)", "Mabo v Queensland [No 2] (1992) 175 CLR 1, 15.", "Adding full stops in ‘v.’ or ‘No.’"],
+            ["Unreported (Neutral)", "Smith v Jones [2024] HCA 12, [44].", "Writing ‘at para 44’ instead of [44]"],
+            ["Commonwealth Act", "Corporations Act 2001 (Cth) s 180(1).", "Putting a comma before (Cth) or dropping italics"],
+            ["Journal Article", "Jane Doe, ‘Title’ (2023) 46(2) Melbourne University Law Review 101, 114.", "Omitting single quotes around the article title"],
+            ["Book", "John Smith, Equity in Australia (LexisNexis, 3rd ed, 2022) 88.", "Writing ‘3rd edn.’ (UK OSCOLA style) instead of ‘3rd ed’"],
+            ["Webpage / Gov Report", "Australian Law Reform Commission, Report Title (Report No 140, 2024) [2.14].", "Pasting raw AustLII URLs when print/PDF exists"],
+          ],
+        },
+      },
+      {
+        heading: "5. Quick AGLC4 Pre-Submission Audit",
+        body: [
+          "Before submitting an Australian LLB or JD assessment, run a 5-minute manual check: verify every footnote ends with a full stop, remove all full stops inside abbreviations, double-check pinpoint paragraphs after paragraph reordering, and group your bibliography under Articles/Books/Reports, Cases, Legislation, Treaties, and Other.",
+        ],
+      },
     ],
     faqs: [
       {
@@ -139,6 +166,29 @@ export const STUDY_GUIDES: StudyGuide[] = [
           "Longer UK law essays and dissertations require three distinct sections at the end: Table of Cases (alphabetical), Table of Legislation (alphabetical), and Bibliography (alphabetical by author surname, initials only).",
         ],
       },
+      {
+        heading: "4. OSCOLA 4th Worked Citation Table",
+        body: [
+          "Use this quick reference to distinguish square-bracket year-ordered reports from round-bracket volume-ordered reports, and to avoid importing Australian AGLC4 italics into UK statutes.",
+        ],
+        table: {
+          headers: ["Source Type", "OSCOLA Footnote Format", "AGLC4 Contrast"],
+          rows: [
+            ["UKSC Neutral + Report", "R (Miller) v Prime Minister [2019] UKSC 41, [2020] AC 373 [48].", "Comma before report series; no trailing stop on abbrev"],
+            ["Act of Parliament", "Human Rights Act 1998, s 6(1).", "Roman (NOT italicised) unlike AGLC4"],
+            ["Statutory Instrument", "Unfair Terms in Consumer Contracts Regulations 1999, SI 1999/2083.", "No italics on SI title or year"],
+            ["Journal Article", "Jane Doe, ‘Article Title’ (2023) 139 LQR 210, 218.", "Journal title abbreviated in roman (LQR, MLR, CLJ)"],
+            ["Book", "John Smith, Public Law (3rd edn, OUP 2022) 45.", "Uses ‘edn’ with no stop; publisher city omitted"],
+            ["Subsequent Citation", "Smith (n 3) 92.  /  ibid 104.", "Lowercase ‘ibid’ in roman, not capitalised ‘Ibid’"],
+          ],
+        },
+      },
+      {
+        heading: "5. Common UK Law Footnote Errors",
+        body: [
+          "Markers deduct presentation credit rapidly for raw BAILII links, missing neutral citations, putting superscript numbers before punctuation, or failing to drop trailing full stops in the Bibliography and Table of Cases.",
+        ],
+      },
     ],
     faqs: [
       {
@@ -196,6 +246,28 @@ export const STUDY_GUIDES: StudyGuide[] = [
           "Book: Omit city/state entirely — just Publisher Name.",
         ],
       },
+      {
+        heading: "3. APA 7th Copy-Ready Template Table",
+        body: [
+          "Check author initials, sentence case on titles, italics on journal volume numbers (never issue numbers), and active https://doi.org/ links before uploading.",
+        ],
+        table: {
+          headers: ["Source Type", "In-Text", "Reference List Pattern"],
+          rows: [
+            ["Journal (with DOI)", "(Lee et al., 2024)", "Lee, J., Patel, R., & Ng, K. (2024). Title in sentence case. Journal Name, 14(2), 101–120. https://doi.org/10.xxxx/xxxx"],
+            ["Authored Book", "(Cottrell, 2019, p. 42)", "Cottrell, S. (2019). The study skills handbook (5th ed.). Red Globe Press."],
+            ["Edited Chapter", "(Taylor, 2023)", "Taylor, M. (2023). Chapter title. In A. Brown (Ed.), Book title (pp. 22–45). Sage."],
+            ["Gov / Clinical Body", "(NMBA, 2024)", "Nursing and Midwifery Board of Australia. (2024). Registered nurse standards for practice. https://www.nursingmidwiferyboard.gov.au/..."],
+            ["AI Tool (if allowed)", "(OpenAI, 2026)", "Follow unit rubric first; disclose prompt/version transparently if institution permits."],
+          ],
+        },
+      },
+      {
+        heading: "4. Statistical Reporting & Hanging Indents (Psychology & Nursing)",
+        body: [
+          "Italicise statistical symbols (*p*, *t*, *F*, *r*, *M*, *SD*), drop the leading zero before *p* values since *p* cannot exceed 1 (write *p* = .034, never 0.034), and apply Word's true 1.27 cm (0.5 in) hanging indent rather than manual spacebar tabs.",
+        ],
+      },
     ],
     faqs: [
       {
@@ -242,6 +314,29 @@ export const STUDY_GUIDES: StudyGuide[] = [
         heading: "2. Three Fast Fixes Before Submitting",
         body: [
           "Run a single Ctrl+F pass for inconsistencies: mixing ‘&’ and ‘and’, mixing ‘p.’ and ‘:’, and forgetting access dates on non-DOI URLs.",
+        ],
+      },
+      {
+        heading: "3. Full Dialect Comparison Table (AU vs. UK Cite Them Right)",
+        body: [
+          "Use this matrix whenever you transfer between Australian and British universities or rely on reference managers that default to generic ‘Harvard’.",
+        ],
+        table: {
+          headers: ["Element", "Australian Harvard (typical)", "UK Cite Them Right Harvard"],
+          rows: [
+            ["Author–Year In-Text", "(Smith 2024, p. 12)", "(Smith, 2024, p. 12)"],
+            ["Multiple Authors (3+)", "(Smith et al. 2024)", "(Smith et al., 2024) — italicise et al. per uni"],
+            ["Book Edition", "3rd edn / 3rd ed (no stop)", "3rd edn."],
+            ["Publisher Location", "Melbourne: Oxford University Press", "Omitted in 12th edn / City: Publisher in earlier"],
+            ["Journal Pages", "pp. 45–67 or 45-67 (check library)", "pp. 45–67 (always en-dash)"],
+            ["Web Access Line", "viewed 12 October 2026, <https://...>", "Available at: https://... (Accessed: 12 October 2026)."],
+          ],
+        },
+      },
+      {
+        heading: "4. Checking Reference-Manager Exports",
+        body: [
+          "Auto-generated citations from Google Scholar, Zotero, or Mendeley regularly drop italics, mis-capitalise journal titles, or omit UK ‘Available at:’ syntax. Always verify exported entries against your faculty's official referencing sheet.",
         ],
       },
     ],
@@ -381,6 +476,27 @@ export const STUDY_GUIDES: StudyGuide[] = [
           "Balanced academic tone avoids absolutes (‘proves’, ‘obviously’) in favour of calibrated phrasing (‘indicates’, ‘remains contested’, ‘while compelling in UK contexts’).",
         ],
       },
+      {
+        heading: "3. UK Grade Descriptor Matrix (2:2 vs. 2:1 vs. First-Class)",
+        body: [
+          "Use this rubric translation before submitting any UK essay to see whether your draft reads like a summary (50s–60s) or an independent critical evaluation (70%+).",
+        ],
+        table: {
+          headers: ["Criterion", "2:2 (50–59%)", "2:1 (60–69%)", "First-Class (70%+)"],
+          rows: [
+            ["Thesis", "Restates the prompt vaguely", "Clear answer maintained", "Nuanced, original position refined throughout"],
+            ["Use of Sources", "Textbook-heavy summary", "Relevant journals, mostly listed", "Cross-source synthesis weighing methodological limits"],
+            ["Counter-Arguments", "Missing or dismissed briefly", "One alternative noted", "Rigorous engagement & evidence-led rebuttal"],
+            ["Style & Referencing", "Informal patches; errors", "Mostly consistent UK English", "Publication-grade clarity; pinpoint accuracy"],
+          ],
+        },
+      },
+      {
+        heading: "4. Worked Counter-Argument Transition Phrases",
+        body: [
+          "Strong evaluation sentences explicitly link competing scholars: ‘Although [Author A] establishes X in urban cohorts, [Author B] challenges its transferability when…’, or ‘This finding remains persuasive for short-term outcomes, yet overlooks long-term structural incentives highlighted by…’.",
+        ],
+      },
     ],
     faqs: [
       {
@@ -418,6 +534,26 @@ export const STUDY_GUIDES: StudyGuide[] = [
           "Analysis (with peer-reviewed literature & NMBA/NMC codes): ~650 words (32%).",
           "Conclusion: ~250 words (12%).",
           "Action Plan (SMART clinical goals): ~350 words (18%).",
+        ],
+      },
+      {
+        heading: "2. Gibbs (6-Stage) vs. Driscoll (3-Stage) Quick Mapping",
+        body: [
+          "Many UK and Australian nursing rubrics allow either Gibbs (1988) or Driscoll (2007). Notice how Driscoll merges description and feelings so you reach clinical analysis faster.",
+        ],
+        table: {
+          headers: ["Driscoll Stage", "Matching Gibbs Stages", "Target Share", "Core Evidence Needed"],
+          rows: [
+            ["What?", "Description + Feelings", "15–20%", "Brief anonymised clinical cue — zero patient IDs"],
+            ["So What?", "Evaluation + Analysis", "55–60%", "Peer-reviewed nursing journals, NMBA/NMC codes, NICE/NHMRC"],
+            ["Now What?", "Conclusion + Action Plan", "20–25%", "SMART goals with timeframe, training step & outcome check"],
+          ],
+        },
+      },
+      {
+        heading: "3. Mandatory NMBA (AU) & NMC (UK) Confidentiality Checklist",
+        body: [
+          "Before uploading, remove real patient names, initials that identify rare cases, exact ward numbers, hospital names, shift dates, and colleague names. State clearly at the start: ‘In line with the NMC Code / NMBA Standards, pseudonyms have been applied throughout.’",
         ],
       },
     ],

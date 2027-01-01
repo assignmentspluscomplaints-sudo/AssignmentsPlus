@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SERVICES, getServiceBySlug } from "@/data/services";
+import { SERVICE_EXAMPLES } from "@/data/serviceExamples";
+import { getProductBySlug } from "@/data/products";
 import { getGuideBySlug } from "@/data/guides";
 import StudioCalculator from "@/components/StudioCalculator";
 import { FaqAccordion } from "@/components/HomeInteractive";
@@ -80,6 +82,13 @@ export default async function ServiceDetailPage({
   const relatedGuides = svc.relatedGuideSlugs
     .map((s) => getGuideBySlug(s))
     .filter((g): g is NonNullable<typeof g> => Boolean(g));
+  const example = SERVICE_EXAMPLES[svc.slug];
+  const featuredProducts = (example?.featuredShopSlugs || [])
+    .map((s) => getProductBySlug(s))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p));
+  const siblingServices = (example?.siblings || [])
+    .map((s) => getServiceBySlug(s))
+    .filter((s): s is NonNullable<typeof s> => Boolean(s));
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -195,6 +204,32 @@ export default async function ServiceDetailPage({
             </div>
           </div>
 
+          {example && (
+            <div className={styles.prodPanel} style={{ marginTop: "2rem" }}>
+              <span className="eyebrow">
+                <span className="eyebrowDot" />
+                Illustrative Feedback Example
+              </span>
+              <h2 className={styles.prodPanelH2} style={{ marginTop: "0.45rem" }}>
+                {example.label}
+              </h2>
+              <div className={styles.grid3} style={{ marginTop: "0.85rem" }}>
+                <div className={styles.card}>
+                  <span className={styles.cardTag}>Original Draft Excerpt</span>
+                  <p className={styles.cardText}>{example.before}</p>
+                </div>
+                <div className={styles.card}>
+                  <span className={styles.cardTag}>Tutor Margin Note</span>
+                  <p className={styles.cardText}>{example.comment}</p>
+                </div>
+                <div className={styles.card}>
+                  <span className={styles.cardTag}>Revised Direction</span>
+                  <p className={styles.cardText}>{example.after}</p>
+                </div>
+              </div>
+            </div>
+          )}
+
           <div style={{ marginTop: "2.25rem", background: "var(--paper-card)", border: "1.5px solid var(--ink)", borderRadius: "var(--r-md)", padding: "1.65rem" }}>
             <span className="eyebrow">
               <span className="eyebrowDot" />
@@ -213,25 +248,43 @@ export default async function ServiceDetailPage({
               Four-Stage {svc.shortTitle} Review Workflow
             </h3>
             <ol style={{ margin: "0.55rem 0 0", paddingLeft: "1.25rem", display: "grid", gap: "0.45rem", fontSize: "0.94rem", color: "var(--graphite)", lineHeight: 1.55 }}>
-              <li><strong>Brief &amp; Rubric Intake:</strong> Share your prompt, grading rubric, and working draft so we confirm your exact AUD or GBP estimate in writing before work begins.</li>
-              <li><strong>Criteria-Mapped Critique:</strong> Receive line-by-line margin notes aligned with Australian (Go8, ATN, TAFE, High Distinction) or UK (Russell Group, Post-92, First-Class/2:1) expectations.</li>
-              <li><strong>Language &amp; Citation Audit:</strong> Check regional spelling (Australian or British English), academic tone, and pinpoint accuracy across {svc.referencing.join(", ")}.</li>
-              <li><strong>Free 7-Day Clarification:</strong> Ask follow-up questions on any tutor comment at no extra charge before submitting your final independent revision.</li>
+              <li><strong>Brief &amp; Rubric Intake:</strong> Share prompt, rubric, and draft so we confirm your AUD or GBP quote in writing.</li>
+              <li><strong>Criteria-Mapped Critique:</strong> Margin notes aligned with AU (Go8, ATN, TAFE, HD) or UK (Russell Group, Post-92, First/2:1) descriptors.</li>
+              <li><strong>Language &amp; Citation Audit:</strong> Check AU/UK spelling and pinpoint accuracy across {svc.referencing.join(", ")}.</li>
+              <li><strong>Free 7-Day Clarification:</strong> Ask follow-up questions on any tutor comment before final submission.</li>
             </ol>
-            <p className={styles.prodPromise}>
-              Every <strong>{svc.title}</strong> enquiry travels over encrypted HTTPS
-              with HTTP Strict Transport Security (HSTS). We never disclose drafts to
-              third parties, universities, or public AI-training datasets, and you always
-              remain the sole author.
-            </p>
-            <p className={styles.prodPromise}>
-              Support runs 24/7 across AEST, AEDT, AWST, GMT, and BST time zones. Pair
-              this desk with our free answer-first study guides below or calculate a
-              custom word-count estimate instantly in AUD, GBP, NZD, USD, CAD, or INR.
-            </p>
           </div>
         </div>
       </section>
+
+      {featuredProducts.length > 0 && (
+        <section className={styles.sectionAlt}>
+          <div className="container">
+            <span className="eyebrow">
+              <span className="eyebrowDot" />
+              Fixed-Price Packages
+            </span>
+            <h2 className={styles.h2}>Popular {svc.shortTitle} Packages</h2>
+            <div className={styles.grid3}>
+              {featuredProducts.map((fp) => (
+                <article key={fp.sku} className={styles.card}>
+                  <span className={styles.cardTag}>
+                    {fp.wordCount.toLocaleString()} {fp.unit} · {fp.deadlineLabel}
+                  </span>
+                  <p className={styles.cardTitle}>
+                    <Link href={`/shop/${fp.slug}/`} className={styles.stretchedLink}>
+                      {fp.name}
+                    </Link>
+                  </p>
+                  <p className={styles.cardText}>
+                    <strong>AUD ${fp.priceAud.toFixed(2)}</strong> · GBP £{fp.priceGbp.toFixed(2)}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section id="svc-calc" className={styles.sectionDark}>
         <div className="container">
@@ -246,27 +299,52 @@ export default async function ServiceDetailPage({
         </div>
       </section>
 
-      {relatedGuides.length > 0 && (
+      {(relatedGuides.length > 0 || siblingServices.length > 0) && (
         <section className={styles.sectionAlt}>
           <div className="container">
-            <span className="eyebrow">
-              <span className="eyebrowDot" />
-              Related Study Guides
-            </span>
-            <h2 className={styles.h2}>Free tutorials by Umesh Kumar</h2>
-            <div className={styles.grid2}>
-              {relatedGuides.map((g) => (
-                <article key={g.slug} className={styles.card}>
-                  <span className={styles.cardTag}>{g.region} · {g.readTime}</span>
-                  <p className={styles.cardTitle}>
-                    <Link href={`/guides/${g.slug}/`} className={styles.stretchedLink}>
-                      {g.metaTitle}
-                    </Link>
-                  </p>
-                  <p className={styles.cardText}>{g.excerpt}</p>
-                </article>
-              ))}
-            </div>
+            {relatedGuides.length > 0 && (
+              <>
+                <span className="eyebrow">
+                  <span className="eyebrowDot" />
+                  Related Study Guides
+                </span>
+                <h2 className={styles.h2}>Free tutorials by Umesh Kumar</h2>
+                <div className={styles.grid2}>
+                  {relatedGuides.map((g) => (
+                    <article key={g.slug} className={styles.card}>
+                      <span className={styles.cardTag}>{g.region} · {g.readTime}</span>
+                      <p className={styles.cardTitle}>
+                        <Link href={`/guides/${g.slug}/`} className={styles.stretchedLink}>
+                          {g.metaTitle}
+                        </Link>
+                      </p>
+                      <p className={styles.cardText}>{g.excerpt}</p>
+                    </article>
+                  ))}
+                </div>
+              </>
+            )}
+
+            {siblingServices.length > 0 && (
+              <div style={{ marginTop: relatedGuides.length > 0 ? "2.25rem" : 0 }}>
+                <h3 className={styles.cardTitle} style={{ marginBottom: "0.9rem" }}>
+                  Related Specialist Desks
+                </h3>
+                <div className={styles.grid3}>
+                  {siblingServices.map((sib) => (
+                    <article key={sib.slug} className={styles.card}>
+                      <span className={styles.cardTag}>{sib.category}</span>
+                      <p className={styles.cardTitle}>
+                        <Link href={`/services/${sib.slug}/`} className={styles.stretchedLink}>
+                          {sib.shortTitle}
+                        </Link>
+                      </p>
+                      <p className={styles.cardText}>{sib.summary}</p>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </section>
       )}

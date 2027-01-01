@@ -2,7 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import ContactForm from "@/components/ContactForm";
-import { SITE, SITE_URL, buildBreadcrumbJsonLd } from "@/lib/config";
+import {
+  SITE,
+  SITE_URL,
+  buildBreadcrumbJsonLd,
+  buildCompactOrgNode,
+  buildCompactWebsiteNode,
+} from "@/lib/config";
 import styles from "@/components/RegionHub.module.css";
 
 const PAGE_URL = `${SITE_URL}/contact/`;
@@ -15,16 +21,39 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
-  const breadcrumb = buildBreadcrumbJsonLd([
-    { name: "Home", path: "/" },
-    { name: "Contact", path: "/contact" },
-  ]);
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildCompactOrgNode(),
+      buildCompactWebsiteNode(),
+      {
+        "@type": "ContactPage",
+        "@id": `${PAGE_URL}#contactpage`,
+        url: PAGE_URL,
+        name: "Contact & Book Academic Support — AssignmentsPlus",
+        description:
+          "Confidential HTTPS enquiry desk for Australian (AUD) and UK (GBP) university tutoring, draft feedback, proofreading, and referencing coaching.",
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        mainEntity: { "@id": `${SITE_URL}/#organization` },
+        inLanguage: "en",
+        dateModified: "2027-01-01",
+      },
+      buildBreadcrumbJsonLd(
+        [
+          { name: "Home", path: "/" },
+          { name: "Contact", path: "/contact/" },
+        ],
+        "",
+        false
+      ),
+    ],
+  };
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
       <section className={styles.hero}>

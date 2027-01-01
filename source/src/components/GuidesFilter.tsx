@@ -2,23 +2,18 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import type { StudyGuide } from "@/data/guides";
+import { STUDY_GUIDES } from "@/data/guides";
 import styles from "@/components/RegionHub.module.css";
 
 const FILTERS = ["All", "Australia", "United Kingdom", "AU & UK", "Referencing"] as const;
 
-export type GuideCardItem = Pick<
-  StudyGuide,
-  "slug" | "title" | "metaTitle" | "excerpt" | "region" | "category" | "readTime" | "image" | "imageAlt"
->;
-
-export default function GuidesFilter({ guides }: { guides: GuideCardItem[] }) {
+export default function GuidesFilter() {
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("All");
   const [query, setQuery] = useState("");
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return guides.filter((g) => {
+    return STUDY_GUIDES.filter((g) => {
       const matchFilter =
         filter === "All" ||
         (filter === "Referencing" ? g.category === "Referencing" : g.region === filter);
@@ -30,7 +25,7 @@ export default function GuidesFilter({ guides }: { guides: GuideCardItem[] }) {
         g.category.toLowerCase().includes(q);
       return matchFilter && matchQuery;
     });
-  }, [guides, filter, query]);
+  }, [filter, query]);
 
   return (
     <div>

@@ -125,18 +125,18 @@ const UK_GRADE_BANDS = [
 ];
 
 const UK_LOGOS = [
-  { file: "University of Manchester.png", w: 2400, h: 2400 },
-  { file: "University of Birmingham.png", w: 1875, h: 1235 },
-  { file: "University of Nottingham.png", w: 650, h: 250 },
-  { file: "University of Leicester.png", w: 1284, h: 459 },
-  { file: "University of Greenwich.png", w: 593, h: 150 },
-  { file: "University of Westminster.png", w: 600, h: 379 },
-  { file: "University of Hertfordshire.png", w: 590, h: 148 },
-  { file: "University of East London.png", w: 1850, h: 563 },
-  { file: "Coventry University.png", w: 425, h: 119 },
-  { file: "De Montfort University.png", w: 1742, h: 747 },
-  { file: "Northumbria University.png", w: 1320, h: 419 },
-  { file: "Middlesex University.png", w: 5000, h: 1972 },
+  { file: "University of Manchester.webp", w: 160, h: 160 },
+  { file: "University of Birmingham.webp", w: 243, h: 160 },
+  { file: "University of Nottingham.webp", w: 320, h: 123 },
+  { file: "University of Leicester.webp", w: 320, h: 114 },
+  { file: "University of Greenwich.webp", w: 320, h: 81 },
+  { file: "University of Westminster.webp", w: 253, h: 160 },
+  { file: "University of Hertfordshire.webp", w: 320, h: 80 },
+  { file: "University of East London.webp", w: 320, h: 97 },
+  { file: "Coventry University.webp", w: 320, h: 90 },
+  { file: "De Montfort University.webp", w: 320, h: 137 },
+  { file: "Northumbria University.webp", w: 320, h: 102 },
+  { file: "Middlesex University.webp", w: 320, h: 126 },
 ];
 
 const UK_FEATURES = [
@@ -352,7 +352,7 @@ export default function UkPage() {
               <div key={logo.file} className={styles.uniTile}>
                 <img
                   src={`/ukuniversities/${logo.file}`}
-                  alt={`UK university formatting reference ${logo.file.replace(".png", "")}`}
+                  alt={`UK university formatting reference ${logo.file.replace(".webp", "")}`}
                   width={logo.w}
                   height={logo.h}
                   loading="lazy"

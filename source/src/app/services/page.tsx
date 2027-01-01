@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SERVICES } from "@/data/services";
-import { SITE_URL, buildBreadcrumbJsonLd } from "@/lib/config";
+import {
+  SITE_URL,
+  buildBreadcrumbJsonLd,
+  buildCompactOrgNode,
+  buildCompactWebsiteNode,
+} from "@/lib/config";
+import ServicesGrid from "@/components/ServicesGrid";
 import styles from "@/components/RegionHub.module.css";
 
 const PAGE_URL = `${SITE_URL}/services/`;
@@ -45,16 +51,48 @@ export const metadata: Metadata = {
 };
 
 export default function ServicesIndexPage() {
-  const breadcrumb = buildBreadcrumbJsonLd([
-    { name: "Home", path: "/" },
-    { name: "Services", path: "/services" },
-  ]);
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildCompactOrgNode(),
+      buildCompactWebsiteNode(),
+      {
+        "@type": "CollectionPage",
+        "@id": `${PAGE_URL}#collection`,
+        url: PAGE_URL,
+        name: "AssignmentsPlus — 16 Academic Support Services (AU & UK)",
+        description:
+          "Ethical 1-on-1 tutoring, draft feedback, proofreading, and referencing audit desks across 16 university disciplines.",
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        publisher: { "@id": `${SITE_URL}/#organization` },
+        inLanguage: "en",
+        mainEntity: {
+          "@type": "ItemList",
+          numberOfItems: SERVICES.length,
+          itemListElement: SERVICES.map((s, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            url: `${SITE_URL}/services/${s.slug}/`,
+            name: s.title,
+          })),
+        },
+      },
+      buildBreadcrumbJsonLd(
+        [
+          { name: "Home", path: "/" },
+          { name: "Services", path: "/services/" },
+        ],
+        "",
+        false
+      ),
+    ],
+  };
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
       <section className={styles.hero}>
@@ -82,24 +120,7 @@ export default function ServicesIndexPage() {
 
       <section className={styles.section}>
         <div className="container">
-          <div className={styles.grid3}>
-            {SERVICES.map((svc) => (
-              <article key={svc.slug} className={styles.card}>
-                <span className={styles.cardTag}>
-                  {svc.category} · From AUD ${svc.startingAud.toFixed(2)} / £{(svc.startingAud * 0.52).toFixed(2)}
-                </span>
-                <p className={styles.cardTitle}>
-                  <Link href={`/services/${svc.slug}/`} className={styles.stretchedLink}>
-                    {svc.title}
-                  </Link>
-                </p>
-                <p className={styles.cardText}>{svc.summary}</p>
-                <div style={{ marginTop: "1rem", fontFamily: "var(--font-mono)", fontSize: "0.74rem", fontWeight: 600 }} aria-hidden="true">
-                  View desk &amp; pricing &rarr;
-                </div>
-              </article>
-            ))}
-          </div>
+          <ServicesGrid />
         </div>
       </section>
     </>

@@ -17,6 +17,11 @@ AddDefaultCharset UTF-8
   RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [NC]
   RewriteRule ^ https://assigmentsplus.in%{REQUEST_URI} [R=301,L,NE]
 
+  # Clean up legacy indexed URLs from prior site version (GSC 404 & stale snippet fix)
+  RewriteRule ^privacy/?$ https://assigmentsplus.in/privacy-policy/ [R=301,L]
+  RewriteRule ^disclaimer/?$ https://assigmentsplus.in/terms/ [R=301,L]
+  RewriteRule ^(india|us|canada)(/.*)?$ - [G,L]
+
   # Rewrite /api/mcp to live PHP 8.2 JSON-RPC 2.0 MCP endpoint
   RewriteRule ^api/mcp/?$ /api/mcp.php [L,QSA]
 

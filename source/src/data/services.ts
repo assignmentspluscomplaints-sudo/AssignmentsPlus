@@ -424,7 +424,7 @@ export const SERVICES: ServiceDetail[] = [
     pricingType: "coursework",
     startingAud: 16.5,
     summary:
-      "Ethical line-level proofreading preserving your authentic voice while correcting grammar, punctuation, regional English (AU/UK), academic tone, and formatting.",
+      "Ethical line-level proofreading and language polish preserving your authentic voice while correcting grammar, punctuation, regional English (AU/UK), academic tone, and formatting.",
     auFocus: "Enforces strict Australian English (analyse, organisation, programme/program conventions per unit guide) and university formatting specs.",
     ukFocus: "Enforces British English (colour, analyse, centre, single vs. double quotation rules) aligned with UK university style guides.",
     referencing: ["APA 7th", "Harvard (AU/UK)", "AGLC4", "OSCOLA", "MHRA", "IEEE"],
@@ -451,7 +451,7 @@ export const SERVICES: ServiceDetail[] = [
     pricingType: "essay",
     startingAud: 18.15,
     summary:
-      "Prioritised, fast-turnaround feedback and citation audits when a deadline is 24 to 48 hours away — focusing strictly on the highest-mark structural and referencing fixes.",
+      "Prioritised 24-hour and 48-hour express feedback and citation audits when a deadline is imminent — focusing strictly on the highest-mark structural and referencing fixes.",
     auFocus: "Built for late-night AEST, AEDT, and AWST Canvas/Blackboard submission windows.",
     ukFocus: "Built for GMT/BST Turnitin deadlines with rapid triage so you finish calmly and submit on time.",
     referencing: ["APA 7th", "AGLC4", "OSCOLA", "Harvard (AU/UK)", "IEEE"],

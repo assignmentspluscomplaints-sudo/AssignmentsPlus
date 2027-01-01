@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { STUDY_GUIDES } from "@/data/guides";
-import { SITE_URL, buildBreadcrumbJsonLd } from "@/lib/config";
+import {
+  SITE_URL,
+  buildBreadcrumbJsonLd,
+  buildCompactOrgNode,
+  buildCompactWebsiteNode,
+} from "@/lib/config";
 import GuidesFilter from "@/components/GuidesFilter";
 import styles from "@/components/RegionHub.module.css";
 
@@ -47,16 +52,48 @@ export const metadata: Metadata = {
 };
 
 export default function GuidesPage() {
-  const breadcrumb = buildBreadcrumbJsonLd([
-    { name: "Home", path: "/" },
-    { name: "Guides", path: "/guides" },
-  ]);
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildCompactOrgNode(),
+      buildCompactWebsiteNode(),
+      {
+        "@type": "CollectionPage",
+        "@id": `${PAGE_URL}#collection`,
+        url: PAGE_URL,
+        name: "AssignmentsPlus AU & UK Study Guides",
+        description:
+          "Free Australian and UK study guides on AGLC4, OSCOLA, APA 7th, Harvard referencing, essay critique, nursing reflection, and Turnitin checks.",
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        publisher: { "@id": `${SITE_URL}/#organization` },
+        inLanguage: "en",
+        mainEntity: {
+          "@type": "ItemList",
+          numberOfItems: STUDY_GUIDES.length,
+          itemListElement: STUDY_GUIDES.map((g, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            url: `${SITE_URL}/guides/${g.slug}/`,
+            name: g.title,
+          })),
+        },
+      },
+      buildBreadcrumbJsonLd(
+        [
+          { name: "Home", path: "/" },
+          { name: "Guides", path: "/guides/" },
+        ],
+        "",
+        false
+      ),
+    ],
+  };
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
       <section className={styles.hero}>
@@ -84,19 +121,7 @@ export default function GuidesPage() {
 
       <section className={styles.section}>
         <div className="container">
-          <GuidesFilter
-            guides={STUDY_GUIDES.map((g) => ({
-              slug: g.slug,
-              title: g.title,
-              metaTitle: g.metaTitle,
-              excerpt: g.excerpt,
-              region: g.region,
-              category: g.category,
-              readTime: g.readTime,
-              image: g.image,
-              imageAlt: g.imageAlt,
-            }))}
-          />
+          <GuidesFilter />
           <div className={styles.prodPanel} style={{ marginTop: "2rem" }}>
             <h2 className={styles.prodPanelH2}>How These AU &amp; UK Study Guides Are Maintained</h2>
             <p className={styles.prodPromise} style={{ marginTop: 0 }}>

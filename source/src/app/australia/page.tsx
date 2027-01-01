@@ -126,18 +126,18 @@ const AU_GRADE_BANDS = [
 ];
 
 const AU_LOGOS = [
-  { file: "melbourne.png", w: 606, h: 605 },
-  { file: "usyd.png", w: 768, h: 698 },
-  { file: "unsw.png", w: 300, h: 300 },
-  { file: "Monash.png", w: 1000, h: 400 },
-  { file: "uq.png", w: 300, h: 300 },
-  { file: "anu.png", w: 807, h: 349 },
-  { file: "uwa.png", w: 468, h: 468 },
-  { file: "adelaide.png", w: 768, h: 208 },
-  { file: "uts.png", w: 1776, h: 924 },
-  { file: "rmit.png", w: 400, h: 400 },
-  { file: "deakin.png", w: 448, h: 152 },
-  { file: "curtin.png", w: 384, h: 383 },
+  { file: "melbourne.webp", w: 160, h: 160 },
+  { file: "usyd.webp", w: 176, h: 160 },
+  { file: "unsw.webp", w: 160, h: 160 },
+  { file: "Monash.webp", w: 320, h: 128 },
+  { file: "uq.webp", w: 160, h: 160 },
+  { file: "anu.webp", w: 320, h: 138 },
+  { file: "uwa.webp", w: 160, h: 160 },
+  { file: "adelaide.webp", w: 320, h: 87 },
+  { file: "uts.webp", w: 308, h: 160 },
+  { file: "rmit.webp", w: 160, h: 160 },
+  { file: "deakin.webp", w: 320, h: 109 },
+  { file: "curtin.webp", w: 160, h: 160 },
 ];
 
 const AU_FEATURES = [
@@ -353,7 +353,7 @@ export default function AustraliaPage() {
               <div key={logo.file} className={styles.uniTile}>
                 <img
                   src={`/auuniversities/${logo.file}`}
-                  alt={`Australian university formatting reference ${logo.file.replace(".png", "")}`}
+                  alt={`Australian university formatting reference ${logo.file.replace(".webp", "")}`}
                   width={logo.w}
                   height={logo.h}
                   loading="lazy"

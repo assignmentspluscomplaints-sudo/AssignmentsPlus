@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SHOPPING_PRODUCTS, getProductBySlug, type ShoppingProduct } from "@/data/products";
+import { getProductSeoDetail } from "@/data/productSeo";
+import { getServiceBySlug } from "@/data/services";
+import { getGuideBySlug } from "@/data/guides";
+import ProductDetailBody from "@/components/ProductDetailBody";
 import {
   SITE,
   SITE_URL,
   buildBreadcrumbJsonLd,
   buildCompactOrgNode,
 } from "@/lib/config";
-import BookPackageButton from "@/components/BookPackageButton";
-import styles from "@/components/RegionHub.module.css";
 
 export function generateStaticParams() {
   return SHOPPING_PRODUCTS.map((p) => ({ slug: p.slug }));
@@ -114,9 +115,12 @@ export default async function ProductDetailPage({
   if (!p) notFound();
 
   const url = `${SITE_URL}/shop/${p.slug}/`;
-  const related = SHOPPING_PRODUCTS.filter(
-    (x) => x.category === p.category && x.slug !== p.slug
-  ).slice(0, 3);
+  const seo = getProductSeoDetail(p);
+  const parentSvc = getServiceBySlug(seo.serviceSlug);
+  const relatedGuides = seo.guideSlugs
+    .map((s) => getGuideBySlug(s))
+    .filter((g): g is NonNullable<typeof g> => Boolean(g))
+    .map((g) => ({ slug: g.slug, metaTitle: g.metaTitle, excerpt: g.excerpt }));
 
   const productJsonLd = {
     "@context": "https://schema.org",
@@ -186,11 +190,20 @@ export default async function ProductDetailPage({
           },
         ],
       },
+      {
+        "@type": "FAQPage",
+        "@id": `${url}#faq`,
+        mainEntity: seo.faqs.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
       buildBreadcrumbJsonLd(
         [
           { name: "Home", path: "/" },
-          { name: "Shop", path: "/shop" },
-          { name: p.name, path: `/shop/${p.slug}` },
+          { name: "Shop", path: "/shop/" },
+          { name: p.name, path: `/shop/${p.slug}/` },
         ],
         "",
         false
@@ -204,161 +217,11 @@ export default async function ProductDetailPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
       />
-
-      <section className={styles.section}>
-        <div className="container">
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Home</Link>
-            <span aria-hidden="true">/</span>
-            <Link href="/shop">Shop</Link>
-            <span aria-hidden="true">/</span>
-            <span className="breadcrumbCurrent">{p.sku}</span>
-          </nav>
-
-          <div className={styles.contactGrid}>
-            <div>
-              <div className={styles.prodImgFrame}>
-                <img src={p.image} alt={p.name} width={1200} height={675} className={styles.prodImg} />
-              </div>
-
-              <span className="eyebrow">
-                <span className="eyebrowDot" />
-                {p.category} · SKU {p.sku}
-              </span>
-              <h1 className={styles.prodTitle}>{p.name}</h1>
-              <p className={styles.prodLead}>{p.longDesc}</p>
-
-              <div className={styles.prodPanel}>
-                <h2 className={styles.prodPanelH2}>What&apos;s Included</h2>
-                <ul className={styles.prodList}>
-                  {p.highlights.map((h) => (
-                    <li key={h}>{h}</li>
-                  ))}
-                </ul>
-                <p className={styles.prodPromise}>{SITE.ethicalPromise}</p>
-              </div>
-
-              <div className={styles.prodPanel}>
-                <h2 className={styles.prodPanelH2}>How This {p.category} Package Works</h2>
-                <p className={styles.prodPromise} style={{ marginTop: 0 }}>
-                  After you reserve <strong>{p.name}</strong> ({p.wordCount.toLocaleString()} {p.unit}, {p.levelLabel}, {p.deadlineLabel} window), share your prompt, grading rubric, and working draft via our confidential booking desk.
-                </p>
-                <p className={styles.prodPromise}>
-                  A specialist familiar with Australian (Go8, ATN, TAFE, HD, AGLC4, APA 7th, AU Harvard) and UK (Russell Group, Post-92, First-Class/2:1, OSCOLA, Cite Them Right Harvard) standards reviews your draft line by line.
-                </p>
-                <p className={styles.prodPromise}>
-                  You receive structured margin commentary explaining where critical analysis, counter-arguments, academic tone, or citation formatting can be strengthened, plus a concise action checklist you apply in your own voice. Every package is delivered digitally with zero shipping cost, strict HTTPS confidentiality, and 7 days of free follow-up clarification on any tutor note so nothing feels ambiguous before submission.
-                </p>
-                <ul className={styles.prodList} style={{ marginTop: "0.75rem" }}>
-                  <li><strong>Step 1 — Brief &amp; Rubric Intake:</strong> Confirm scope, target referencing style, English variant (AU or UK), and turnaround window in writing before review begins.</li>
-                  <li><strong>Step 2 — Rubric-Mapped Review:</strong> Check thesis coherence, topic sentences, paragraph-level evidence balance, and marking criteria alignment for {p.levelLabel} level work.</li>
-                  <li><strong>Step 3 — Language &amp; Citation Pass:</strong> Flag spelling drift, passive phrasing, punctuation issues, and missing in-text or reference-list details across your {p.wordCount.toLocaleString()} {p.unit}.</li>
-                  <li><strong>Step 4 — Free 7-Day Clarification:</strong> Ask follow-up questions on any feedback comment at no extra charge before completing your final independent revision.</li>
-                </ul>
-                <p className={styles.prodPromise}>
-                  Need a different word count, slide count, or turnaround speed? Use our
-                  interactive Price Calculator to adjust volume from 250 to 50,000 words
-                  or 1 to 200 slides in AUD, GBP, NZD, USD, CAD, or INR.
-                </p>
-                <p className={styles.prodPromise}>
-                  Bookings cancelled before review begins qualify for a full refund under
-                  our Refund &amp; Revision Policy, and you keep 100% authorship under
-                  TEQSA and QAA standards.
-                </p>
-                <p className={styles.prodPromise}>
-                  Need subject-specific guidance before booking? Explore our free answer-first study guides written by founder Umesh Kumar covering referencing accuracy, critical analysis structure, reflective writing models, and Turnitin proofreading checklists tailored to working Australian and British students.
-                </p>
-                <p className={styles.prodPromise}>
-                  Before delivery, every {p.levelLabel.toLowerCase()} {p.category.toLowerCase()} review checks spelling consistency (Australian versus British English), clear paragraph transitions, academic register, and Turnitin paraphrase readiness across your {p.wordCount.toLocaleString()} {p.unit}. Because notes arrive as editable comments rather than rewritten assessments, you build stronger writing habits while meeting university integrity rules across Australia (TEQSA) and the United Kingdom (QAA).
-                </p>
-              </div>
-            </div>
-
-            <aside className={styles.productAside}>
-              <div className={styles.asideHead}>
-                <span>Calculator-Synced Price</span>
-                <span className={styles.asideStock}>In Stock · Digital</span>
-              </div>
-
-              <div className={styles.asidePriceRow}>
-                <span className={styles.asidePrice}>${p.priceAud.toFixed(2)}</span>
-                <span className={styles.asideCurr}>AUD</span>
-              </div>
-              <p className={styles.asideSub}>
-                <span className={styles.asideStrike}>AUD ${p.originalPriceAud.toFixed(2)}</span>{" "}
-                · Save {p.discountPercent}% ·{" "}
-                <strong>GBP £{p.priceGbp.toFixed(2)}</strong> · INR ₹{p.priceInr.toFixed(0)}
-              </p>
-
-              <div className={styles.asideSpecs}>
-                <div className={styles.specRow}>
-                  <span className={styles.specKey}>Volume</span>
-                  <strong>{p.wordCount.toLocaleString()} {p.unit}</strong>
-                </div>
-                <div className={styles.specRow}>
-                  <span className={styles.specKey}>Level</span>
-                  <strong>{p.levelLabel}</strong>
-                </div>
-                <div className={styles.specRow}>
-                  <span className={styles.specKey}>Turnaround</span>
-                  <strong>{p.deadlineLabel}</strong>
-                </div>
-                <div className={styles.specRow}>
-                  <span className={styles.specKey}>Delivery</span>
-                  <strong>Digital ($0.00 shipping)</strong>
-                </div>
-              </div>
-
-              <div className={styles.asideActions}>
-                <BookPackageButton
-                  type={p.name}
-                  level={p.levelLabel}
-                  count={p.wordCount}
-                  unit={p.unit}
-                  deadline={p.deadlineLabel}
-                  currency="AUD"
-                  estimate={`$${p.priceAud.toFixed(2)}`}
-                />
-                <Link href="/calculator" className="btnOutline" style={{ width: "100%" }}>
-                  Customize Word / Slide Count
-                </Link>
-              </div>
-              <p className={styles.asideFoot}>
-                Add +5% referral discount in the calculator or booking note
-              </p>
-            </aside>
-          </div>
-        </div>
-      </section>
-
-      {related.length > 0 && (
-        <section className={styles.sectionAlt}>
-          <div className="container">
-            <span className="eyebrow">
-              <span className="eyebrowDot" />
-              More in {p.category}
-            </span>
-            <h2 className={styles.h2}>Related packages</h2>
-            <div className={styles.grid3}>
-              {related.map((r) => (
-                <article key={r.sku} data-tilt className={styles.card}>
-                  <span className={styles.cardTag}>
-                    {r.wordCount.toLocaleString()} {r.unit} · {r.deadlineLabel}
-                  </span>
-                  <p className={styles.cardTitle}>
-                    <Link href={`/shop/${r.slug}/`} className={styles.stretchedLink}>
-                      {r.name}
-                    </Link>
-                  </p>
-                  <p className={styles.cardText}>
-                    <strong>AUD ${r.priceAud.toFixed(2)}</strong> · GBP £{r.priceGbp.toFixed(2)}
-                  </p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+      <ProductDetailBody
+        slug={p.slug}
+        parentService={parentSvc ? { slug: parentSvc.slug, shortTitle: parentSvc.shortTitle } : null}
+        relatedGuides={relatedGuides}
+      />
     </>
   );
 }
