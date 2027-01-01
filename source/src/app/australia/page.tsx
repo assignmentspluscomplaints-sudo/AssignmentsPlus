@@ -10,7 +10,7 @@ const PAGE_URL = `${SITE_URL}/australia/`;
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Assignment Help Australia — Essay Feedback | AssignmentsPlus",
+    absolute: "Assignment Help Australia — Feedback | AssignmentsPlus",
   },
   description:
     "Ethical undergraduate assignment help, HD essay feedback, proofreading & AGLC4, APA 7th & AU Harvard coaching in Sydney, Melbourne & Brisbane (AUD).",
@@ -197,10 +197,14 @@ export default function AustraliaPage() {
         },
         url: PAGE_URL,
       },
-      buildBreadcrumbJsonLd([
-        { name: "Home", path: "/" },
-        { name: "Australia", path: "/australia/" },
-      ]),
+      buildBreadcrumbJsonLd(
+        [
+          { name: "Home", path: "/" },
+          { name: "Australia", path: "/australia/" },
+        ],
+        "",
+        false
+      ),
       {
         "@type": "FAQPage",
         "@id": `${PAGE_URL}#faq`,

@@ -90,15 +90,15 @@ export async function GET() {
       alternates: regionalAlternates,
       images: [
         {
-          loc: `${SITE_URL}/ukuniversities/University of Manchester.png`,
+          loc: `${SITE_URL}/ukuniversities/${encodeURIComponent("University of Manchester.png")}`,
           title: "University of Manchester formatting reference",
         },
         {
-          loc: `${SITE_URL}/ukuniversities/University of Birmingham.png`,
+          loc: `${SITE_URL}/ukuniversities/${encodeURIComponent("University of Birmingham.png")}`,
           title: "University of Birmingham formatting reference",
         },
         {
-          loc: `${SITE_URL}/ukuniversities/University of Nottingham.png`,
+          loc: `${SITE_URL}/ukuniversities/${encodeURIComponent("University of Nottingham.png")}`,
           title: "University of Nottingham formatting reference",
         },
       ],

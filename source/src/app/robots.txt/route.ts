@@ -35,7 +35,6 @@ export async function GET() {
     ``,
     `User-agent: *`,
     `Allow: /`,
-    `Content-Signal: search=yes, ai-input=yes, ai-train=yes`,
     ``,
   ];
 
@@ -43,7 +42,6 @@ export async function GET() {
     lines.push(
       `User-agent: ${bot}`,
       `Allow: /`,
-      `Content-Signal: search=yes, ai-input=yes, ai-train=yes`,
       ``
     );
   }
@@ -51,7 +49,6 @@ export async function GET() {
   lines.push(
     `Sitemap: ${SITE_URL}/sitemap.xml`,
     `Sitemap: ${SITE_URL}/sitemap-images.xml`,
-    `Host: ${SITE_URL}`,
     ``
   );
 

@@ -1,11 +1,21 @@
 DirectoryIndex index.html index.php
 Options -Indexes
+AddDefaultCharset UTF-8
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
   # Block direct web access to Next.js source folder if present
   RewriteRule ^source(/|$) - [F,L]
+
+  # Canonicalize www -> non-www over HTTPS in a single 301 hop
+  RewriteCond %{HTTP_HOST} ^www\.assigmentsplus\.in$ [NC]
+  RewriteRule ^ https://assigmentsplus.in%{REQUEST_URI} [R=301,L,NE]
+
+  # Force HTTP -> HTTPS on non-www in a single 301 hop (reverse-proxy safe)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [NC]
+  RewriteRule ^ https://assigmentsplus.in%{REQUEST_URI} [R=301,L,NE]
 
   # Rewrite /api/mcp to live PHP 8.2 JSON-RPC 2.0 MCP endpoint
   RewriteRule ^api/mcp/?$ /api/mcp.php [L,QSA]
@@ -17,13 +27,21 @@ Options -Indexes
   RewriteRule ^$ /index.md [L]
 </IfModule>
 
-# Proper MIME types for AI / agent discovery files
+# Proper MIME types and UTF-8 charset headers
 <IfModule mod_mime.c>
   AddType text/markdown .md
   AddType text/plain .txt
   AddType application/json .json
   AddType application/xml .xml
+  AddCharset UTF-8 .html .htm .css .js .xml .txt .md .json
 </IfModule>
+
+# Ensure HTML responses always include charset=utf-8 in Content-Type
+<FilesMatch "\.(html|htm)$">
+  <IfModule mod_headers.c>
+    Header set Content-Type "text/html; charset=utf-8"
+  </IfModule>
+</FilesMatch>
 
 # Ensure .well-known/mcp/* files are served as JSON with CORS
 <FilesMatch "^(server-card\.json|mcp\.json)$">
@@ -41,16 +59,22 @@ Options -Indexes
   </IfModule>
 </FilesMatch>
 
-# Agent & AI discovery Link headers on homepage
+# Security headers (including HSTS) & agent discovery Link headers
 <IfModule mod_headers.c>
   <Files "index.html">
     Header add Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\"; title=\"LLM Site Summary\", </llms-full.txt>; rel=\"alternate\"; type=\"text/plain\"; title=\"Full LLM Context\", </index.md>; rel=\"alternate\"; type=\"text/markdown\"; title=\"Markdown Representation\", </.well-known/mcp/server-card.json>; rel=\"service-meta\"; type=\"application/json\"; title=\"MCP Server Card\", </api/mcp>; rel=\"service\"; type=\"application/json\"; title=\"MCP Endpoint\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\", </rss.xml>; rel=\"alternate\"; type=\"application/rss+xml\"; title=\"AssignmentsPlus Study Guides RSS\""
     Header add Vary "Accept"
   </Files>
 
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
   Header set X-Content-Type-Options "nosniff"
   Header set X-Frame-Options "SAMEORIGIN"
   Header set Referrer-Policy "origin-when-cross-origin"
+</IfModule>
+
+# Enable gzip compression when available
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json application/xml application/rss+xml text/markdown image/svg+xml
 </IfModule>
 
 # Cache static assets for fast Core Web Vitals
@@ -58,9 +82,13 @@ Options -Indexes
   ExpiresActive On
   ExpiresByType image/webp "access plus 1 year"
   ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
   ExpiresByType image/svg+xml "access plus 1 year"
   ExpiresByType text/css "access plus 1 month"
   ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType text/javascript "access plus 1 month"
+  ExpiresByType font/woff "access plus 1 year"
   ExpiresByType font/woff2 "access plus 1 year"
 </IfModule>
 

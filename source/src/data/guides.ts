@@ -31,7 +31,7 @@ export const STUDY_GUIDES: StudyGuide[] = [
   {
     slug: "aglc4-referencing-guide-australia",
     title: "AGLC4 Referencing Guide for Australian Law Students (With Examples)",
-    metaTitle: "AGLC4 Referencing Guide Australia (Examples & Rules)",
+    metaTitle: "AGLC4 Referencing Guide (AU Law)",
     region: "Australia",
     category: "Referencing",
     readTime: "7 min read",
@@ -99,7 +99,7 @@ export const STUDY_GUIDES: StudyGuide[] = [
   {
     slug: "oscola-referencing-guide-uk",
     title: "OSCOLA Referencing Guide for UK Law Students (Quick Masterclass)",
-    metaTitle: "OSCOLA Referencing Guide UK Law (Examples & Tips)",
+    metaTitle: "OSCOLA Referencing Guide (UK Law)",
     region: "United Kingdom",
     category: "Referencing",
     readTime: "7 min read",
@@ -160,7 +160,7 @@ export const STUDY_GUIDES: StudyGuide[] = [
   {
     slug: "apa-7-referencing-guide-au-uk",
     title: "APA 7th Referencing Guide for Australian & UK Universities",
-    metaTitle: "APA 7th Referencing Guide AU & UK (Examples)",
+    metaTitle: "APA 7th Referencing Guide (AU & UK)",
     region: "AU & UK",
     category: "Referencing",
     readTime: "6 min read",
@@ -213,7 +213,7 @@ export const STUDY_GUIDES: StudyGuide[] = [
   {
     slug: "harvard-referencing-guide-au-uk",
     title: "Australian Harvard vs. UK Cite Them Right Harvard: Key Differences",
-    metaTitle: "Australian Harvard vs UK Cite Them Right Harvard",
+    metaTitle: "AU vs UK Cite Them Right Harvard",
     region: "AU & UK",
     category: "Referencing",
     readTime: "6 min read",
@@ -261,7 +261,7 @@ export const STUDY_GUIDES: StudyGuide[] = [
   {
     slug: "balancing-part-time-work-uni-australia",
     title: "Balancing Part-Time Work & University Assignments in Australia",
-    metaTitle: "Balancing Part-Time Work & Assignments in Australia",
+    metaTitle: "Work & Uni Study Balance (Australia)",
     region: "Australia",
     category: "Study Strategy",
     readTime: "6 min read",
@@ -309,7 +309,7 @@ export const STUDY_GUIDES: StudyGuide[] = [
   {
     slug: "balancing-part-time-work-uni-uk",
     title: "Balancing Part-Time Shifts & First-Class Essays in the UK",
-    metaTitle: "Balancing Work & University Essays UK (Study Plan)",
+    metaTitle: "Work & Uni Study Balance (UK)",
     region: "United Kingdom",
     category: "Study Strategy",
     readTime: "6 min read",
@@ -350,7 +350,7 @@ export const STUDY_GUIDES: StudyGuide[] = [
   {
     slug: "first-class-critical-analysis-essay-uk",
     title: "How to Write a First-Class (70%+) Critical Analysis Essay in the UK",
-    metaTitle: "First-Class Critical Analysis Essay Guide (UK 70%+)",
+    metaTitle: "First-Class Essay Guide (UK 70%+)",
     region: "United Kingdom",
     category: "Writing Skills",
     readTime: "7 min read",
@@ -393,7 +393,7 @@ export const STUDY_GUIDES: StudyGuide[] = [
   {
     slug: "nursing-reflection-gibbs-au-uk",
     title: "Nursing Reflective Writing: Gibbs & Driscoll Cycles (AU & UK)",
-    metaTitle: "Nursing Reflective Essay: Gibbs & Driscoll (AU & UK)",
+    metaTitle: "Nursing Reflection: Gibbs & Driscoll",
     region: "AU & UK",
     category: "Subject Guides",
     readTime: "6 min read",
@@ -432,7 +432,7 @@ export const STUDY_GUIDES: StudyGuide[] = [
   {
     slug: "mba-business-report-working-students",
     title: "MBA Business Report Structure for Working Professionals (AU & UK)",
-    metaTitle: "MBA Business Report Structure Guide (AU & UK)",
+    metaTitle: "MBA Business Report Structure Guide",
     region: "AU & UK",
     category: "Subject Guides",
     readTime: "6 min read",
@@ -469,7 +469,7 @@ export const STUDY_GUIDES: StudyGuide[] = [
   {
     slug: "editing-checklist-turnitin-au-uk",
     title: "12-Point Proofreading & Pre-Submission Checklist Before Turnitin",
-    metaTitle: "12-Point Turnitin Proofreading Checklist (AU & UK)",
+    metaTitle: "Turnitin Proofreading Checklist",
     region: "AU & UK",
     category: "Editing",
     readTime: "5 min read",
@@ -516,7 +516,7 @@ export const STUDY_GUIDES: StudyGuide[] = [
   {
     slug: "dissertation-plan-working-students-uk",
     title: "Dissertation Time-Management Plan for Working Students (UK & AU)",
-    metaTitle: "Dissertation Plan for Working Students (UK & AU)",
+    metaTitle: "Dissertation Plan (AU & UK Students)",
     region: "United Kingdom",
     category: "Postgraduate",
     readTime: "7 min read",
@@ -553,7 +553,7 @@ export const STUDY_GUIDES: StudyGuide[] = [
   {
     slug: "academic-integrity-au-uk",
     title: "Academic Integrity & Ethical Study Support in Australia and the UK",
-    metaTitle: "Academic Integrity Guide: Australia & UK Universities",
+    metaTitle: "Academic Integrity Guide (AU & UK)",
     region: "AU & UK",
     category: "Integrity",
     readTime: "5 min read",

@@ -8,7 +8,7 @@ import styles from "@/components/RegionHub.module.css";
 const PAGE_URL = `${SITE_URL}/guides/`;
 
 export const metadata: Metadata = {
-  title: "AU & UK Study Guides — Referencing & Essays",
+  title: "AU & UK Study Guides & Tips",
   description:
     "Free AU & UK undergraduate study guides on AGLC4, OSCOLA, APA 7th, Cite Them Right & Australian Harvard referencing, First-Class essays & Turnitin checks.",
   keywords: [
@@ -84,7 +84,18 @@ export default function GuidesPage() {
 
       <section className={styles.section}>
         <div className="container">
-          <GuidesFilter guides={STUDY_GUIDES} />
+          <GuidesFilter
+            guides={STUDY_GUIDES.map((g) => ({
+              slug: g.slug,
+              title: g.title,
+              excerpt: g.excerpt,
+              region: g.region,
+              category: g.category,
+              readTime: g.readTime,
+              image: g.image,
+              imageAlt: g.imageAlt,
+            }))}
+          />
         </div>
       </section>
     </>

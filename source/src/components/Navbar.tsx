@@ -117,13 +117,13 @@ export default function Navbar() {
               href="/australia"
               className={`${styles.regionLink} ${pathname === "/australia" ? styles.regionLinkActive : ""}`}
             >
-              AU
+              en-AU
             </Link>
             <Link
               href="/uk"
               className={`${styles.regionLink} ${pathname === "/uk" ? styles.regionLinkActive : ""}`}
             >
-              UK
+              en-GB
             </Link>
           </div>
           <Link href="/contact" className={styles.ctaBtn}>
@@ -141,25 +141,27 @@ export default function Navbar() {
         </div>
       </div>
 
-      <div className={`${styles.mobileDrawer} ${open ? styles.mobileDrawerOpen : ""}`}>
-        <Link href="/shop" className={styles.mobileLink}>
-          <span>Shop — 50 Packages</span>
-          <span aria-hidden="true">&rarr;</span>
-        </Link>
-        {NAV_LINKS.map((item) => (
-          <Link key={item.href} href={item.href} className={styles.mobileLink}>
-            <span>{item.label}</span>
+      {open && (
+        <div className={`${styles.mobileDrawer} ${styles.mobileDrawerOpen}`}>
+          <Link href="/shop" className={styles.mobileLink}>
+            <span>Shop — 50 Packages</span>
             <span aria-hidden="true">&rarr;</span>
           </Link>
-        ))}
-        <Link href="/about" className={styles.mobileLink}>
-          <span>About &amp; Integrity</span>
-          <span aria-hidden="true">&rarr;</span>
-        </Link>
-        <Link href="/contact" className="btnAccent" style={{ marginTop: "0.75rem" }}>
-          Book Tutoring or Feedback &rarr;
-        </Link>
-      </div>
+          {NAV_LINKS.map((item) => (
+            <Link key={item.href} href={item.href} className={styles.mobileLink}>
+              <span>{item.label}</span>
+              <span aria-hidden="true">&rarr;</span>
+            </Link>
+          ))}
+          <Link href="/about" className={styles.mobileLink}>
+            <span>About &amp; Integrity</span>
+            <span aria-hidden="true">&rarr;</span>
+          </Link>
+          <Link href="/contact" className="btnAccent" style={{ marginTop: "0.75rem" }}>
+            Book Tutoring or Feedback &rarr;
+          </Link>
+        </div>
+      )}
     </header>
   );
 }

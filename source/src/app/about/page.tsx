@@ -6,7 +6,9 @@ import styles from "@/components/RegionHub.module.css";
 const PAGE_URL = `${SITE_URL}/about/`;
 
 export const metadata: Metadata = {
-  title: "About AssignmentsPlus | Ethical Academic Support & Sister Network",
+  title: {
+    absolute: "About AssignmentsPlus — Academic Integrity Charter",
+  },
   description:
     "Learn about AssignmentsPlus, our TEQSA & QAA-aligned Academic Integrity Charter, founder Umesh Kumar, and our sister platforms Help With My Assignments and Assigments Plus.",
   alternates: { canonical: PAGE_URL },
@@ -130,6 +132,29 @@ export default function AboutPage() {
                 Visit assigmentsplus.in &rarr;
               </a>
             </article>
+          </div>
+
+          <div className={styles.prodPanel} style={{ marginTop: "2rem" }}>
+            <h2 className={styles.prodPanelH2}>How We Deliver Ethical Feedback Across Australia &amp; the UK</h2>
+            <p className={styles.prodPromise} style={{ marginTop: 0 }}>
+              Every tutoring and proofreading enquiry at AssignmentsPlus follows four
+              published standards: transparent upfront pricing in AUD or GBP, named
+              authorship and oversight under founder Umesh Kumar (MCA, Kurukshetra
+              University; BLIS, IGNOU Delhi), strict alignment with TEQSA (Australia) and
+              QAA (United Kingdom) academic integrity guidance, and encrypted HTTPS
+              confidentiality for student briefs and working drafts.
+            </p>
+            <p className={styles.prodPromise}>
+              We support undergraduate, Honours, Masters, and doctoral students across
+              Sydney, Melbourne, Brisbane, Perth, Adelaide, London, Manchester,
+              Birmingham, Leeds, Nottingham, Leicester, and Edinburgh. Specialists review
+              argument clarity, thesis structure, paragraph-level evidence balance,
+              counter-arguments, Australian or British English spelling, and referencing
+              accuracy in AGLC4, OSCOLA, APA 7th, Australian Harvard, Cite Them Right
+              Harvard, MHRA, IEEE, and Vancouver. You always remain the sole author of
+              your assessed work, and every review includes 7 days of free follow-up
+              clarification on tutor margin notes.
+            </p>
           </div>
 
           <div style={{ marginTop: "2.25rem", display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>

@@ -47,13 +47,30 @@ export default function ContactForm() {
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
-    const type = searchParams.get("type");
-    const count = searchParams.get("count");
-    const unit = searchParams.get("unit");
-    const level = searchParams.get("level");
-    const deadlineLabel = searchParams.get("deadline");
-    const estimate = searchParams.get("estimate");
-    const currency = searchParams.get("currency");
+    let type = searchParams.get("type");
+    let count = searchParams.get("count");
+    let unit = searchParams.get("unit");
+    let level = searchParams.get("level");
+    let deadlineLabel = searchParams.get("deadline");
+    let estimate = searchParams.get("estimate");
+    let currency = searchParams.get("currency");
+
+    try {
+      const stored = sessionStorage.getItem("ap_quote_prefill");
+      if (stored) {
+        const parsed = JSON.parse(stored) as Record<string, string>;
+        type = type || parsed.type || null;
+        count = count || parsed.count || null;
+        unit = unit || parsed.unit || null;
+        level = level || parsed.level || null;
+        deadlineLabel = deadlineLabel || parsed.deadline || null;
+        estimate = estimate || parsed.estimate || null;
+        currency = currency || parsed.currency || null;
+        sessionStorage.removeItem("ap_quote_prefill");
+      }
+    } catch {
+      // Ignore storage access errors
+    }
 
     if (type || estimate) {
       const prefill = [

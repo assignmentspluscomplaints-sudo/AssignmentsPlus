@@ -5,7 +5,7 @@ export default function MobileBar() {
   return (
     <div className={styles.bar} role="region" aria-label="Quick actions">
       <Link href="/calculator" className={styles.calcBtn}>
-        Price Calculator
+        Estimate Cost
       </Link>
       <Link href="/contact" className={styles.bookBtn}>
         Get Feedback &rarr;

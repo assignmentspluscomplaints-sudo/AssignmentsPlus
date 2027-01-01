@@ -7,7 +7,7 @@ import styles from "@/components/RegionHub.module.css";
 const PAGE_URL = `${SITE_URL}/services/`;
 
 export const metadata: Metadata = {
-  title: "All 16 Academic Support Services (Australia & UK)",
+  title: "16 Academic Support Services (AU & UK)",
   description:
     "16 ethical AU & UK academic support desks: assignment help, essay feedback, coursework, AGLC4/OSCOLA law, nursing, MBA, dissertations & proofreading.",
   keywords: [

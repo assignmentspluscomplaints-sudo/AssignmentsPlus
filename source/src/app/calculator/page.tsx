@@ -48,24 +48,39 @@ export default function CalculatorPage() {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "WebApplication",
-        "@id": `${PAGE_URL}#app`,
+        "@type": "WebPage",
+        "@id": `${PAGE_URL}#webpage`,
         name: "AssignmentsPlus Multi-Currency Price Calculator",
         url: PAGE_URL,
-        applicationCategory: "EducationalApplication",
-        operatingSystem: "All",
-        offers: {
-          "@type": "Offer",
-          price: "0",
-          priceCurrency: "AUD",
-        },
+        isAccessibleForFree: true,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
         description:
           "Free live quote estimator for Australian (AUD) and UK (GBP) undergraduate and postgraduate academic support.",
+        mainEntity: {
+          "@type": "Service",
+          name: "Academic Support & Proofreading Quote Estimator",
+          serviceType: "Academic Tutoring & Draft Feedback",
+          provider: { "@id": `${SITE_URL}/#organization` },
+          areaServed: [
+            { "@type": "Country", name: "Australia" },
+            { "@type": "Country", name: "United Kingdom" },
+          ],
+          offers: {
+            "@type": "Offer",
+            priceCurrency: "AUD",
+            price: "16.50",
+            url: PAGE_URL,
+          },
+        },
       },
-      buildBreadcrumbJsonLd([
-        { name: "Home", path: "/" },
-        { name: "Calculator", path: "/calculator/" },
-      ]),
+      buildBreadcrumbJsonLd(
+        [
+          { name: "Home", path: "/" },
+          { name: "Calculator", path: "/calculator/" },
+        ],
+        "",
+        false
+      ),
     ],
   };
 
@@ -148,6 +163,21 @@ export default function CalculatorPage() {
                 ))}
               </tbody>
             </table>
+          </div>
+          <div className={styles.prodPanel}>
+            <h3 className={styles.prodPanelH2}>How Your Instant Estimate Is Calculated</h3>
+            <p className={styles.prodPromise} style={{ marginTop: 0 }}>
+              Every quote in the AssignmentsPlus studio multiplies your discipline&apos;s
+              base per-1,000-word rate (or ₹{PRICING_CONFIG.pptSlideBaseInr} INR per slide
+              for PowerPoint presentation coaching) by your academic level factor and
+              turnaround urgency window, then converts cleanly into AUD, GBP, NZD, USD,
+              CAD, or INR. Standard 14-day undergraduate bookings serve as the 1.00×
+              baseline, while 21+ day advance planning applies a 0.95× rate and urgent
+              24–48 hour reviews adjust transparently to reserve priority tutor hours.
+              Optional referral or returning-student codes apply an extra 5% reduction,
+              and exact scope is always confirmed in writing before work begins with zero
+              hidden charges.
+            </p>
           </div>
         </div>
       </section>

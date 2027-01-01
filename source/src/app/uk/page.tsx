@@ -10,7 +10,7 @@ const PAGE_URL = `${SITE_URL}/uk/`;
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Assignment Help UK — Coursework & Essays | AssignmentsPlus",
+    absolute: "Assignment Help UK — Essays & Tutoring | AssignmentsPlus",
   },
   description:
     "Ethical UK undergraduate assignment help, First-Class & 2:1 essay feedback, coursework tutoring & OSCOLA / Harvard proofreading. Live GBP quotes.",
@@ -205,10 +205,14 @@ export default function UkPage() {
         },
         url: PAGE_URL,
       },
-      buildBreadcrumbJsonLd([
-        { name: "Home", path: "/" },
-        { name: "United Kingdom", path: "/uk/" },
-      ]),
+      buildBreadcrumbJsonLd(
+        [
+          { name: "Home", path: "/" },
+          { name: "United Kingdom", path: "/uk/" },
+        ],
+        "",
+        false
+      ),
       {
         "@type": "FAQPage",
         "@id": `${PAGE_URL}#faq`,

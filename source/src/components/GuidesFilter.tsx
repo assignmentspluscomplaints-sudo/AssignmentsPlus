@@ -7,7 +7,12 @@ import styles from "@/components/RegionHub.module.css";
 
 const FILTERS = ["All", "Australia", "United Kingdom", "AU & UK", "Referencing"] as const;
 
-export default function GuidesFilter({ guides }: { guides: StudyGuide[] }) {
+export type GuideCardItem = Pick<
+  StudyGuide,
+  "slug" | "title" | "excerpt" | "region" | "category" | "readTime" | "image" | "imageAlt"
+>;
+
+export default function GuidesFilter({ guides }: { guides: GuideCardItem[] }) {
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("All");
   const [query, setQuery] = useState("");
 
@@ -28,34 +33,14 @@ export default function GuidesFilter({ guides }: { guides: StudyGuide[] }) {
 
   return (
     <div>
-      <div
-        style={{
-          display: "flex",
-          flexWrap: "wrap",
-          gap: "0.75rem",
-          justifyContent: "space-between",
-          alignItems: "center",
-          marginBottom: "1.5rem",
-        }}
-      >
-        <div style={{ display: "flex", flexWrap: "wrap", gap: "0.45rem" }}>
+      <div className={styles.gfBar}>
+        <div className={styles.gfPills}>
           {FILTERS.map((f) => (
             <button
               key={f}
               type="button"
               onClick={() => setFilter(f)}
-              style={{
-                border: "1px solid var(--rule-strong)",
-                background: filter === f ? "var(--ink)" : "#ffffff",
-                color: filter === f ? "#ffffff" : "var(--ink)",
-                borderRadius: "999px",
-                padding: "0.48rem 0.9rem",
-                minHeight: "38px",
-                fontFamily: "var(--font-mono)",
-                fontSize: "0.74rem",
-                fontWeight: 600,
-                cursor: "pointer",
-              }}
+              className={`${styles.gfBtn} ${filter === f ? styles.gfBtnActive : ""}`}
             >
               {f}
             </button>
@@ -68,38 +53,17 @@ export default function GuidesFilter({ guides }: { guides: StudyGuide[] }) {
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search AGLC4, OSCOLA, Gibbs..."
           aria-label="Search study guides"
-          style={{
-            border: "1px solid var(--rule-strong)",
-            background: "var(--paper-card)",
-            borderRadius: "999px",
-            padding: "0.62rem 1rem",
-            fontSize: "0.92rem",
-            width: "100%",
-            flex: "1 1 220px",
-            maxWidth: "360px",
-            minWidth: 0,
-            color: "var(--ink)",
-          }}
+          className={styles.gfSearch}
         />
       </div>
 
       <div className={styles.grid2}>
         {filtered.map((g) => (
-          <Link
-            key={g.slug}
-            href={`/guides/${g.slug}`}
-            className={styles.card}
-            style={{ padding: 0, overflow: "hidden", display: "flex", flexDirection: "column" }}
-          >
-            <div style={{ aspectRatio: "16 / 9", overflow: "hidden", borderBottom: "1px solid var(--rule)" }}>
-              <img
-                src={g.image}
-                alt={g.imageAlt}
-                loading="lazy"
-                style={{ width: "100%", height: "100%", objectFit: "cover" }}
-              />
+          <Link key={g.slug} href={`/guides/${g.slug}/`} className={`${styles.card} ${styles.gfCard}`}>
+            <div className={styles.gfImgWrap}>
+              <img src={g.image} alt={g.imageAlt} loading="lazy" className={styles.gfImg} />
             </div>
-            <div style={{ padding: "1.35rem" }}>
+            <div className={styles.gfBody}>
               <span className={styles.cardTag}>
                 {g.region} · {g.category} · {g.readTime}
               </span>
@@ -111,7 +75,7 @@ export default function GuidesFilter({ guides }: { guides: StudyGuide[] }) {
       </div>
 
       {filtered.length === 0 && (
-        <p style={{ color: "var(--muted)", padding: "2rem 0" }}>
+        <p className={styles.gfEmpty}>
           No guides matched your search. Try clearing the filter or searching for &ldquo;Harvard&rdquo;, &ldquo;APA&rdquo;, or &ldquo;nursing&rdquo;.
         </p>
       )}

@@ -1,6 +1,13 @@
+"use client";
+
 import Link from "next/link";
-import { FOUNDER, SITE, SISTER_SITES } from "@/lib/config";
+import { FOUNDER, SITE, SITE_URL, SISTER_SITES } from "@/lib/config";
 import styles from "./Footer.module.css";
+
+const SHARE_URL = encodeURIComponent(`${SITE_URL}/`);
+const SHARE_TEXT = encodeURIComponent(
+  "AssignmentsPlus — Ethical assignment help, essay feedback & proofreading for AU & UK students."
+);
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -10,34 +17,21 @@ export default function Footer() {
       <div className="container">
         <div className={styles.topGrid}>
           <div>
-            <Link
-              href="/"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "0.7rem",
-                fontWeight: 800,
-                fontSize: "1.28rem",
-                letterSpacing: "-0.03em",
-              }}
-            >
-              <span
-                style={{
-                  width: 32,
-                  height: 32,
-                  display: "inline-flex",
-                  background: "transparent",
-                }}
-              >
-                <img src="/logo.png" alt="AssignmentsPlus logo" width={32} height={32} style={{ width: "100%", height: "100%", objectFit: "contain" }} />
+            <div className={styles.brandLockup}>
+              <span className={styles.brandLogoBox}>
+                <img
+                  src="/logo.png"
+                  alt="AssignmentsPlus logo"
+                  width={32}
+                  height={32}
+                  style={{ width: "100%", height: "100%", objectFit: "contain" }}
+                />
               </span>
               <span>
                 Assignments<span style={{ color: "#FF7900" }}>Plus</span>
               </span>
-            </Link>
-            <p className={styles.brandText}>
-              {SITE.ethicalPromise}
-            </p>
+            </div>
+            <p className={styles.brandText}>{SITE.ethicalPromise}</p>
             <div className={styles.badgeRow}>
               <span className={styles.badge}>Australia (AUD)</span>
               <span className={styles.badge}>United Kingdom (GBP)</span>
@@ -45,8 +39,8 @@ export default function Footer() {
             </div>
           </div>
 
-          <div>
-            <h2 className={styles.colTitle}>Services</h2>
+          <nav aria-label="Services links">
+            <p className={styles.colTitle}>Services</p>
             <ul className={styles.list}>
               <li><Link className={styles.link} href="/services/assignment-support">Assignment Support</Link></li>
               <li><Link className={styles.link} href="/services/essay-feedback">Essay Feedback</Link></li>
@@ -56,47 +50,45 @@ export default function Footer() {
               <li><Link className={styles.link} href="/services/editing-proofreading">Proofreading &amp; Editing</Link></li>
               <li><Link className={styles.link} href="/services">All 16 Services &rarr;</Link></li>
             </ul>
-          </div>
+          </nav>
 
-          <div>
-            <h2 className={styles.colTitle}>Regions &amp; Tools</h2>
+          <nav aria-label="Regions and tools links">
+            <p className={styles.colTitle}>Regions &amp; Tools</p>
             <ul className={styles.list}>
               <li><Link className={styles.link} href="/australia">Australia Hub (en-AU)</Link></li>
               <li><Link className={styles.link} href="/uk">United Kingdom Hub (en-GB)</Link></li>
               <li><Link className={styles.link} href="/shop">Shop (50 Packages)</Link></li>
-              <li><Link className={styles.link} href="/calculator">Price Calculator</Link></li>
-              <li><a className={styles.link} href="/google-shopping.xml">Google Shopping XML (AU)</a></li>
-              <li><a className={styles.link} href="/google-shopping-uk.xml">Google Shopping XML (UK)</a></li>
+              <li><Link className={styles.link} href="/calculator">Quote Calculator</Link></li>
               <li><Link className={styles.link} href="/guides">Study Guides &amp; Blog</Link></li>
               <li><Link className={styles.link} href="/contact">Contact &amp; Book</Link></li>
-              <li><a className={styles.link} href="/llms.txt">llms.txt (AI Index)</a></li>
+              <li><Link className={styles.link} href="/sitemap/">HTML Sitemap</Link></li>
             </ul>
-          </div>
+          </nav>
 
-          <div>
-            <h2 className={styles.colTitle}>Company &amp; Founder</h2>
+          <nav aria-label="Company and founder links">
+            <p className={styles.colTitle}>Company &amp; Founder</p>
             <ul className={styles.list}>
-              <li><Link className={styles.link} href="/umesh-kumar">Umesh Kumar — Founder</Link></li>
+              <li><Link className={styles.link} href="/umesh-kumar">Founder — Umesh Kumar</Link></li>
               <li><Link className={styles.link} href="/about">About &amp; Integrity Charter</Link></li>
               <li><Link className={styles.link} href="/privacy-policy">Privacy Policy</Link></li>
               <li><Link className={styles.link} href="/terms">Terms of Service</Link></li>
               <li><Link className={styles.link} href="/refund-policy">Refund Policy</Link></li>
               <li>
                 <a className={styles.link} href={FOUNDER.linkedinUrl} target="_blank" rel="me noopener noreferrer">
-                  LinkedIn (Umesh Kumar)
+                  LinkedIn Profile
                 </a>
               </li>
             </ul>
-          </div>
+          </nav>
         </div>
 
         <div className={styles.sisterNote}>
           <span>
-            Part of the independent academic support network founded by{" "}
+            Independent academic support network founded by{" "}
             <Link href="/umesh-kumar" className={styles.sisterLink}>
-              Umesh Kumar
-            </Link>
-            :
+              Umesh Kumar (Bio)
+            </Link>{" "}
+            · Official domain: <strong>assigmentsplus.in</strong>
           </span>
           <div className={styles.sisterLinks}>
             <a
@@ -105,15 +97,56 @@ export default function Footer() {
               rel="noopener noreferrer"
               className={styles.sisterLink}
             >
-              Help With My Assignments
+              Sister Hub: helpwithmyassignments.com
             </a>
+          </div>
+        </div>
+
+        <div className={styles.shareRow} aria-label="Share AssignmentsPlus">
+          <span className={styles.shareLabel}>Share:</span>
+          <div className={styles.shareLinks}>
             <a
-              href={SISTER_SITES.assigmentsPlusIn.url}
+              href={`https://www.linkedin.com/sharing/share-offsite/?url=${SHARE_URL}`}
               target="_blank"
               rel="noopener noreferrer"
-              className={styles.sisterLink}
+              className={styles.sharePill}
+              aria-label="Share on LinkedIn"
             >
-              Assigments Plus
+              Share on LinkedIn
+            </a>
+            <a
+              href={`https://twitter.com/intent/tweet?url=${SHARE_URL}&text=${SHARE_TEXT}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.sharePill}
+              aria-label="Share on X"
+            >
+              X / Twitter
+            </a>
+            <a
+              href={`https://api.whatsapp.com/send?text=${SHARE_TEXT}%20${SHARE_URL}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.sharePill}
+              aria-label="Share on WhatsApp"
+            >
+              WhatsApp
+            </a>
+            <a
+              href={`https://www.facebook.com/sharer/sharer.php?u=${SHARE_URL}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.sharePill}
+              aria-label="Share on Facebook"
+            >
+              Facebook
+            </a>
+            <a
+              href={`mailto:?subject=${encodeURIComponent("AssignmentsPlus — AU & UK Academic Support")}&body=${SHARE_TEXT}%20${SHARE_URL}`}
+              className={styles.sharePill}
+              aria-label="Share via Email"
+            >
+              Email
             </a>
           </div>
         </div>
@@ -125,12 +158,9 @@ export default function Footer() {
         <div className={styles.bottomRow}>
           <span>&copy; {year} AssignmentsPlus. All rights reserved.</span>
           <div className={styles.bottomLinks}>
-            <Link href="/sitemap/">HTML Sitemap</Link>
-            <a href="/sitemap.xml">sitemap.xml</a>
-            <a href="/sitemap-images.xml">images.xml</a>
-            <a href="/rss.xml">rss.xml</a>
-            <a href="/robots.txt">robots.txt</a>
-            <a href="/.well-known/mcp/server-card.json">MCP Card</a>
+            <Link href="/about/">Academic Integrity</Link>
+            <Link href="/sitemap/">Directory</Link>
+            <Link href="/contact/">Support Desk</Link>
           </div>
         </div>
       </div>

@@ -166,9 +166,9 @@ export function KineticHero() {
         <p className={styles.heroDesc}>
           Ethical 1-on-1 tutoring, essay &amp; coursework feedback, proofreading, and
           citation audits across <strong>AGLC4, OSCOLA, APA 7th</strong> and{" "}
-          <strong>Harvard</strong> — built for Australian (High Distinction / AUD) and
-          UK (First-Class &amp; 2:1 / GBP) undergraduate and postgraduate students.
-          You always keep authorship.
+          <strong>Harvard</strong> — built so Australian (High Distinction / AUD) and
+          UK (First-Class &amp; 2:1 / GBP) undergraduate and postgraduate students turn
+          rough drafts into elevated, submission-ready arguments. You always keep authorship.
         </p>
 
         <div className={styles.heroCtas}>
@@ -393,7 +393,7 @@ export function HemisphereSwitcher() {
             <span className="eyebrowDot" />
             {data.eyebrow}
           </span>
-          <h3 className={styles.hemiTitle}>{data.title}</h3>
+          <p className={styles.hemiTitle}>{data.title}</p>
           <p className={styles.hemiDesc}>{data.desc}</p>
 
           <div className={styles.hemiMeta}>
@@ -533,7 +533,7 @@ export function ScrollProcessStory() {
 
         <div className={styles.deskDoc}>
           <div>
-            <h4 className={styles.deskDocTitle}>{current.docTitle}</h4>
+            <p className={styles.deskDocTitle}>{current.docTitle}</p>
             <p className={styles.deskDocText}>{current.docText}</p>
           </div>
           <div className={styles.deskHighlight}>{current.docNote}</div>
@@ -564,7 +564,7 @@ export function ScrollProcessStory() {
             className={`${styles.stepCard} ${step === i ? styles.stepCardActive : ""}`}
           >
             <span className={styles.stepNum}>{item.num}</span>
-            <h3 className={styles.stepTitle}>{item.title}</h3>
+            <p className={styles.stepTitle}>{item.title}</p>
             <p className={styles.stepText}>{item.text}</p>
           </div>
         ))}

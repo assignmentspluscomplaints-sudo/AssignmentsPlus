@@ -66,11 +66,15 @@ export default async function GuideDetailPage({
         mainEntityOfPage: url,
         inLanguage: g.region === "Australia" ? "en-AU" : g.region === "United Kingdom" ? "en-GB" : "en",
       },
-      buildBreadcrumbJsonLd([
-        { name: "Home", path: "/" },
-        { name: "Guides", path: "/guides" },
-        { name: g.category, path: `/guides/${g.slug}` },
-      ]),
+      buildBreadcrumbJsonLd(
+        [
+          { name: "Home", path: "/" },
+          { name: "Guides", path: "/guides" },
+          { name: g.category, path: `/guides/${g.slug}` },
+        ],
+        "",
+        false
+      ),
       ...(g.faqs.length > 0
         ? [
             {
@@ -233,6 +237,33 @@ export default async function GuideDetailPage({
               </div>
             </div>
           )}
+
+          <div className={styles.prodPanel}>
+            <h2 className={styles.prodPanelH2}>Editorial Review &amp; Self-Check Before Submission</h2>
+            <p className={styles.prodPromise} style={{ marginTop: 0 }}>
+              Written and reviewed by <strong>{FOUNDER.name}</strong> ({FOUNDER.role}; MCA,
+              Kurukshetra University; BLIS, IGNOU Delhi) for university students across
+              Australia and the United Kingdom. Before uploading your draft to Canvas,
+              Blackboard, Moodle, or Turnitin, verify that your thesis answers every command
+              verb in the rubric, every paragraph blends evidence with critical evaluation,
+              spelling stays consistent in Australian or British English, and every in-text
+              citation matches an entry in your reference list or bibliography.
+            </p>
+            <p className={styles.prodPromise}>
+              AssignmentsPlus provides ethical tutoring, structural feedback, proofreading,
+              and referencing audits only — you always remain the author of your assessed
+              work in compliance with TEQSA and QAA academic integrity standards. If you
+              want personalised margin feedback on this {g.category.toLowerCase()} topic
+              or a rapid citation audit before your deadline, share your brief through our
+              confidential booking desk or explore a transparent estimate in AUD or GBP.
+            </p>
+            <ul className={styles.prodList} style={{ marginTop: "0.75rem" }}>
+              <li><strong>Rubric &amp; Thesis Alignment:</strong> Confirm every section explicitly addresses the marking descriptor weighting for Australian High Distinction (HD) or UK First-Class (70%+) criteria rather than describing lecture slides.</li>
+              <li><strong>Evidence &amp; Counter-Argument Balance:</strong> Pair each major claim with peer-reviewed sources, explain methodological limitations, and respond directly to competing scholarly viewpoints in your own academic voice.</li>
+              <li><strong>Consistent Referencing &amp; Pinpoints:</strong> Verify italics, punctuation, DOIs, pinpoint page numbers, statutory sections, and alphabetical ordering for AGLC4, OSCOLA, APA 7th, Australian Harvard, or Cite Them Right Harvard.</li>
+              <li><strong>Language &amp; Word-Count Discipline:</strong> Run a final read-through to eliminate US-spellcheck drift (choose consistent Australian or British English), tighten overly long sentences, and stay within ±10% of the set word budget.</li>
+            </ul>
+          </div>
 
           {g.faqs.length > 0 && (
             <div style={{ marginTop: "2.75rem" }}>

@@ -10,8 +10,7 @@ const PAGE_URL = FOUNDER.profileUrl;
 
 export const metadata: Metadata = {
   title: {
-    absolute:
-      "Umesh Kumar — Founder of AssignmentsPlus, Help With My Assignments & Assigments Plus",
+    absolute: "Umesh Kumar — Founder Profile | AssignmentsPlus",
   },
   description:
     "Official personal brand profile of Umesh Kumar (Umesh Kumar Malik), Bhiwani, Haryana, India — Founder of AssignmentsPlus, Help With My Assignments, and Assigments Plus. Senior Content Writer specializing in Management, Commerce, Business Analytics (Power BI), SEO & web technologies.",
@@ -161,10 +160,14 @@ export default function UmeshKumarPage() {
         ],
         sameAs: [...FOUNDER.sameAs],
       },
-      buildBreadcrumbJsonLd([
-        { name: "Home", path: "/" },
-        { name: "Umesh Kumar", path: "/umesh-kumar" },
-      ]),
+      buildBreadcrumbJsonLd(
+        [
+          { name: "Home", path: "/" },
+          { name: "Umesh Kumar", path: "/umesh-kumar" },
+        ],
+        "",
+        false
+      ),
       {
         "@type": "FAQPage",
         "@id": `${PAGE_URL}#faq`,
@@ -456,9 +459,9 @@ export default function UmeshKumarPage() {
           <h2 className={styles.h2}>Guides Authored by Umesh Kumar</h2>
           <div className={styles.guideList}>
             {STUDY_GUIDES.map((g) => (
-              <Link key={g.slug} href={`/guides/${g.slug}`} className={styles.guideLinkCard}>
+              <Link key={g.slug} href={`/guides/${g.slug}/`} className={styles.guideLinkCard}>
                 <div>
-                  <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.68rem", color: "var(--vermilion)", textTransform: "uppercase" }}>
+                  <span className="mono" style={{ fontSize: "0.68rem", color: "var(--vermilion)", textTransform: "uppercase" }}>
                     {g.region} · {g.category}
                   </span>
                   <div style={{ fontWeight: 700, fontSize: "0.98rem", marginTop: "0.2rem" }}>
@@ -468,6 +471,39 @@ export default function UmeshKumarPage() {
                 <span aria-hidden="true">&rarr;</span>
               </Link>
             ))}
+          </div>
+
+          <div style={{ marginTop: "2rem", padding: "1.35rem", background: "#fff", border: "1px solid var(--rule-strong)", borderRadius: "var(--r-md)" }}>
+            <h3 style={{ margin: "0 0 0.55rem", fontSize: "1.1rem" }}>Editorial Standards &amp; Academic Integrity Oversight</h3>
+            <p style={{ margin: 0, fontSize: "0.94rem", color: "var(--graphite)", lineHeight: 1.65 }}>
+              Every study guide, citation clinic example, service rubric checklist, and
+              pricing formula across AssignmentsPlus (assigmentsplus.in) and sister hub
+              Help With My Assignments (helpwithmyassignments.com) is overseen by Umesh
+              Kumar to uphold strict authorship-first ethics. Content is written specifically
+              for Australian (TEQSA-aligned, Go8/ATN/TAFE, High Distinction, AGLC4, APA 7th,
+              Australian Harvard) and British (QAA-aligned, Russell Group/Post-92/HND,
+              First-Class/2:1, OSCOLA, Cite Them Right Harvard) higher-education expectations.
+              By pairing technical precision in Business Analytics (Power BI), Microsoft
+              Excel AI Automation, SEO, and modern web publishing with structured academic
+              information management from his BLIS training at IGNOU Delhi and MCA foundation
+              from Kurukshetra University (KUK), Umesh ensures students receive accurate,
+              clear, and actionable learning guidance — never generic boilerplate or
+              contract-cheating templates. Guides are updated periodically as referencing
+              editions (such as AGLC4, OSCOLA 4th, and APA 7th) and marking rubrics evolve,
+              and students can reach the coordination desk confidentially anytime across
+              AEST, AEDT, AWST, GMT, and BST time zones.
+            </p>
+            <p style={{ margin: "0.75rem 0 0", fontSize: "0.94rem", color: "var(--graphite)", lineHeight: 1.65 }}>
+              For editorial collaborations, referencing-guide corrections, academic
+              partnerships, or speaking enquiries, verify Umesh Kumar&apos;s official
+              profile links directly on LinkedIn, Help With My Assignments, and this
+              canonical founder page at assigmentsplus.in/umesh-kumar/. All published
+              credentials, degrees, and certifications listed above — including Kurukshetra
+              University (KUK), IGNOU Delhi, Project Management Institute (PMI), and
+              Coursera Microsoft Excel AI Automation (Credential ID ZNIKCA818U7U) — are
+              maintained accurately to support transparent author attribution across the
+              entire AssignmentsPlus study library.
+            </p>
           </div>
         </div>
       </section>

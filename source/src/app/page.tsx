@@ -11,23 +11,36 @@ import {
   ScrollScaleStage,
   ScrollSpine,
 } from "@/components/HomeInteractive";
-import { FOUNDER, HOME_FAQS, SITE_URL, SISTER_SITES } from "@/lib/config";
+import {
+  FOUNDER,
+  HOME_FAQS,
+  SITE_URL,
+  SISTER_SITES,
+  buildOrganizationJsonLd,
+} from "@/lib/config";
 import { SERVICES } from "@/data/services";
 import { STUDY_GUIDES } from "@/data/guides";
 import styles from "./page.module.css";
 
-const homeFaqJsonLd = {
+const baseOrgGraph = buildOrganizationJsonLd()["@graph"];
+
+const homeJsonLd = {
   "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "@id": `${SITE_URL}/#faq`,
-  mainEntity: HOME_FAQS.map((f) => ({
-    "@type": "Question",
-    name: f.q,
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: f.a,
+  "@graph": [
+    ...baseOrgGraph,
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE_URL}/#faq`,
+      mainEntity: HOME_FAQS.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: f.a,
+        },
+      })),
     },
-  })),
+  ],
 };
 
 export default function HomePage() {
@@ -44,7 +57,7 @@ export default function HomePage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeFaqJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }}
       />
       <ScrollSpine />
 
@@ -122,7 +135,7 @@ export default function HomePage() {
                   rel="noopener noreferrer"
                   style={{ color: "#ff7900", textDecoration: "underline", textUnderlineOffset: "3px" }}
                 >
-                  Help With My Assignments
+                  Help With My Assignments pricing engine
                 </a>{" "}
                 — slide your word or slide count and lock your estimate directly into
                 your booking request.
@@ -171,30 +184,34 @@ export default function HomePage() {
               <p className={styles.sectionDesc}>
                 Hover any card to feel the 3D spotlight tilt — from AGLC4 and OSCOLA
                 law reviews to nursing reflections, MBA analytics, Python walkthroughs,
-                and doctoral chapters.
+                and doctoral chapters. Every review focuses on rubric clarity, critical
+                reasoning, and elevated academic writing while keeping authorship yours.
               </p>
             </div>
 
             <div className={styles.bento}>
               {featuredServices.map((svc, idx) => (
-                <Link
+                <article
                   key={svc.slug}
-                  href={`/services/${svc.slug}`}
                   data-tilt
                   className={`${styles.bentoCard} ${idx === 0 ? styles.bentoWide : ""}`}
                 >
                   <div>
                     <span className={styles.bentoCat}>{svc.category}</span>
-                    <h3 className={styles.bentoTitle}>{svc.title}</h3>
+                    <h3 className={styles.bentoTitle}>
+                      <Link href={`/services/${svc.slug}/`} className={styles.stretchedLink}>
+                        {svc.title}
+                      </Link>
+                    </h3>
                     <p className={styles.bentoDesc}>{svc.summary}</p>
                   </div>
                   <div className={styles.bentoFoot}>
                     <span>
                       From AUD ${svc.startingAud.toFixed(2)} / £{(svc.startingAud * 0.52).toFixed(2)}
                     </span>
-                    <span style={{ fontWeight: 700, color: "var(--brand)" }}>Explore &rarr;</span>
+                    <span style={{ fontWeight: 700, color: "var(--brand)" }} aria-hidden="true">Explore &rarr;</span>
                   </div>
-                </Link>
+                </article>
               ))}
             </div>
 
@@ -252,7 +269,7 @@ export default function HomePage() {
                     rel="noopener noreferrer"
                     style={{ color: "var(--brand)", textDecoration: "underline", textUnderlineOffset: "3px" }}
                   >
-                    Help With My Assignments
+                    Help With My Assignments global study hub
                   </a>
                   .
                 </p>
@@ -266,7 +283,7 @@ export default function HomePage() {
                     rel="me noopener noreferrer"
                     className="btnOutline"
                   >
-                    LinkedIn
+                    Umesh on LinkedIn
                   </a>
                 </div>
               </div>
@@ -291,9 +308,8 @@ export default function HomePage() {
 
             <div className={styles.guidesGrid}>
               {featuredGuides.map((g) => (
-                <Link
+                <article
                   key={g.slug}
-                  href={`/guides/${g.slug}`}
                   data-tilt
                   className={styles.guideCard}
                 >
@@ -304,10 +320,14 @@ export default function HomePage() {
                     <span className={styles.guideMeta}>
                       {g.region} · {g.category} · {g.readTime}
                     </span>
-                    <h3 className={styles.guideTitle}>{g.title}</h3>
+                    <p className={styles.guideTitle}>
+                      <Link href={`/guides/${g.slug}/`} className={styles.stretchedLink}>
+                        {g.metaTitle}
+                      </Link>
+                    </p>
                     <p className={styles.guideExcerpt}>{g.excerpt}</p>
                   </div>
-                </Link>
+                </article>
               ))}
             </div>
 
@@ -334,26 +354,12 @@ export default function HomePage() {
               </h2>
             </div>
             <FaqAccordion items={HOME_FAQS} />
-            <div
-              style={{
-                marginTop: "2.5rem",
-                padding: "clamp(1.35rem, 4vw, 2.25rem)",
-                borderRadius: "var(--r-lg)",
-                background: "#ff7900",
-                color: "#ffffff",
-                display: "flex",
-                flexWrap: "wrap",
-                justifyContent: "space-between",
-                alignItems: "center",
-                gap: "1.25rem",
-                boxShadow: "0 20px 50px rgba(255,121,0,0.22)",
-              }}
-            >
+            <div className={styles.ctaBanner}>
               <div style={{ minWidth: 0, flex: "1 1 240px" }}>
-                <h3 style={{ margin: "0 0 0.35rem", fontSize: "clamp(1.3rem, 3vw, 1.55rem)", lineHeight: 1.2, fontWeight: 800 }}>
+                <p className={styles.ctaBannerTitle}>
                   Ready to sharpen your next draft?
-                </h3>
-                <p style={{ margin: 0, opacity: 0.92, fontSize: "0.95rem", fontWeight: 500 }}>
+                </p>
+                <p className={styles.ctaBannerDesc}>
                   Get a transparent AUD or GBP quote in seconds and submit confidentially.
                 </p>
               </div>

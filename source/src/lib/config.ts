@@ -354,7 +354,8 @@ export function buildOrganizationJsonLd() {
 
 export function buildBreadcrumbJsonLd(
   items: { name: string; path: string }[],
-  idSuffix = ""
+  idSuffix = "",
+  includeContext = true
 ) {
   const norm = (p: string) => {
     if (!p || p === "/") return `${SITE_URL}/`;
@@ -363,7 +364,7 @@ export function buildBreadcrumbJsonLd(
   };
   const lastPath = items[items.length - 1]?.path || "/";
   return {
-    "@context": "https://schema.org",
+    ...(includeContext ? { "@context": "https://schema.org" } : {}),
     "@type": "BreadcrumbList",
     "@id": `${norm(lastPath)}#breadcrumb${idSuffix}`,
     itemListElement: items.map((item, idx) => ({

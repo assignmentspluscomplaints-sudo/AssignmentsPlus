@@ -101,6 +101,62 @@
   color: var(--brand-deep);
 }
 
+.brandLockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-weight: 800;
+  font-size: 1.28rem;
+  letter-spacing: -0.03em;
+}
+
+.brandLogoBox {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  background: transparent;
+}
+
+.shareRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.shareLabel {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.shareLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.sharePill {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 0.34rem 0.75rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-pill);
+  background: #fff;
+  color: var(--ink-soft);
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.sharePill:hover {
+  border-color: var(--brand);
+  color: var(--brand-deep);
+}
+
 .giantWord {
   font-weight: 800;
   font-size: clamp(1.75rem, 9.6vw, 9.8rem);

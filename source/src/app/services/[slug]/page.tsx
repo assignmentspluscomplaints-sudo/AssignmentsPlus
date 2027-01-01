@@ -22,7 +22,7 @@ export async function generateMetadata({
   if (!svc) return { title: "Service Not Found" };
   const url = `${SITE_URL}/services/${svc.slug}/`;
   return {
-    title: `${svc.title} (AU & UK)`,
+    title: svc.title,
     description: `${svc.summary} From AUD $${svc.startingAud.toFixed(2)} / GBP £${(svc.startingAud * 0.52).toFixed(2)} per 1,000 words.`,
     keywords: svc.keywords,
     alternates: { canonical: url },
@@ -99,11 +99,15 @@ export default async function ServiceDetailPage({
           },
         ],
       },
-      buildBreadcrumbJsonLd([
-        { name: "Home", path: "/" },
-        { name: "Services", path: "/services/" },
-        { name: svc.shortTitle, path: `/services/${svc.slug}/` },
-      ]),
+      buildBreadcrumbJsonLd(
+        [
+          { name: "Home", path: "/" },
+          { name: "Services", path: "/services/" },
+          { name: svc.shortTitle, path: `/services/${svc.slug}/` },
+        ],
+        "",
+        false
+      ),
       ...(svc.faqs.length > 0
         ? [
             {
@@ -185,6 +189,17 @@ export default async function ServiceDetailPage({
             </ul>
             <p style={{ margin: "1.15rem 0 0", fontSize: "0.86rem", color: "var(--muted)" }}>
               {SITE.ethicalPromise}
+            </p>
+            <p className={styles.prodPromise}>
+              Every booking through the <strong>{svc.title}</strong> desk follows our
+              transparent four-stage ethical workflow: brief and rubric intake confirming
+              your exact AUD or GBP estimate in writing, line-by-line review mapped to
+              Australian (Go8, ATN, TAFE, High Distinction) or UK (Russell Group, Post-92,
+              First-Class/2:1) grading criteria, language and referencing checks across{" "}
+              {svc.referencing.join(", ")}, and 7 days of free follow-up clarification on
+              any margin comment. All correspondence stays encrypted over HTTPS and strictly
+              confidential — we never share briefs or drafts with third parties or public
+              AI-training repositories, and you retain full authorship over every revision.
             </p>
           </div>
         </div>

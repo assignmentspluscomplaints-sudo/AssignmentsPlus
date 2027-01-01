@@ -66,7 +66,24 @@ export default function StudioCalculator({
   const whole = Math.floor(quote.estimatedPrice);
   const dec = (quote.estimatedPrice - whole).toFixed(2).slice(1);
 
-  const contactHref = `/contact?type=${encodeURIComponent(selectedType.label)}&level=${encodeURIComponent(selectedLevel.label)}&count=${quote.count}&unit=${quote.unit}&deadline=${encodeURIComponent(selectedDeadline.label)}&currency=${quote.currency}&estimate=${encodeURIComponent(`${quote.currencySymbol}${quote.estimatedPrice.toFixed(2)}`)}`;
+  const handleLockEstimate = () => {
+    try {
+      sessionStorage.setItem(
+        "ap_quote_prefill",
+        JSON.stringify({
+          type: selectedType.label,
+          level: selectedLevel.label,
+          count: String(quote.count),
+          unit: quote.unit,
+          deadline: selectedDeadline.label,
+          currency: quote.currency,
+          estimate: `${quote.currencySymbol}${quote.estimatedPrice.toFixed(2)}`,
+        })
+      );
+    } catch {
+      // sessionStorage may be disabled in private browsing
+    }
+  };
 
   return (
     <div className={styles.wrap} id="calculator">
@@ -256,7 +273,7 @@ export default function StudioCalculator({
           ))}
         </ul>
 
-        <Link href={contactHref} className={styles.ticketCta}>
+        <Link href="/contact/" onClick={handleLockEstimate} className={styles.ticketCta}>
           Lock This Estimate &rarr;
         </Link>
         <p className={styles.ticketFoot}>

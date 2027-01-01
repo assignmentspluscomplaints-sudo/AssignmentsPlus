@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 import MobileBar from "@/components/MobileBar";
 import ClothStage from "@/components/ClothStage";
 import MotionShell from "@/components/MotionShell";
-import { SITE, SITE_URL, buildOrganizationJsonLd } from "@/lib/config";
+import { SITE, SITE_URL } from "@/lib/config";
 
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -147,8 +147,6 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const orgJsonLd = buildOrganizationJsonLd();
-
   return (
     <html
       lang="en"
@@ -159,10 +157,6 @@ export default function RootLayout({
         <link rel="alternate" href="/llms-full.txt" type="text/plain" title="Full LLM Context" />
         <link rel="alternate" href="/index.md" type="text/markdown" title="Markdown Representation" />
         <link rel="service-meta" href="/.well-known/mcp/server-card.json" type="application/json" title="MCP Server Card" />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
-        />
       </head>
       <body>
         <ClothStage />

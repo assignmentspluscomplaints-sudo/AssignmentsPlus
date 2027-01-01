@@ -9,7 +9,9 @@ import styles from "@/components/RegionHub.module.css";
 const PAGE_URL = `${SITE_URL}/sitemap/`;
 
 export const metadata: Metadata = {
-  title: "Complete HTML Sitemap — All Pages, Services, Guides & 50 Packages",
+  title: {
+    absolute: "HTML Sitemap — All Pages & Guides | AssignmentsPlus",
+  },
   description:
     "Browse every single page indexed on AssignmentsPlus: Australia & UK hubs, Umesh Kumar founder profile, calculator, 16 services, 12 study guides, 50 Google Shopping packages, policies & XML feeds.",
   alternates: { canonical: PAGE_URL },
@@ -64,28 +66,30 @@ export default function HtmlSitemapPage() {
           <p className={styles.lead}>
             Full human- and crawler-friendly directory so search engines and AI agents
             discover every regional hub, service, guide, and calculator-priced package.
+            Machine-readable feeds are advertised via HTTP Link headers and robots.txt.
           </p>
 
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.6rem" }}>
-            <a href="/sitemap.xml" className="btnPrimary">sitemap.xml ({totalPages} URLs)</a>
-            <a href="/sitemap-images.xml" className="btnOutline">sitemap-images.xml</a>
-            <a href="/google-shopping.xml" className="btnOutline">google-shopping.xml (AU)</a>
-            <a href="/google-shopping-uk.xml" className="btnOutline">google-shopping-uk.xml (UK)</a>
-            <a href="/llms.txt" className="btnOutline">llms.txt</a>
+          <div className={styles.pillRow}>
+            <code className={styles.pill}>/sitemap.xml ({totalPages} URLs)</code>
+            <code className={styles.pill}>/sitemap-images.xml</code>
+            <code className={styles.pill}>/google-shopping.xml (AU)</code>
+            <code className={styles.pill}>/google-shopping-uk.xml (UK)</code>
+            <code className={styles.pill}>/llms.txt</code>
+            <code className={styles.pill}>/rss.xml</code>
           </div>
         </div>
       </section>
 
       <section className={styles.section}>
-        <div className="container" style={{ display: "grid", gap: "2.75rem" }}>
+        <div className={`container ${styles.smStack}`}>
           <div className={styles.grid2}>
             <div className={styles.card}>
               <span className={styles.cardTag}>Core Pages ({CORE_LINKS.length})</span>
               <h2 className={styles.cardTitle}>Main Hubs &amp; Policies</h2>
-              <ul style={{ margin: "0.75rem 0 0", paddingLeft: "1.15rem", display: "grid", gap: "0.42rem", fontSize: "0.93rem" }}>
+              <ul className={styles.smList}>
                 {CORE_LINKS.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} style={{ textDecoration: "underline", textDecorationColor: "var(--brand)", textUnderlineOffset: "3px" }}>
+                    <Link href={l.href} className={styles.smLink}>
                       {l.label}
                     </Link>
                   </li>
@@ -96,10 +100,10 @@ export default function HtmlSitemapPage() {
             <div className={styles.card}>
               <span className={styles.cardTag}>Service Desks ({SERVICES.length})</span>
               <h2 className={styles.cardTitle}>All Academic Support Desks</h2>
-              <ul style={{ margin: "0.75rem 0 0", paddingLeft: "1.15rem", display: "grid", gap: "0.42rem", fontSize: "0.93rem" }}>
+              <ul className={styles.smList}>
                 {SERVICES.map((s) => (
                   <li key={s.slug}>
-                    <Link href={`/services/${s.slug}/`} style={{ textDecoration: "underline", textDecorationColor: "var(--brand)", textUnderlineOffset: "3px" }}>
+                    <Link href={`/services/${s.slug}/`} className={styles.smLink}>
                       {s.title}
                     </Link>
                   </li>
@@ -111,10 +115,10 @@ export default function HtmlSitemapPage() {
           <div className={styles.card}>
             <span className={styles.cardTag}>Study Guides ({STUDY_GUIDES.length})</span>
             <h2 className={styles.cardTitle}>Authored AU &amp; UK Guides (by Umesh Kumar)</h2>
-            <ul style={{ margin: "0.75rem 0 0", paddingLeft: "1.15rem", display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 260px), 1fr))", gap: "0.5rem 1.5rem", fontSize: "0.92rem" }}>
+            <ul className={styles.smGridList}>
               {STUDY_GUIDES.map((g) => (
                 <li key={g.slug}>
-                  <Link href={`/guides/${g.slug}/`} style={{ textDecoration: "underline", textDecorationColor: "var(--brand)", textUnderlineOffset: "3px" }}>
+                  <Link href={`/guides/${g.slug}/`} className={styles.smLink}>
                     {g.title}
                   </Link>
                 </li>
@@ -134,13 +138,13 @@ export default function HtmlSitemapPage() {
                 return (
                   <div key={cat} className={styles.card}>
                     <span className={styles.cardTag}>{cat} ({list.length})</span>
-                    <ul style={{ margin: "0.75rem 0 0", paddingLeft: "1.15rem", display: "grid", gap: "0.42rem", fontSize: "0.89rem" }}>
+                    <ul className={styles.smList}>
                       {list.map((p) => (
                         <li key={p.sku}>
-                          <Link href={`/shop/${p.slug}/`} style={{ textDecoration: "underline", textDecorationColor: "var(--brand)", textUnderlineOffset: "3px" }}>
+                          <Link href={`/shop/${p.slug}/`} className={styles.smLink}>
                             {p.name}
                           </Link>{" "}
-                          <span className="mono" style={{ fontSize: "0.76rem", color: "var(--muted)" }}>
+                          <span className={`mono ${styles.smPrice}`}>
                             — ${p.priceAud.toFixed(2)} AUD / £{p.priceGbp.toFixed(2)} GBP
                           </span>
                         </li>
@@ -150,6 +154,26 @@ export default function HtmlSitemapPage() {
                 );
               })}
             </div>
+          </div>
+          <div className={styles.prodPanel} style={{ marginTop: 0 }}>
+            <h2 className={styles.prodPanelH2}>How to Navigate AssignmentsPlus</h2>
+            <p className={styles.prodPromise} style={{ marginTop: 0 }}>
+              Every public page listed in this HTML sitemap returns a clean HTTP 200 status
+              code with a self-referencing canonical URL, trailing-slash normalization, and
+              no query-string duplicates. Australian university students looking for AUD
+              estimates, High Distinction rubric feedback, AGLC4 legal citation audits, or
+              APA 7th and Australian Harvard checklists should begin on the Australia Hub.
+              United Kingdom learners preparing First-Class or 2:1 essays, Masters
+              dissertations, OSCOLA problem questions, or Cite Them Right Harvard checks
+              should start on the UK Hub. To calculate custom pricing from 250 to 50,000
+              words or 1 to 200 PowerPoint slides across six currencies, visit the live
+              Price Calculator or reserve one of our 50 fixed-price coaching packages in
+              the Shop. All study guides are authored and reviewed under founder Umesh
+              Kumar with strict TEQSA and QAA ethical authorship standards. Every enquiry
+              submitted via our Contact page stays encrypted over HTTPS and strictly
+              confidential, with 7 days of free follow-up clarification on any tutor
+              margin comment delivered across Australian and British time zones.
+            </p>
           </div>
         </div>
       </section>
