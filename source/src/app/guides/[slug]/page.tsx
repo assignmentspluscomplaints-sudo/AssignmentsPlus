@@ -245,10 +245,10 @@ export default async function GuideDetailPage({
                 </p>
               </div>
               <div style={{ display: "flex", flexWrap: "wrap", gap: "0.6rem" }}>
-                <Link href={`/services/${svc.slug}`} className="btnPrimary">
+                <Link href={`/services/${svc.slug}/`} className="btnPrimary">
                   View Desk &rarr;
                 </Link>
-                <Link href="/calculator" className="btnOutline">
+                <Link href="/calculator/" className="btnOutline">
                   Calculator
                 </Link>
               </div>
@@ -260,26 +260,37 @@ export default async function GuideDetailPage({
             <p className={styles.prodPromise} style={{ marginTop: 0 }}>
               Written and reviewed by <strong>{FOUNDER.name}</strong> ({FOUNDER.role}; MCA,
               Kurukshetra University; BLIS, IGNOU Delhi) for university students across
-              Australia and the United Kingdom. Before uploading your draft to Canvas,
-              Blackboard, Moodle, or Turnitin, verify that your thesis answers every command
-              verb in the rubric, every paragraph blends evidence with critical evaluation,
-              spelling stays consistent in Australian or British English, and every in-text
-              citation matches an entry in your reference list or bibliography.
+              Australia and the United Kingdom.
+            </p>
+            <p className={styles.prodPromise}>
+              Before uploading your draft to Canvas, Blackboard, Moodle, or Turnitin,
+              verify your thesis answers every command verb, paragraphs blend evidence
+              with critique, spelling stays AU or UK consistent, and every citation matches
+              your reference list.
             </p>
             <p className={styles.prodPromise}>
               AssignmentsPlus provides ethical tutoring, structural feedback, proofreading,
-              and referencing audits only — you always remain the author of your assessed
-              work in compliance with TEQSA and QAA academic integrity standards. If you
-              want personalised margin feedback on this {g.category.toLowerCase()} topic
-              or a rapid citation audit before your deadline, share your brief through our
-              confidential booking desk or explore a transparent estimate in AUD or GBP.
+              and referencing audits only. You always remain the sole author under TEQSA
+              and QAA academic integrity standards.
+            </p>
+            <p className={styles.prodPromise}>
+              Need personalised margin feedback on this {g.category.toLowerCase()} topic
+              or a rapid citation audit? Share your brief confidentially or check a
+              transparent estimate in AUD or GBP.
             </p>
             <ul className={styles.prodList} style={{ marginTop: "0.75rem" }}>
               <li><strong>Rubric &amp; Thesis Alignment:</strong> Confirm every section explicitly addresses the marking descriptor weighting for Australian High Distinction (HD) or UK First-Class (70%+) criteria rather than describing lecture slides.</li>
               <li><strong>Evidence &amp; Counter-Argument Balance:</strong> Pair each major claim with peer-reviewed sources, explain methodological limitations, and respond directly to competing scholarly viewpoints in your own academic voice.</li>
               <li><strong>Consistent Referencing &amp; Pinpoints:</strong> Verify italics, punctuation, DOIs, pinpoint page numbers, statutory sections, and alphabetical ordering for AGLC4, OSCOLA, APA 7th, Australian Harvard, or Cite Them Right Harvard.</li>
               <li><strong>Language &amp; Word-Count Discipline:</strong> Run a final read-through to eliminate US-spellcheck drift (choose consistent Australian or British English), tighten overly long sentences, and stay within ±10% of the set word budget.</li>
+              <li><strong>Turnitin Paraphrase &amp; Quote Check:</strong> Compare direct quotes word-for-word against original page numbers, enclose exact phrases in quotation marks, and rewrite borrowed ideas completely in your own voice with immediate citation tags.</li>
+              <li><strong>Presentation &amp; File-Upload Polish:</strong> Check title page student ID, module code, font consistency, automatic page numbers, table captions, and clean DOCX or PDF export formatting 24 hours before your LMS portal closes.</li>
             </ul>
+            <p className={styles.prodPromise}>
+              Bookmark this {g.region} guide alongside your subject rubric during drafting.
+              Whenever marking instructions differ from a general style handbook, follow
+              your unit coordinator&apos;s published brief first.
+            </p>
           </div>
 
           {g.faqs.length > 0 && (

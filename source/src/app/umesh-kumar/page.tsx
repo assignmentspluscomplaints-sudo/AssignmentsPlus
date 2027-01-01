@@ -8,9 +8,9 @@ import {
   buildBreadcrumbJsonLd,
   buildCompactWebsiteNode,
 } from "@/lib/config";
-import { STUDY_GUIDES } from "@/data/guides";
 import { FaqAccordion } from "@/components/HomeInteractive";
 import CopyBioButton from "./CopyBioButton";
+import FounderGuides from "./FounderGuides";
 import styles from "./page.module.css";
 
 const PAGE_URL = FOUNDER.profileUrl;
@@ -459,63 +459,42 @@ export default function UmeshKumarPage() {
             Editorial Authorship
           </span>
           <h2 className={styles.h2}>Guides Authored by Umesh Kumar</h2>
-          <div className={styles.guideList}>
-            {STUDY_GUIDES.map((g) => (
-              <article key={g.slug} className={styles.guideLinkCard}>
-                <div>
-                  <span className="mono" style={{ fontSize: "0.68rem", color: "var(--vermilion)", textTransform: "uppercase" }}>
-                    {g.region} · {g.category}
-                  </span>
-                  <div style={{ fontWeight: 700, fontSize: "0.98rem", marginTop: "0.2rem" }}>
-                    <Link href={`/guides/${g.slug}/`} className={styles.stretchedLink}>
-                      {g.metaTitle}
-                    </Link>
-                  </div>
-                </div>
-                <span aria-hidden="true">&rarr;</span>
-              </article>
-            ))}
-          </div>
+          <FounderGuides />
 
           <div style={{ marginTop: "2rem", padding: "1.35rem", background: "#fff", border: "1px solid var(--rule-strong)", borderRadius: "var(--r-md)" }}>
             <h3 style={{ margin: "0 0 0.55rem", fontSize: "1.1rem" }}>Editorial Standards &amp; Academic Integrity Oversight</h3>
             <p style={{ margin: 0, fontSize: "0.94rem", color: "var(--graphite)", lineHeight: 1.65 }}>
-              Every study guide, citation clinic example, service rubric checklist, and
-              pricing formula across AssignmentsPlus (assigmentsplus.in) and sister hub
-              Help With My Assignments (helpwithmyassignments.com) is overseen by Umesh
-              Kumar to uphold strict authorship-first ethics. Content is written specifically
-              for Australian (TEQSA-aligned, Go8/ATN/TAFE, High Distinction, AGLC4, APA 7th,
-              Australian Harvard) and British (QAA-aligned, Russell Group/Post-92/HND,
-              First-Class/2:1, OSCOLA, Cite Them Right Harvard) higher-education expectations.
-              By pairing technical precision in Business Analytics (Power BI), Microsoft
-              Excel AI Automation, SEO, and modern web publishing with structured academic
-              information management from his BLIS training at IGNOU Delhi and MCA foundation
-              from Kurukshetra University (KUK), Umesh ensures students receive accurate,
-              clear, and actionable learning guidance — never generic boilerplate or
-              contract-cheating templates. Guides are updated periodically as referencing
-              editions (such as AGLC4, OSCOLA 4th, and APA 7th) and marking rubrics evolve,
-              and students can reach the coordination desk confidentially anytime across
-              AEST, AEDT, AWST, GMT, and BST time zones.
+              Every study guide, citation clinic example, rubric checklist, and pricing
+              formula across AssignmentsPlus (assigmentsplus.in) and Help With My
+              Assignments (helpwithmyassignments.com) is overseen by Umesh Kumar to uphold
+              strict authorship-first ethics.
             </p>
             <p style={{ margin: "0.75rem 0 0", fontSize: "0.94rem", color: "var(--graphite)", lineHeight: 1.65 }}>
-              For editorial collaborations, referencing-guide corrections, academic
-              partnerships, or speaking enquiries, verify Umesh Kumar&apos;s official
-              profile links directly on LinkedIn, Help With My Assignments, and this
-              canonical founder page at assigmentsplus.in/umesh-kumar/. All published
-              credentials, degrees, and certifications listed above — including Kurukshetra
-              University (KUK), IGNOU Delhi, Project Management Institute (PMI), and
-              Coursera Microsoft Excel AI Automation (Credential ID ZNIKCA818U7U) — are
-              maintained accurately to support transparent author attribution across the
-              entire AssignmentsPlus study library.
+              Content targets Australian (TEQSA-aligned, Go8/ATN/TAFE, HD, AGLC4, APA 7th,
+              AU Harvard) and UK (QAA-aligned, Russell Group/Post-92/HND, First-Class/2:1,
+              OSCOLA, Cite Them Right Harvard) standards.
             </p>
             <p style={{ margin: "0.75rem 0 0", fontSize: "0.94rem", color: "var(--graphite)", lineHeight: 1.65 }}>
-              Every published resource is checked against four practical review criteria
-              before going live: answer-first clarity for busy working students, verified
-              referencing examples matching current university handbooks, explicit
-              academic-integrity boundaries that keep students as the sole authors of
-              assessed work, and clear cross-referencing between Australian (AUD) and
-              United Kingdom (GBP) degree classifications, English spelling rules, and
-              submission workflows.
+              Combining Business Analytics (Power BI), Excel AI Automation, and SEO with
+              his IGNOU BLIS and Kurukshetra University MCA training, Umesh keeps every
+              guide accurate, practical, and free of boilerplate templates.
+            </p>
+            <p style={{ margin: "0.75rem 0 0", fontSize: "0.94rem", color: "var(--graphite)", lineHeight: 1.65 }}>
+              Guides update as referencing editions evolve (AGLC4, OSCOLA 4th, APA 7th),
+              with confidential student coordination available 24/7 across AEST, AEDT,
+              AWST, GMT, and BST time zones.
+            </p>
+            <p style={{ margin: "0.75rem 0 0", fontSize: "0.94rem", color: "var(--graphite)", lineHeight: 1.65 }}>
+              For collaborations or speaking enquiries, verify Umesh Kumar&apos;s official
+              links on LinkedIn, Help With My Assignments, and assigmentsplus.in/umesh-kumar/.
+              All degrees and PMI/Coursera credentials (ID ZNIKCA818U7U) are maintained
+              transparently for author attribution.
+            </p>
+            <p style={{ margin: "0.75rem 0 0", fontSize: "0.94rem", color: "var(--graphite)", lineHeight: 1.65 }}>
+              Every resource passes four checks before publishing: answer-first clarity,
+              handbook-verified referencing examples, strict authorship-first integrity
+              boundaries, and accurate AU (AUD) versus UK (GBP) spelling and grading
+              alignment.
             </p>
           </div>
         </div>

@@ -364,7 +364,17 @@ export default function UkPage() {
             *Independent educational support — AssignmentsPlus is not affiliated with or endorsed by any university listed above.
           </p>
           <p style={{ fontSize: "0.94rem", color: "var(--graphite)", lineHeight: 1.65, maxWidth: "74ch", marginTop: "1rem" }}>
-            Whether your module follows Russell Group, Post-92, or HND assessment briefs, our reviewers check every draft for British English spelling consistency, paragraph-level critical evaluation, counter-argument balance, and pinpoint referencing accuracy in OSCOLA, Cite Them Right Harvard, MHRA, APA 7th, and Vancouver. You keep full authorship of every submission while gaining clear, rubric-aligned revision notes designed to help move solid 2:1 work toward First-Class (70%+) standards before your university deadline across GMT and BST.
+            Whether your module follows Russell Group, Post-92, or HND briefs, our
+            reviewers check British English spelling, critical evaluation,
+            counter-arguments, and OSCOLA, Cite Them Right Harvard, MHRA, APA 7th, or
+            Vancouver referencing.
+          </p>
+          <p style={{ fontSize: "0.94rem", color: "var(--graphite)", lineHeight: 1.65, maxWidth: "74ch", marginTop: "0.65rem" }}>
+            You keep full authorship while gaining clear, rubric-aligned revision notes
+            built to help move 2:1 work toward First-Class (70%+) standards before your
+            deadline across GMT and BST. Every completed review includes 7 days of free
+            clarification on tutor margin comments so you can edit with total confidence
+            under QAA academic integrity standards.
           </p>
         </div>
       </section>

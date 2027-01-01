@@ -155,7 +155,7 @@ export default async function ServiceDetailPage({
           <nav className="breadcrumb" aria-label="Breadcrumb">
             <Link href="/">Home</Link>
             <span aria-hidden="true">/</span>
-            <Link href="/services">Services</Link>
+            <Link href="/services/">Services</Link>
             <span aria-hidden="true">/</span>
             <span className="breadcrumbCurrent">{svc.shortTitle}</span>
           </nav>
@@ -175,7 +175,7 @@ export default async function ServiceDetailPage({
 
           <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
             <a href="#svc-calc" className="btnAccent">Calculate Estimate &darr;</a>
-            <Link href="/contact" className="btnPrimary">Book This Desk &rarr;</Link>
+            <Link href="/contact/" className="btnPrimary">Book This Desk &rarr;</Link>
           </div>
         </div>
       </section>
@@ -209,16 +209,25 @@ export default async function ServiceDetailPage({
             <p style={{ margin: "1.15rem 0 0", fontSize: "0.86rem", color: "var(--muted)" }}>
               {SITE.ethicalPromise}
             </p>
+            <h3 className={styles.cardTitle} style={{ marginTop: "1.35rem" }}>
+              Four-Stage {svc.shortTitle} Review Workflow
+            </h3>
+            <ol style={{ margin: "0.55rem 0 0", paddingLeft: "1.25rem", display: "grid", gap: "0.45rem", fontSize: "0.94rem", color: "var(--graphite)", lineHeight: 1.55 }}>
+              <li><strong>Brief &amp; Rubric Intake:</strong> Share your prompt, grading rubric, and working draft so we confirm your exact AUD or GBP estimate in writing before work begins.</li>
+              <li><strong>Criteria-Mapped Critique:</strong> Receive line-by-line margin notes aligned with Australian (Go8, ATN, TAFE, High Distinction) or UK (Russell Group, Post-92, First-Class/2:1) expectations.</li>
+              <li><strong>Language &amp; Citation Audit:</strong> Check regional spelling (Australian or British English), academic tone, and pinpoint accuracy across {svc.referencing.join(", ")}.</li>
+              <li><strong>Free 7-Day Clarification:</strong> Ask follow-up questions on any tutor comment at no extra charge before submitting your final independent revision.</li>
+            </ol>
             <p className={styles.prodPromise}>
-              Every booking through the <strong>{svc.title}</strong> desk follows our
-              transparent four-stage ethical workflow: brief and rubric intake confirming
-              your exact AUD or GBP estimate in writing, line-by-line review mapped to
-              Australian (Go8, ATN, TAFE, High Distinction) or UK (Russell Group, Post-92,
-              First-Class/2:1) grading criteria, language and referencing checks across{" "}
-              {svc.referencing.join(", ")}, and 7 days of free follow-up clarification on
-              any margin comment. All correspondence stays encrypted over HTTPS and strictly
-              confidential — we never share briefs or drafts with third parties or public
-              AI-training repositories, and you retain full authorship over every revision.
+              Every <strong>{svc.title}</strong> enquiry travels over encrypted HTTPS
+              with HTTP Strict Transport Security (HSTS). We never disclose drafts to
+              third parties, universities, or public AI-training datasets, and you always
+              remain the sole author.
+            </p>
+            <p className={styles.prodPromise}>
+              Support runs 24/7 across AEST, AEDT, AWST, GMT, and BST time zones. Pair
+              this desk with our free answer-first study guides below or calculate a
+              custom word-count estimate instantly in AUD, GBP, NZD, USD, CAD, or INR.
             </p>
           </div>
         </div>

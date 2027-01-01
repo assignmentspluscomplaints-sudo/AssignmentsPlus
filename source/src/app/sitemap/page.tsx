@@ -2,8 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SERVICES } from "@/data/services";
 import { STUDY_GUIDES } from "@/data/guides";
-import { PRODUCT_CATEGORIES, SHOPPING_PRODUCTS } from "@/data/products";
-import { SITE_URL, buildBreadcrumbJsonLd } from "@/lib/config";
+import { SHOPPING_PRODUCTS } from "@/data/products";
+import {
+  SITE_URL,
+  buildBreadcrumbJsonLd,
+  buildCompactOrgNode,
+  buildCompactWebsiteNode,
+} from "@/lib/config";
+import SitemapDirectory from "@/components/SitemapDirectory";
 import styles from "@/components/RegionHub.module.css";
 
 const PAGE_URL = `${SITE_URL}/sitemap/`;
@@ -17,35 +23,42 @@ export const metadata: Metadata = {
   alternates: { canonical: PAGE_URL },
 };
 
-const CORE_LINKS = [
-  { href: "/", label: "Home — Kinetic Academic Studio" },
-  { href: "/australia/", label: "Australia Hub (en-AU · AUD)" },
-  { href: "/uk/", label: "United Kingdom Hub (en-GB · GBP)" },
-  { href: "/umesh-kumar/", label: "Umesh Kumar — Official Founder Profile" },
-  { href: "/shop/", label: "Shop — 50 Fixed-Price Packages" },
-  { href: "/calculator/", label: "Live Multi-Currency Price Calculator" },
-  { href: "/services/", label: "All 16 Specialist Service Desks" },
-  { href: "/guides/", label: "All 12 AU & UK Study Guides" },
-  { href: "/about/", label: "About & Academic Integrity Charter" },
-  { href: "/contact/", label: "Contact & Confidential Booking" },
-  { href: "/privacy-policy/", label: "Privacy Policy" },
-  { href: "/terms/", label: "Terms of Service" },
-  { href: "/refund-policy/", label: "Refund & Revision Policy" },
-];
-
 export default function HtmlSitemapPage() {
-  const breadcrumb = buildBreadcrumbJsonLd([
-    { name: "Home", path: "/" },
-    { name: "Sitemap", path: "/sitemap" },
-  ]);
+  const totalPages = 13 + SERVICES.length + STUDY_GUIDES.length + SHOPPING_PRODUCTS.length + 1;
 
-  const totalPages = CORE_LINKS.length + SERVICES.length + STUDY_GUIDES.length + SHOPPING_PRODUCTS.length + 1;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildCompactOrgNode(),
+      buildCompactWebsiteNode(),
+      {
+        "@type": "WebPage",
+        "@id": `${PAGE_URL}#webpage`,
+        url: PAGE_URL,
+        name: "HTML Sitemap — AssignmentsPlus",
+        description:
+          "Complete directory of all AssignmentsPlus regional hubs, specialist desks, study guides, coaching packages, and policies.",
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        publisher: { "@id": `${SITE_URL}/#organization` },
+        inLanguage: "en",
+        dateModified: "2027-01-01",
+      },
+      buildBreadcrumbJsonLd(
+        [
+          { name: "Home", path: "/" },
+          { name: "Sitemap", path: "/sitemap/" },
+        ],
+        "",
+        false
+      ),
+    ],
+  };
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
       <section className={styles.hero}>
@@ -82,97 +95,40 @@ export default function HtmlSitemapPage() {
 
       <section className={styles.section}>
         <div className={`container ${styles.smStack}`}>
-          <div className={styles.grid2}>
-            <div className={styles.card}>
-              <span className={styles.cardTag}>Core Pages ({CORE_LINKS.length})</span>
-              <h2 className={styles.cardTitle}>Main Hubs &amp; Policies</h2>
-              <ul className={styles.smList}>
-                {CORE_LINKS.map((l) => (
-                  <li key={l.href}>
-                    <Link href={l.href} className={styles.smLink}>
-                      {l.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <SitemapDirectory />
 
-            <div className={styles.card}>
-              <span className={styles.cardTag}>Service Desks ({SERVICES.length})</span>
-              <h2 className={styles.cardTitle}>All Academic Support Desks</h2>
-              <ul className={styles.smList}>
-                {SERVICES.map((s) => (
-                  <li key={s.slug}>
-                    <Link href={`/services/${s.slug}/`} className={styles.smLink}>
-                      {s.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          <div className={styles.card}>
-            <span className={styles.cardTag}>Study Guides ({STUDY_GUIDES.length})</span>
-            <h2 className={styles.cardTitle}>Authored AU &amp; UK Guides (by Umesh Kumar)</h2>
-            <ul className={styles.smGridList}>
-              {STUDY_GUIDES.map((g) => (
-                <li key={g.slug}>
-                  <Link href={`/guides/${g.slug}/`} className={styles.smLink}>
-                    {g.metaTitle}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <span className="eyebrow">
-              <span className="eyebrowDot" />
-              Google Shopping Catalog ({SHOPPING_PRODUCTS.length} Packages)
-            </span>
-            <h2 className={styles.h2}>All 50 Fixed-Price Packages</h2>
-            <div className={styles.grid2}>
-              {PRODUCT_CATEGORIES.map((cat) => {
-                const list = SHOPPING_PRODUCTS.filter((p) => p.category === cat);
-                return (
-                  <div key={cat} className={styles.card}>
-                    <span className={styles.cardTag}>{cat} ({list.length})</span>
-                    <ul className={styles.smList}>
-                      {list.map((p) => (
-                        <li key={p.sku}>
-                          <Link href={`/shop/${p.slug}/`} className={styles.smLink}>
-                            {p.name}
-                          </Link>{" "}
-                          <span className={`mono ${styles.smPrice}`}>
-                            — ${p.priceAud.toFixed(2)} AUD / £{p.priceGbp.toFixed(2)} GBP
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
           <div className={styles.prodPanel} style={{ marginTop: 0 }}>
             <h2 className={styles.prodPanelH2}>How to Navigate AssignmentsPlus</h2>
-            <p className={styles.prodPromise} style={{ marginTop: 0 }}>
-              Every public page listed in this HTML sitemap returns a clean HTTP 200 status
-              code with a self-referencing canonical URL, trailing-slash normalization, and
-              no query-string duplicates. Australian university students looking for AUD
-              estimates, High Distinction rubric feedback, AGLC4 legal citation audits, or
-              APA 7th and Australian Harvard checklists should begin on the Australia Hub.
-              United Kingdom learners preparing First-Class or 2:1 essays, Masters
-              dissertations, OSCOLA problem questions, or Cite Them Right Harvard checks
-              should start on the UK Hub. To calculate custom pricing from 250 to 50,000
-              words or 1 to 200 PowerPoint slides across six currencies, visit the live
-              Price Calculator or reserve one of our 50 fixed-price coaching packages in
-              the Shop. All study guides are authored and reviewed under founder Umesh
-              Kumar with strict TEQSA and QAA ethical authorship standards. Every enquiry
-              submitted via our Contact page stays encrypted over HTTPS and strictly
-              confidential, with 7 days of free follow-up clarification on any tutor
-              margin comment delivered across Australian and British time zones.
+            <p className={styles.prodPromise} style={{ marginTop: "0.35rem" }}>
+              Every public page listed above returns HTTP 200 with a self-referencing
+              canonical URL, clean trailing-slash normalization, and zero query-string
+              duplicates.
+            </p>
+            <h3 className={styles.cardTitle} style={{ marginTop: "1rem" }}>
+              Australian &amp; United Kingdom Hubs
+            </h3>
+            <p className={styles.prodPromise} style={{ marginTop: "0.35rem" }}>
+              Australian learners seeking AUD quotes, High Distinction feedback, AGLC4
+              legal checks, or APA 7th and AU Harvard guides should start on the Australia
+              Hub.
+            </p>
+            <p className={styles.prodPromise}>
+              UK students preparing First-Class or 2:1 essays, Masters dissertations,
+              OSCOLA problem questions, or Cite Them Right Harvard checks should begin on
+              the UK Hub.
+            </p>
+            <h3 className={styles.cardTitle} style={{ marginTop: "1rem" }}>
+              Pricing, Packages &amp; Confidentiality
+            </h3>
+            <p className={styles.prodPromise} style={{ marginTop: "0.35rem" }}>
+              Use the live Price Calculator for custom counts from 250 to 50,000 words or
+              1 to 200 PPTX slides across six currencies, or browse the 50 fixed Shop
+              packages.
+            </p>
+            <p className={styles.prodPromise}>
+              All guides are authored under founder Umesh Kumar with TEQSA and QAA ethics.
+              Every Contact enquiry stays encrypted over HTTPS with 7 days of free
+              clarification on margin comments.
             </p>
           </div>
         </div>

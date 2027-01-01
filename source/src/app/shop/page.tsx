@@ -8,9 +8,29 @@ import {
   buildCompactWebsiteNode,
 } from "@/lib/config";
 import ShopCatalog from "@/components/ShopCatalog";
+import { FaqAccordion } from "@/components/HomeInteractive";
 import styles from "@/components/RegionHub.module.css";
 
 const PAGE_URL = `${SITE_URL}/shop/`;
+
+const SHOP_FAQS = [
+  {
+    q: "How are the 50 coaching package prices calculated?",
+    a: "Every package pulls directly from our published live calculator formula based on subject discipline, word or slide volume, academic level, and turnaround window. Presentations start from ₹120 INR per slide base converted transparently to AUD and GBP.",
+  },
+  {
+    q: "Do these packages include shipping or hidden fees?",
+    a: "No. Every package is delivered digitally with $0.00 shipping cost and includes 7 days of free follow-up clarification on any tutor margin comment before you submit your final revision.",
+  },
+  {
+    q: "Can I book a word count or deadline not listed here?",
+    a: "Yes. Open the interactive Price Calculator to adjust volume from 250 to 50,000 words or 1 to 200 PowerPoint slides across six currencies, including an optional +5% referral discount.",
+  },
+  {
+    q: "Is every coaching package compliant with TEQSA and QAA rules?",
+    a: "Yes. AssignmentsPlus provides tutoring, rubric feedback, proofreading, and citation audits only. We never write or submit assessed coursework for students — you always retain 100% authorship.",
+  },
+];
 
 export const metadata: Metadata = {
   title: "Shop — 50 Fixed Coaching Packages",
@@ -70,10 +90,19 @@ export default function ShopPage() {
           })),
         },
       },
+      {
+        "@type": "FAQPage",
+        "@id": `${PAGE_URL}#faq`,
+        mainEntity: SHOP_FAQS.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
       buildBreadcrumbJsonLd(
         [
           { name: "Home", path: "/" },
-          { name: "Shop", path: "/shop" },
+          { name: "Shop", path: "/shop/" },
         ],
         "",
         false
@@ -111,7 +140,7 @@ export default function ShopPage() {
           </p>
 
           <div className={styles.pillRow}>
-            <Link href="/calculator" className="btnPrimary">
+            <Link href="/calculator/" className="btnPrimary">
               Open Custom Calculator &rarr;
             </Link>
             <code className={styles.pill}>Feed AU: /google-shopping.xml</code>
@@ -122,61 +151,71 @@ export default function ShopPage() {
 
       <section className={styles.section}>
         <div className="container">
-          <ShopCatalog
-            products={SHOPPING_PRODUCTS.map((p) => ({
-              slug: p.slug,
-              sku: p.sku,
-              name: p.name,
-              category: p.category,
-              shortDesc: p.shortDesc,
-              image: p.image,
-              priceAud: p.priceAud,
-              priceGbp: p.priceGbp,
-              originalPriceAud: p.originalPriceAud,
-              originalPriceGbp: p.originalPriceGbp,
-              discountPercent: p.discountPercent,
-              wordCount: p.wordCount,
-              unit: p.unit,
-              deadlineLabel: p.deadlineLabel,
-              levelLabel: p.levelLabel,
-            }))}
-          />
+          <h2 className={styles.h2} style={{ marginTop: 0, marginBottom: "1.25rem" }}>
+            Browse All 50 Coaching Packages
+          </h2>
+          <ShopCatalog />
+
           <div className={styles.prodPanel} style={{ marginTop: "2.25rem" }}>
             <h2 className={styles.prodPanelH2}>How Fixed-Price Coaching Packages Work</h2>
-            <p className={styles.prodPromise} style={{ marginTop: 0 }}>
-              Every package listed in the AssignmentsPlus Shop is priced directly from our
-              published multi-currency formula so there are never hidden markups or surprise
-              surcharges. Whether you select a 5- to 30-slide PPTX presentation coaching
-              deck (starting from ₹120 INR per slide base), an undergraduate essay feedback
-              and proofreading pack, an AGLC4 or OSCOLA law citation audit, a nursing
-              Gibbs or Driscoll reflection review, an MBA strategy or analytics report, a
-              STEM lab report check, or an Honours, Masters, or PhD dissertation chapter
-              coaching block, each listing clearly displays both AUD and GBP pricing
-              alongside turnaround time and included deliverables.
+
+            <h3 className={styles.cardTitle} style={{ marginTop: "1rem" }}>
+              Transparent Multi-Currency Pricing
+            </h3>
+            <p className={styles.prodPromise} style={{ marginTop: "0.35rem" }}>
+              Every package uses our published pricing formula with zero hidden markups.
+              Each card displays exact AUD and GBP rates alongside turnaround time and
+              deliverables.
             </p>
             <p className={styles.prodPromise}>
-              Clicking any package opens its dedicated overview page with a complete
-              breakdown of what is reviewed, ethical authorship guarantees under TEQSA
-              (Australia) and QAA (United Kingdom) guidance, and a confidential booking
-              button that carries your selected package, academic level, word or slide
-              count, and estimate straight into our HTTPS enquiry form. Every digital
-              review carries $0.00 shipping cost, 7 days of free follow-up clarification on
-              margin comments, and transparent cancellation protections before review
-              begins under our Refund &amp; Revision Policy. If your exact word count,
-              deadline, or currency differs from the 50 catalogued options above, use our
-              interactive Price Calculator to customize an instant estimate in AUD, GBP,
-              NZD, USD, CAD, or INR — including optional +5% referral or returning-student
-              savings.
+              Choose from 5- to 30-slide PPTX coaching decks, essays, AGLC4 or OSCOLA law
+              audits, nursing reflections, MBA reports, STEM labs, or dissertation chapter
+              reviews.
+            </p>
+
+            <h3 className={styles.cardTitle} style={{ marginTop: "1.1rem" }}>
+              Digital Delivery &amp; 7-Day Clarification
+            </h3>
+            <p className={styles.prodPromise} style={{ marginTop: "0.35rem" }}>
+              Select any package to inspect the full review checklist and ethical
+              authorship guarantees under TEQSA (Australia) and QAA (UK) standards.
             </p>
             <p className={styles.prodPromise}>
-              AssignmentsPlus supports learners across Sydney, Melbourne, Brisbane, Perth,
-              Adelaide, London, Manchester, Birmingham, Leeds, Nottingham, Leicester, and
-              Edinburgh 24/7 across AEST, AEDT, AWST, GMT, and BST time zones. We never
-              complete or submit assessed coursework on behalf of students — every session
-              is designed to sharpen your critical evaluation, thesis clarity, academic
-              tone, and referencing precision so you submit stronger work in your own voice.
+              Every digital booking carries $0.00 shipping, 7 days of free follow-up
+              clarification on margin comments, and clear pre-review cancellation
+              protection under our Refund &amp; Revision Policy.
+            </p>
+
+            <h3 className={styles.cardTitle} style={{ marginTop: "1.1rem" }}>
+              Authorship-First Support Across AU &amp; UK
+            </h3>
+            <p className={styles.prodPromise} style={{ marginTop: "0.35rem" }}>
+              We support students across Sydney, Melbourne, Brisbane, Perth, Adelaide,
+              London, Manchester, Birmingham, Leeds, Nottingham, Leicester, and Edinburgh
+              24/7 across AEST, AEDT, AWST, GMT, and BST.
+            </p>
+            <p className={styles.prodPromise}>
+              We never write or submit assessed coursework for students. Need a custom
+              count? Open our{" "}
+              <Link href="/calculator/" style={{ textDecoration: "underline", color: "var(--vermilion-deep)" }}>
+                Price Calculator
+              </Link>{" "}
+              for instant estimates in AUD, GBP, NZD, USD, CAD, or INR.
             </p>
           </div>
+        </div>
+      </section>
+
+      <section className={styles.sectionAlt}>
+        <div className="container" style={{ maxWidth: "860px" }}>
+          <span className="eyebrow">
+            <span className="eyebrowDot" />
+            Shop FAQ
+          </span>
+          <h2 className={styles.h2} style={{ marginBottom: "1.25rem" }}>
+            Shop Frequently Asked Questions
+          </h2>
+          <FaqAccordion items={SHOP_FAQS} />
         </div>
       </section>
     </>

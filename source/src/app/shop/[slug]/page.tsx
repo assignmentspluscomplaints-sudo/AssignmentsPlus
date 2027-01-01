@@ -241,7 +241,10 @@ export default async function ProductDetailPage({
               <div className={styles.prodPanel}>
                 <h2 className={styles.prodPanelH2}>How This {p.category} Package Works</h2>
                 <p className={styles.prodPromise} style={{ marginTop: 0 }}>
-                  After you reserve <strong>{p.name}</strong> ({p.wordCount.toLocaleString()} {p.unit}, {p.levelLabel}, {p.deadlineLabel} window), share your assessment prompt, grading rubric, and working draft via our confidential booking desk. A specialist familiar with Australian (Go8, ATN, TAFE, High Distinction criteria, AGLC4, APA 7th, Australian Harvard) and UK (Russell Group, Post-92, First-Class/2:1 descriptors, OSCOLA, Cite Them Right Harvard) conventions audits your draft line by line.
+                  After you reserve <strong>{p.name}</strong> ({p.wordCount.toLocaleString()} {p.unit}, {p.levelLabel}, {p.deadlineLabel} window), share your prompt, grading rubric, and working draft via our confidential booking desk.
+                </p>
+                <p className={styles.prodPromise}>
+                  A specialist familiar with Australian (Go8, ATN, TAFE, HD, AGLC4, APA 7th, AU Harvard) and UK (Russell Group, Post-92, First-Class/2:1, OSCOLA, Cite Them Right Harvard) standards reviews your draft line by line.
                 </p>
                 <p className={styles.prodPromise}>
                   You receive structured margin commentary explaining where critical analysis, counter-arguments, academic tone, or citation formatting can be strengthened, plus a concise action checklist you apply in your own voice. Every package is delivered digitally with zero shipping cost, strict HTTPS confidentiality, and 7 days of free follow-up clarification on any tutor note so nothing feels ambiguous before submission.
@@ -253,7 +256,14 @@ export default async function ProductDetailPage({
                   <li><strong>Step 4 — Free 7-Day Clarification:</strong> Ask follow-up questions on any feedback comment at no extra charge before completing your final independent revision.</li>
                 </ul>
                 <p className={styles.prodPromise}>
-                  Looking for a different word count, slide count, or turnaround speed? Use our interactive multi-currency price calculator to adjust volume from 250 to 50,000 words or 1 to 200 presentation slides in AUD, GBP, NZD, USD, CAD, or INR. Bookings cancelled before review begins qualify for a full refund under our published Refund &amp; Revision Policy, and you always retain 100% authorship in compliance with TEQSA and QAA academic integrity standards.
+                  Need a different word count, slide count, or turnaround speed? Use our
+                  interactive Price Calculator to adjust volume from 250 to 50,000 words
+                  or 1 to 200 slides in AUD, GBP, NZD, USD, CAD, or INR.
+                </p>
+                <p className={styles.prodPromise}>
+                  Bookings cancelled before review begins qualify for a full refund under
+                  our Refund &amp; Revision Policy, and you keep 100% authorship under
+                  TEQSA and QAA standards.
                 </p>
                 <p className={styles.prodPromise}>
                   Need subject-specific guidance before booking? Explore our free answer-first study guides written by founder Umesh Kumar covering referencing accuracy, critical analysis structure, reflective writing models, and Turnitin proofreading checklists tailored to working Australian and British students.

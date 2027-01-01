@@ -145,13 +145,13 @@ export default function AboutPage() {
             <p className={styles.prodPromise}>
               We support undergraduate, Honours, Masters, and doctoral students across
               Sydney, Melbourne, Brisbane, Perth, Adelaide, London, Manchester,
-              Birmingham, Leeds, Nottingham, Leicester, and Edinburgh. Specialists review
-              argument clarity, thesis structure, paragraph-level evidence balance,
-              counter-arguments, Australian or British English spelling, and referencing
-              accuracy in AGLC4, OSCOLA, APA 7th, Australian Harvard, Cite Them Right
-              Harvard, MHRA, IEEE, and Vancouver. You always remain the sole author of
-              your assessed work, and every review includes 7 days of free follow-up
-              clarification on tutor margin notes.
+              Birmingham, Leeds, Nottingham, Leicester, and Edinburgh.
+            </p>
+            <p className={styles.prodPromise}>
+              Specialists review argument clarity, thesis structure, counter-arguments,
+              AU or UK spelling, and referencing in AGLC4, OSCOLA, APA 7th, Harvard,
+              MHRA, IEEE, and Vancouver. You keep full authorship, with 7 days of free
+              clarification on margin notes.
             </p>
           </div>
 

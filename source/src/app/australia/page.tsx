@@ -365,7 +365,15 @@ export default function AustraliaPage() {
             *Independent educational support — AssignmentsPlus is not affiliated with or endorsed by any university listed above.
           </p>
           <p style={{ fontSize: "0.94rem", color: "var(--graphite)", lineHeight: 1.65, maxWidth: "74ch", marginTop: "1rem" }}>
-            Whether your unit follows Group of Eight (Go8), ATN, regional university, or TAFE assessment briefs, our reviewers check every draft for Australian English spelling consistency, critical synthesis, counter-argument depth, and accurate referencing in AGLC4, APA 7th, Australian Harvard, Chicago, and Vancouver. You always retain full authorship while receiving practical, rubric-mapped margin feedback built to elevate Credit and Distinction drafts toward High Distinction (HD) expectations across AEST, AEDT, ACST, and AWST.
+            Whether your unit follows Group of Eight (Go8), ATN, regional university, or
+            TAFE briefs, our reviewers check Australian English spelling, critical
+            synthesis, counter-arguments, and AGLC4, APA 7th, Australian Harvard, Chicago,
+            or Vancouver referencing.
+          </p>
+          <p style={{ fontSize: "0.94rem", color: "var(--graphite)", lineHeight: 1.65, maxWidth: "74ch", marginTop: "0.65rem" }}>
+            You retain full authorship while receiving practical, rubric-mapped margin
+            feedback built to move Credit and Distinction drafts toward High Distinction
+            (HD) expectations across AEST, AEDT, ACST, and AWST.
           </p>
         </div>
       </section>

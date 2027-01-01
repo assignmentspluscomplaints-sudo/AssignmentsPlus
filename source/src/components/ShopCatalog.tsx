@@ -2,36 +2,17 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { PRODUCT_CATEGORIES, type ProductCategory, type ShoppingProduct } from "@/data/products";
+import { PRODUCT_CATEGORIES, SHOPPING_PRODUCTS, type ProductCategory } from "@/data/products";
 import styles from "./ShopCatalog.module.css";
 
-type ShopCatalogItem = Pick<
-  ShoppingProduct,
-  | "slug"
-  | "sku"
-  | "name"
-  | "category"
-  | "shortDesc"
-  | "image"
-  | "priceAud"
-  | "priceGbp"
-  | "originalPriceAud"
-  | "originalPriceGbp"
-  | "discountPercent"
-  | "wordCount"
-  | "unit"
-  | "deadlineLabel"
-  | "levelLabel"
->;
-
-export default function ShopCatalog({ products }: { products: ShopCatalogItem[] }) {
+export default function ShopCatalog() {
   const [currency, setCurrency] = useState<"AUD" | "GBP">("AUD");
   const [category, setCategory] = useState<"All" | ProductCategory>("All");
   const [query, setQuery] = useState("");
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return products.filter((p) => {
+    return SHOPPING_PRODUCTS.filter((p) => {
       const catOk = category === "All" || p.category === category;
       const qOk =
         !q ||
@@ -41,7 +22,7 @@ export default function ShopCatalog({ products }: { products: ShopCatalogItem[] 
         p.shortDesc.toLowerCase().includes(q);
       return catOk && qOk;
     });
-  }, [products, category, query]);
+  }, [category, query]);
 
   return (
     <div>
@@ -91,7 +72,7 @@ export default function ShopCatalog({ products }: { products: ShopCatalogItem[] 
       </div>
 
       <p className={styles.countNote}>
-        Showing {filtered.length} of {products.length} calculator-priced packages
+        Showing {filtered.length} of {SHOPPING_PRODUCTS.length} calculator-priced packages
       </p>
 
       <div className={styles.grid}>
