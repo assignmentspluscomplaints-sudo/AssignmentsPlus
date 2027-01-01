@@ -1,0 +1,21 @@
+{
+  "name": "AssignmentsPlus — Assignment Help & Tutoring (AU & UK)",
+  "short_name": "AssignmentsPlus",
+  "description": "Ethical assignment help, essay feedback, and proofreading for Australian and UK undergraduate and postgraduate students.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

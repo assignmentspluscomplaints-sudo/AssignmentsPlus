@@ -8,6 +8,27 @@ AddDefaultCharset UTF-8
   # Block direct web access to Next.js source folder if present
   RewriteRule ^source(/|$) - [F,L]
 
+  # Permanently remove discontinued legacy sections/URLs (GSC 404, redirect & crawl-budget cleanup)
+  # Placed before www/HTTPS redirects so www/HTTP legacy requests return 410 directly (no redirect hop).
+  # Note: ^blog(/.*)?$ does NOT match /images/blog/*.webp.
+  RewriteRule ^(india|us|usa|canada|germany|blog)(/.*)?$ - [NC,G,L]
+  RewriteRule ^8/?$ - [G,L]
+
+  # Single-hop 301 redirects for renamed/legacy pages (handles www/HTTP/case in one hop)
+  # THE_REQUEST guard prevents infinite redirect loop when DirectoryIndex serves / via index.html.
+  RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+  RewriteRule ^index\.html$ https://assigmentsplus.in/ [NC,R=301,L,NE]
+  RewriteRule ^privacy(/index\.html)?/?$ https://assigmentsplus.in/privacy-policy/ [NC,R=301,L,NE]
+  RewriteRule ^disclaimer(/index\.html)?/?$ https://assigmentsplus.in/terms/ [NC,R=301,L,NE]
+  RewriteRule ^refund(/index\.html)?/?$ https://assigmentsplus.in/refund-policy/ [NC,R=301,L,NE]
+  RewriteRule ^aus(/index\.html)?/?$ https://assigmentsplus.in/australia/ [NC,R=301,L,NE]
+  RewriteCond %{THE_REQUEST} \s/+uk/index\.html[\s?] [NC]
+  RewriteRule ^uk/index\.html$ https://assigmentsplus.in/uk/ [NC,R=301,L,NE]
+  RewriteRule ^uk/services\.html$ https://assigmentsplus.in/services/ [NC,R=301,L,NE]
+  RewriteRule ^uk/contact\.html$ https://assigmentsplus.in/contact/ [NC,R=301,L,NE]
+  RewriteRule ^uk$ https://assigmentsplus.in/uk/ [NC,R=301,L,NE]
+  RewriteRule ^UK/$ https://assigmentsplus.in/uk/ [R=301,L,NE]
+
   # Canonicalize www -> non-www over HTTPS in a single 301 hop
   RewriteCond %{HTTP_HOST} ^www\.assigmentsplus\.in$ [NC]
   RewriteRule ^ https://assigmentsplus.in%{REQUEST_URI} [R=301,L,NE]
@@ -16,11 +37,6 @@ AddDefaultCharset UTF-8
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [NC]
   RewriteRule ^ https://assigmentsplus.in%{REQUEST_URI} [R=301,L,NE]
-
-  # Clean up legacy indexed URLs from prior site version (GSC 404 & stale snippet fix)
-  RewriteRule ^privacy/?$ https://assigmentsplus.in/privacy-policy/ [R=301,L]
-  RewriteRule ^disclaimer/?$ https://assigmentsplus.in/terms/ [R=301,L]
-  RewriteRule ^(india|us|canada)(/.*)?$ - [G,L]
 
   # Rewrite /api/mcp to live PHP 8.2 JSON-RPC 2.0 MCP endpoint
   RewriteRule ^api/mcp/?$ /api/mcp.php [L,QSA]
@@ -47,6 +63,20 @@ AddDefaultCharset UTF-8
     Header set Content-Type "text/html; charset=utf-8"
   </IfModule>
 </FilesMatch>
+
+# Keep font binaries and web manifest out of Search Console index reports without blocking rendering
+<FilesMatch "\.(woff2?|ttf|eot)$">
+  <IfModule mod_headers.c>
+    Header set X-Robots-Tag "noindex"
+  </IfModule>
+</FilesMatch>
+
+<Files "manifest.json">
+  <IfModule mod_headers.c>
+    Header set Content-Type "application/manifest+json; charset=utf-8"
+    Header set X-Robots-Tag "noindex"
+  </IfModule>
+</Files>
 
 # Ensure .well-known/mcp/* files are served as JSON with CORS
 <FilesMatch "^(server-card\.json|mcp\.json)$">
@@ -98,3 +128,4 @@ AddDefaultCharset UTF-8
 </IfModule>
 
 ErrorDocument 404 /404/index.html
+ErrorDocument 410 "410 Gone - This legacy page has been permanently removed. Visit https://assigmentsplus.in/guides/ for current AU & UK study guides."
