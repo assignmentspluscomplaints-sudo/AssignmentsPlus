@@ -256,7 +256,7 @@ export function DualMarquee() {
         <div className={styles.marqueeTrackLeft}>
           {[...CITIES_TICKER, ...CITIES_TICKER].map((text, i) => (
             <span key={`c-${i}`}>
-              {text} <span style={{ color: "#FF7900", marginLeft: "1.4rem" }}>+</span>
+              {text} <span style={{ color: "var(--brand-ink)", marginLeft: "1.4rem" }} aria-hidden="true">+</span>
             </span>
           ))}
         </div>
@@ -331,12 +331,12 @@ const REGION_DATA = {
     ctaHref: "/australia",
     ctaLabel: "Explore Australia Hub",
     logos: [
-      { src: "/auuniversities/melbourne.webp", alt: "University of Melbourne", w: 160, h: 160 },
-      { src: "/auuniversities/usyd.webp", alt: "University of Sydney", w: 176, h: 160 },
-      { src: "/auuniversities/unsw.webp", alt: "UNSW Sydney", w: 160, h: 160 },
-      { src: "/auuniversities/Monash.webp", alt: "Monash University", w: 320, h: 128 },
-      { src: "/auuniversities/uq.webp", alt: "University of Queensland", w: 160, h: 160 },
-      { src: "/auuniversities/anu.webp", alt: "Australian National University", w: 320, h: 138 },
+      { src: "/auuniversities/melbourne.webp", alt: "University of Melbourne", w: 88, h: 88 },
+      { src: "/auuniversities/usyd.webp", alt: "University of Sydney", w: 97, h: 88 },
+      { src: "/auuniversities/unsw.webp", alt: "UNSW Sydney", w: 88, h: 88 },
+      { src: "/auuniversities/Monash.webp", alt: "Monash University", w: 220, h: 88 },
+      { src: "/auuniversities/uq.webp", alt: "University of Queensland", w: 88, h: 88 },
+      { src: "/auuniversities/anu.webp", alt: "Australian National University", w: 204, h: 88 },
     ],
   },
   uk: {
@@ -350,12 +350,12 @@ const REGION_DATA = {
     ctaHref: "/uk",
     ctaLabel: "Explore UK Hub",
     logos: [
-      { src: "/ukuniversities/University of Manchester.webp", alt: "University of Manchester", w: 160, h: 160 },
-      { src: "/ukuniversities/University of Birmingham.webp", alt: "University of Birmingham", w: 243, h: 160 },
-      { src: "/ukuniversities/University of Nottingham.webp", alt: "University of Nottingham", w: 320, h: 123 },
-      { src: "/ukuniversities/University of Leicester.webp", alt: "University of Leicester", w: 320, h: 114 },
-      { src: "/ukuniversities/University of Greenwich.webp", alt: "University of Greenwich", w: 320, h: 81 },
-      { src: "/ukuniversities/University of Westminster.webp", alt: "University of Westminster", w: 253, h: 160 },
+      { src: "/ukuniversities/University of Manchester.webp", alt: "University of Manchester", w: 88, h: 88 },
+      { src: "/ukuniversities/University of Birmingham.webp", alt: "University of Birmingham", w: 134, h: 88 },
+      { src: "/ukuniversities/University of Nottingham.webp", alt: "University of Nottingham", w: 220, h: 85 },
+      { src: "/ukuniversities/University of Leicester.webp", alt: "University of Leicester", w: 220, h: 78 },
+      { src: "/ukuniversities/University of Greenwich.webp", alt: "University of Greenwich", w: 220, h: 56 },
+      { src: "/ukuniversities/University of Westminster.webp", alt: "University of Westminster", w: 139, h: 88 },
     ],
   },
 } as const;

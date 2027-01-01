@@ -28,7 +28,7 @@ export default function Footer() {
                 />
               </span>
               <span>
-                Assignments<span style={{ color: "#FF7900" }}>Plus</span>
+                Assignments<span style={{ color: "var(--brand-ink)" }}>Plus</span>
               </span>
             </div>
             <p className={styles.brandText}>{SITE.ethicalPromise}</p>

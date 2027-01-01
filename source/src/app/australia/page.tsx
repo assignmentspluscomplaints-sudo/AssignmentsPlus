@@ -126,18 +126,18 @@ const AU_GRADE_BANDS = [
 ];
 
 const AU_LOGOS = [
-  { file: "melbourne.webp", w: 160, h: 160 },
-  { file: "usyd.webp", w: 176, h: 160 },
-  { file: "unsw.webp", w: 160, h: 160 },
-  { file: "Monash.webp", w: 320, h: 128 },
-  { file: "uq.webp", w: 160, h: 160 },
-  { file: "anu.webp", w: 320, h: 138 },
-  { file: "uwa.webp", w: 160, h: 160 },
-  { file: "adelaide.webp", w: 320, h: 87 },
-  { file: "uts.webp", w: 308, h: 160 },
-  { file: "rmit.webp", w: 160, h: 160 },
-  { file: "deakin.webp", w: 320, h: 109 },
-  { file: "curtin.webp", w: 160, h: 160 },
+  { file: "melbourne.webp", w: 88, h: 88 },
+  { file: "usyd.webp", w: 97, h: 88 },
+  { file: "unsw.webp", w: 88, h: 88 },
+  { file: "Monash.webp", w: 220, h: 88 },
+  { file: "uq.webp", w: 88, h: 88 },
+  { file: "anu.webp", w: 204, h: 88 },
+  { file: "uwa.webp", w: 88, h: 88 },
+  { file: "adelaide.webp", w: 220, h: 60 },
+  { file: "uts.webp", w: 169, h: 88 },
+  { file: "rmit.webp", w: 88, h: 88 },
+  { file: "deakin.webp", w: 220, h: 75 },
+  { file: "curtin.webp", w: 88, h: 88 },
 ];
 
 const AU_FEATURES = [

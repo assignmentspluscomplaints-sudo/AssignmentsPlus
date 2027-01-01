@@ -36,7 +36,7 @@
     border: 1px solid var(--rule-strong);
   }
   .bookBtn {
-    background: var(--brand);
+    background: var(--brand-fill);
     color: #fff;
   }
 }

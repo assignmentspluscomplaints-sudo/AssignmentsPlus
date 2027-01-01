@@ -125,18 +125,18 @@ const UK_GRADE_BANDS = [
 ];
 
 const UK_LOGOS = [
-  { file: "University of Manchester.webp", w: 160, h: 160 },
-  { file: "University of Birmingham.webp", w: 243, h: 160 },
-  { file: "University of Nottingham.webp", w: 320, h: 123 },
-  { file: "University of Leicester.webp", w: 320, h: 114 },
-  { file: "University of Greenwich.webp", w: 320, h: 81 },
-  { file: "University of Westminster.webp", w: 253, h: 160 },
-  { file: "University of Hertfordshire.webp", w: 320, h: 80 },
-  { file: "University of East London.webp", w: 320, h: 97 },
-  { file: "Coventry University.webp", w: 320, h: 90 },
-  { file: "De Montfort University.webp", w: 320, h: 137 },
-  { file: "Northumbria University.webp", w: 320, h: 102 },
-  { file: "Middlesex University.webp", w: 320, h: 126 },
+  { file: "University of Manchester.webp", w: 88, h: 88 },
+  { file: "University of Birmingham.webp", w: 134, h: 88 },
+  { file: "University of Nottingham.webp", w: 220, h: 85 },
+  { file: "University of Leicester.webp", w: 220, h: 78 },
+  { file: "University of Greenwich.webp", w: 220, h: 56 },
+  { file: "University of Westminster.webp", w: 139, h: 88 },
+  { file: "University of Hertfordshire.webp", w: 220, h: 55 },
+  { file: "University of East London.webp", w: 220, h: 67 },
+  { file: "Coventry University.webp", w: 220, h: 62 },
+  { file: "De Montfort University.webp", w: 206, h: 88 },
+  { file: "Northumbria University.webp", w: 220, h: 70 },
+  { file: "Middlesex University.webp", w: 220, h: 87 },
 ];
 
 const UK_FEATURES = [

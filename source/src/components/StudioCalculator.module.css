@@ -175,9 +175,10 @@
   color: var(--ink);
 }
 
-.deadlineBtnActive {
-  background: var(--brand);
-  border-color: var(--brand);
+.deadlineBtnActive,
+.controlsDark .deadlineBtnActive {
+  background: var(--brand-fill);
+  border-color: var(--brand-fill);
   color: #fff;
 }
 
@@ -190,6 +191,7 @@
 
 .range {
   width: 100%;
+  min-height: 24px;
   accent-color: var(--vermilion);
   cursor: pointer;
 }
@@ -232,8 +234,8 @@
 }
 
 .toggleRow input {
-  width: 18px;
-  height: 18px;
+  width: 22px;
+  height: 22px;
   accent-color: var(--vermilion);
   cursor: pointer;
 }
@@ -274,7 +276,7 @@
 }
 
 .ticketStamp {
-  background: #ff7900;
+  background: var(--brand-fill);
   color: #ffffff;
   padding: 0.25rem 0.55rem;
   border-radius: var(--r-xs);
@@ -399,7 +401,7 @@
 }
 
 .ticketCta:hover {
-  background: #ff7900;
+  background: var(--brand-fill);
   color: #ffffff;
   transform: translateY(-2px);
 }

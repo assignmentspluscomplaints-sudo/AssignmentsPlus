@@ -124,7 +124,7 @@ export default function HomePage() {
                 04 · Live Quote Studio
               </span>
               <h2 className={styles.sectionTitle}>
-                Instant transparent pricing in <span className="serifItalic" style={{ color: "var(--brand)" }}>AUD &amp; GBP.</span>
+                Instant transparent pricing in <span className="serifItalic" style={{ color: "var(--brand-ink)" }}>AUD &amp; GBP.</span>
               </h2>
               <p className={styles.sectionDesc}>
                 Powered by the exact same multi-currency formula used across our sister
@@ -133,7 +133,7 @@ export default function HomePage() {
                   href={SISTER_SITES.helpWithMyAssignments.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{ color: "#ff7900", textDecoration: "underline", textUnderlineOffset: "3px" }}
+                  style={{ color: "var(--brand-ink)", textDecoration: "underline", textUnderlineOffset: "3px" }}
                 >
                   Help With My Assignments pricing engine
                 </a>{" "}
@@ -156,7 +156,7 @@ export default function HomePage() {
                 05 · Interactive Referencing Lab
               </span>
               <h2 className={styles.sectionTitle}>
-                The <span className="serifItalic" style={{ color: "#e06500" }}>Citation Doctor</span> clinic.
+                The <span className="serifItalic" style={{ color: "var(--brand-ink)" }}>Citation Doctor</span> clinic.
               </h2>
               <p className={styles.sectionDesc}>
                 Spot the exact punctuation mistakes that quietly cost Australian and UK
@@ -209,7 +209,7 @@ export default function HomePage() {
                     <span>
                       From AUD ${svc.startingAud.toFixed(2)} / £{(svc.startingAud * 0.52).toFixed(2)}
                     </span>
-                    <span style={{ fontWeight: 700, color: "var(--brand)" }} aria-hidden="true">Explore &rarr;</span>
+                    <span style={{ fontWeight: 700, color: "var(--brand-ink)" }} aria-hidden="true">Explore &rarr;</span>
                   </div>
                 </article>
               ))}
@@ -244,7 +244,7 @@ export default function HomePage() {
                   07 · Meet the Founder
                 </span>
                 <h2 className={styles.sectionTitle} style={{ marginTop: "0.65rem" }}>
-                  Built by <span className="serifItalic" style={{ color: "var(--brand)" }}>Umesh Kumar</span>
+                  Built by <span className="serifItalic" style={{ color: "var(--brand-ink)" }}>Umesh Kumar</span>
                 </h2>
                 <p className={styles.sectionDesc} style={{ marginBottom: "1rem" }}>
                   {FOUNDER.shortBio} Based in Bhiwani, Haryana, India, he holds an{" "}
@@ -267,7 +267,7 @@ export default function HomePage() {
                     href={SISTER_SITES.helpWithMyAssignments.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    style={{ color: "var(--brand)", textDecoration: "underline", textUnderlineOffset: "3px" }}
+                    style={{ color: "var(--brand-ink)", textDecoration: "underline", textUnderlineOffset: "3px" }}
                   >
                     Help With My Assignments global study hub
                   </a>

@@ -1,41 +1,51 @@
 /* Minimalist Vertical Scroll Spine */
 .spine {
   position: fixed;
-  right: 1.2rem;
+  right: 1.05rem;
   top: 50%;
   transform: translateY(-50%);
   z-index: 60;
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
-  padding: 0.65rem 0.42rem;
+  gap: 2px;
+  padding: 0.35rem 0.22rem;
   border-radius: var(--r-pill);
-  background: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.9);
   border: 1px solid var(--rule-strong);
   backdrop-filter: blur(10px);
 }
 
 .spineBtn {
   position: relative;
-  width: 8px;
-  height: 8px;
-  border-radius: 2px;
-  border: 1.25px solid rgba(14, 14, 17, 0.3);
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border: none;
   background: transparent;
   padding: 0;
   cursor: pointer;
+}
+
+.spineBtn::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  border: 1.25px solid rgba(14, 14, 17, 0.38);
+  background: transparent;
   transition: all 0.25s var(--ease-spring);
 }
 
-.spineBtnActive {
-  background: var(--brand);
-  border-color: var(--brand);
-  transform: rotate(45deg) scale(1.25);
+.spineBtnActive::before {
+  background: var(--brand-fill);
+  border-color: var(--brand-fill);
+  transform: rotate(45deg) scale(1.2);
 }
 
 .spineLabel {
   position: absolute;
-  right: 18px;
+  right: 30px;
   top: 50%;
   transform: translateY(-50%);
   background: var(--ink);
@@ -53,7 +63,8 @@
   transition: opacity 0.2s;
 }
 
-.spineBtn:hover .spineLabel {
+.spineBtn:hover .spineLabel,
+.spineBtn:focus-visible .spineLabel {
   opacity: 1;
 }
 
@@ -177,7 +188,7 @@
 }
 
 .splitOrange {
-  color: var(--brand);
+  color: var(--brand-ink);
 }
 
 .heroDesc {
@@ -283,7 +294,7 @@
 }
 
 .marqueeAccent {
-  background: var(--brand);
+  background: var(--brand-fill);
   color: #ffffff;
   padding: 0.7rem 0;
   font-weight: 600;
@@ -529,7 +540,7 @@
 
 .deskBadge {
   color: #fff;
-  background: var(--brand);
+  background: var(--brand-fill);
   padding: 0.24rem 0.6rem;
   border-radius: 4px;
   font-weight: 600;
@@ -571,7 +582,7 @@
   border-radius: 0 6px 6px 0;
   font-family: var(--font-mono);
   font-size: 0.73rem;
-  color: #b85000;
+  color: var(--vermilion-deep);
 }
 
 .deskProgressBar {
@@ -637,7 +648,7 @@
 .stepNum {
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  color: var(--brand);
+  color: var(--brand-ink);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   font-weight: 600;
@@ -765,8 +776,8 @@
 
 .copyBtn {
   margin-top: 0.85rem;
-  border: 1px solid #059669;
-  background: #059669;
+  border: 1px solid var(--emerald);
+  background: var(--emerald);
   color: #fff;
   border-radius: var(--r-pill);
   padding: 0.48rem 0.95rem;
@@ -778,7 +789,7 @@
 }
 
 .copyBtn:hover {
-  background: #047857;
+  background: #065f46;
 }
 
 @media (max-width: 760px) {
@@ -825,7 +836,7 @@
 .faqIcon {
   font-family: var(--font-mono);
   font-size: 1.2rem;
-  color: var(--brand);
+  color: var(--brand-ink);
   flex-shrink: 0;
 }
 
