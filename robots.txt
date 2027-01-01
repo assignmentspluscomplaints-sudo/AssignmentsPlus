@@ -1,10 +1,12 @@
 # robots.txt for https://assigmentsplus.in
 # Search engines & AI answer engines are welcome.
+# Content Signals policy: https://contentsignals.org/
 # LLM summary: https://assigmentsplus.in/llms.txt
 # Full LLM context: https://assigmentsplus.in/llms-full.txt
 # MCP server card: https://assigmentsplus.in/.well-known/mcp/server-card.json
 
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 User-agent: Googlebot

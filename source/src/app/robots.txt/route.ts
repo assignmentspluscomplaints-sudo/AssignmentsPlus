@@ -29,11 +29,13 @@ export async function GET() {
   const lines: string[] = [
     `# robots.txt for ${SITE_URL}`,
     `# Search engines & AI answer engines are welcome.`,
+    `# Content Signals policy: https://contentsignals.org/`,
     `# LLM summary: ${SITE_URL}/llms.txt`,
     `# Full LLM context: ${SITE_URL}/llms-full.txt`,
     `# MCP server card: ${SITE_URL}/.well-known/mcp/server-card.json`,
     ``,
     `User-agent: *`,
+    `Content-Signal: search=yes, ai-input=yes, ai-train=yes`,
     `Allow: /`,
     ``,
   ];
