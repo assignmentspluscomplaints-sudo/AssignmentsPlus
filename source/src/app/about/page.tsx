@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     absolute: "About AssignmentsPlus — Academic Integrity Charter",
   },
   description:
-    "Learn about AssignmentsPlus, our TEQSA & QAA-aligned Academic Integrity Charter, founder Umesh Kumar, and our sister platforms Help With My Assignments and Assigments Plus.",
+    "About AssignmentsPlus: TEQSA & QAA-aligned ethical academic support, founder Umesh Kumar, and our sister platform Help With My Assignments.",
   alternates: { canonical: PAGE_URL },
 };
 
@@ -43,7 +43,7 @@ export default function AboutPage() {
             Built to make you a <span className="serifItalic">stronger</span> author.
           </h1>
           <p className={styles.lead}>
-            {SITE.ethicalPromise}
+            AssignmentsPlus was built to make you a stronger, more confident author. {SITE.ethicalPromise}
           </p>
         </div>
       </section>
@@ -122,15 +122,13 @@ export default function AboutPage() {
                 Focused on subject clarity, structured research resources, commerce,
                 management, and business analytics guidance.
               </p>
-              <a
-                href={SISTER_SITES.assigmentsPlusIn.url}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/"
                 className="btnOutline"
                 style={{ marginTop: "1rem", display: "inline-flex" }}
               >
                 Visit assigmentsplus.in &rarr;
-              </a>
+              </Link>
             </article>
           </div>
 

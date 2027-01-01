@@ -2,7 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import StudioCalculator from "@/components/StudioCalculator";
 import { ASSIGNMENT_TYPE_OPTIONS, PRICING_CONFIG } from "@/lib/pricing";
-import { SITE_URL, buildBreadcrumbJsonLd } from "@/lib/config";
+import {
+  SITE_URL,
+  buildBreadcrumbJsonLd,
+  buildCompactOrgNode,
+  buildCompactWebsiteNode,
+} from "@/lib/config";
 import styles from "@/components/RegionHub.module.css";
 
 const PAGE_URL = `${SITE_URL}/calculator/`;
@@ -29,7 +34,7 @@ export const metadata: Metadata = {
       {
         url: `${SITE_URL}/images/blog/campus.webp`,
         width: 1200,
-        height: 630,
+        height: 675,
         alt: "AssignmentsPlus Live Price Calculator for Australia and UK",
       },
     ],
@@ -47,6 +52,8 @@ export default function CalculatorPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
+      buildCompactOrgNode(),
+      buildCompactWebsiteNode(),
       {
         "@type": "WebPage",
         "@id": `${PAGE_URL}#webpage`,
@@ -107,8 +114,9 @@ export default function CalculatorPage() {
             Transparent <span className="serifItalic">pricing</span> before you book.
           </h1>
           <p className={styles.lead}>
-            Select your currency (AUD, GBP, NZD, USD, CAD, or INR), support discipline,
-            academic level, word or slide count, and deadline to see your live estimate.
+            See transparent pricing before you book: select your currency (AUD, GBP, NZD,
+            USD, CAD, or INR), support discipline, academic level, word or slide count,
+            and deadline for a live estimate.
           </p>
           <div style={{ marginTop: "1.2rem" }}>
             <Link href="/shop" className="btnOutline">

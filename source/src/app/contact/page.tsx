@@ -10,7 +10,7 @@ const PAGE_URL = `${SITE_URL}/contact/`;
 export const metadata: Metadata = {
   title: "Contact & Book Support (AU & UK)",
   description:
-    "Send your rubric, draft, or referencing question to the AssignmentsPlus Australia & United Kingdom desk. Confidential HTTPS enquiries with fast response across AEST and GMT.",
+    "Send your rubric, draft, or referencing question to our AU & UK academic desk. Confidential HTTPS enquiries with fast AEST and GMT replies.",
   alternates: { canonical: PAGE_URL },
 };
 
@@ -43,7 +43,8 @@ export default function ContactPage() {
             Start your <span className="serifItalic">feedback</span> session.
           </h1>
           <p className={styles.lead}>
-            Share your topic, referencing style, and deadline — if you used the{" "}
+            Start your feedback session by sharing your topic, referencing style, and
+            deadline — if you used the{" "}
             <Link href="/calculator" style={{ textDecoration: "underline", textUnderlineOffset: "3px" }}>
               price calculator
             </Link>

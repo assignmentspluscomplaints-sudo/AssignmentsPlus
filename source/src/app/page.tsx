@@ -314,7 +314,7 @@ export default function HomePage() {
                   className={styles.guideCard}
                 >
                   <div className={styles.guideThumb}>
-                    <img src={g.image} alt={g.imageAlt} loading="lazy" />
+                    <img src={g.image} alt={g.imageAlt} width={1200} height={675} loading="lazy" />
                   </div>
                   <div className={styles.guideBody}>
                     <span className={styles.guideMeta}>

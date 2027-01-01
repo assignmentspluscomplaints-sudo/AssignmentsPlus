@@ -375,3 +375,31 @@ export function buildBreadcrumbJsonLd(
     })),
   };
 }
+
+export function buildCompactOrgNode() {
+  return {
+    "@type": "Organization",
+    "@id": `${SITE_URL}/#organization`,
+    name: SITE.name,
+    url: `${SITE_URL}/`,
+    logo: SITE.logoUrl,
+  };
+}
+
+export function buildCompactWebsiteNode() {
+  return {
+    "@type": "WebSite",
+    "@id": `${SITE_URL}/#website`,
+    name: SITE.name,
+    url: `${SITE_URL}/`,
+  };
+}
+
+export function buildCompactPersonNode() {
+  return {
+    "@type": "Person",
+    "@id": `${SITE_URL}/umesh-kumar/#person`,
+    name: FOUNDER.name,
+    url: `${SITE_URL}/umesh-kumar/`,
+  };
+}

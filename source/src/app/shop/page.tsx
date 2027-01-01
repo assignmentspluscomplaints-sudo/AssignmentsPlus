@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SHOPPING_PRODUCTS } from "@/data/products";
-import { SITE, SITE_URL, buildBreadcrumbJsonLd } from "@/lib/config";
+import {
+  SITE,
+  SITE_URL,
+  buildBreadcrumbJsonLd,
+  buildCompactWebsiteNode,
+} from "@/lib/config";
 import ShopCatalog from "@/components/ShopCatalog";
 import styles from "@/components/RegionHub.module.css";
 
@@ -29,7 +34,7 @@ export const metadata: Metadata = {
       {
         url: `${SITE_URL}/images/blog/campus.webp`,
         width: 1200,
-        height: 630,
+        height: 675,
         alt: "AssignmentsPlus Shop — 50 Fixed-Price Coaching Packages",
       },
     ],
@@ -46,6 +51,7 @@ export default function ShopPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
+      buildCompactWebsiteNode(),
       {
         "@type": "CollectionPage",
         "@id": `${PAGE_URL}#collection`,

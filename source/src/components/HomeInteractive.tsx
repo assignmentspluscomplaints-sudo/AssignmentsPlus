@@ -331,12 +331,12 @@ const REGION_DATA = {
     ctaHref: "/australia",
     ctaLabel: "Explore Australia Hub",
     logos: [
-      { src: "/auuniversities/melbourne.png", alt: "University of Melbourne" },
-      { src: "/auuniversities/usyd.png", alt: "University of Sydney" },
-      { src: "/auuniversities/unsw.png", alt: "UNSW Sydney" },
-      { src: "/auuniversities/Monash.png", alt: "Monash University" },
-      { src: "/auuniversities/uq.png", alt: "University of Queensland" },
-      { src: "/auuniversities/anu.png", alt: "Australian National University" },
+      { src: "/auuniversities/melbourne.png", alt: "University of Melbourne", w: 606, h: 605 },
+      { src: "/auuniversities/usyd.png", alt: "University of Sydney", w: 768, h: 698 },
+      { src: "/auuniversities/unsw.png", alt: "UNSW Sydney", w: 300, h: 300 },
+      { src: "/auuniversities/Monash.png", alt: "Monash University", w: 1000, h: 400 },
+      { src: "/auuniversities/uq.png", alt: "University of Queensland", w: 300, h: 300 },
+      { src: "/auuniversities/anu.png", alt: "Australian National University", w: 807, h: 349 },
     ],
   },
   uk: {
@@ -350,12 +350,12 @@ const REGION_DATA = {
     ctaHref: "/uk",
     ctaLabel: "Explore UK Hub",
     logos: [
-      { src: "/ukuniversities/University of Manchester.png", alt: "University of Manchester" },
-      { src: "/ukuniversities/University of Birmingham.png", alt: "University of Birmingham" },
-      { src: "/ukuniversities/University of Nottingham.png", alt: "University of Nottingham" },
-      { src: "/ukuniversities/University of Leicester.png", alt: "University of Leicester" },
-      { src: "/ukuniversities/University of Greenwich.png", alt: "University of Greenwich" },
-      { src: "/ukuniversities/University of Westminster.png", alt: "University of Westminster" },
+      { src: "/ukuniversities/University of Manchester.png", alt: "University of Manchester", w: 2400, h: 2400 },
+      { src: "/ukuniversities/University of Birmingham.png", alt: "University of Birmingham", w: 1875, h: 1235 },
+      { src: "/ukuniversities/University of Nottingham.png", alt: "University of Nottingham", w: 650, h: 250 },
+      { src: "/ukuniversities/University of Leicester.png", alt: "University of Leicester", w: 1284, h: 459 },
+      { src: "/ukuniversities/University of Greenwich.png", alt: "University of Greenwich", w: 593, h: 150 },
+      { src: "/ukuniversities/University of Westminster.png", alt: "University of Westminster", w: 600, h: 379 },
     ],
   },
 } as const;
@@ -441,7 +441,7 @@ export function HemisphereSwitcher() {
           <div className={styles.logoWall}>
             {data.logos.map((logo) => (
               <div key={logo.src} className={styles.logoTile}>
-                <img src={logo.src} alt={logo.alt} loading="lazy" />
+                <img src={logo.src} alt={logo.alt} width={logo.w} height={logo.h} loading="lazy" />
               </div>
             ))}
           </div>

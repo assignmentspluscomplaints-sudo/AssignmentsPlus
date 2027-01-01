@@ -3,7 +3,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { STUDY_GUIDES, getGuideBySlug } from "@/data/guides";
 import { getServiceBySlug } from "@/data/services";
-import { FOUNDER, SITE, SITE_URL, buildBreadcrumbJsonLd } from "@/lib/config";
+import {
+  FOUNDER,
+  SITE,
+  SITE_URL,
+  buildBreadcrumbJsonLd,
+  buildCompactOrgNode,
+  buildCompactPersonNode,
+} from "@/lib/config";
 import { FaqAccordion } from "@/components/HomeInteractive";
 import styles from "@/components/RegionHub.module.css";
 
@@ -33,7 +40,13 @@ export async function generateMetadata({
       publishedTime: g.publishedAt,
       modifiedTime: g.updatedAt,
       authors: [FOUNDER.profileUrl],
-      images: [{ url: `${SITE_URL}${g.image}`, alt: g.imageAlt }],
+      images: [{ url: `${SITE_URL}${g.image}`, width: 1200, height: 675, alt: g.imageAlt }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${g.metaTitle} | ${SITE.name}`,
+      description: g.excerpt,
+      images: [`${SITE_URL}${g.image}`],
     },
   };
 }
@@ -53,6 +66,8 @@ export default async function GuideDetailPage({
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
+      buildCompactOrgNode(),
+      buildCompactPersonNode(),
       {
         "@type": "Article",
         "@id": `${url}#article`,
@@ -148,6 +163,8 @@ export default async function GuideDetailPage({
           <img
             src={g.image}
             alt={g.imageAlt}
+            width={1200}
+            height={675}
             style={{
               width: "100%",
               aspectRatio: "16 / 9",

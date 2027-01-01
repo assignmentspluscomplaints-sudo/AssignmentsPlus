@@ -4,8 +4,8 @@ import { SITE, SITE_URL } from "@/lib/config";
 import styles from "@/components/RegionHub.module.css";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description: "How AssignmentsPlus collects, protects, and deletes student enquiry data.",
+  title: "Student Privacy & Data Protection",
+  description: "How AssignmentsPlus collects, protects, and deletes student enquiry data securely over HTTPS with strict confidentiality.",
   alternates: { canonical: `${SITE_URL}/privacy-policy/` },
 };
 

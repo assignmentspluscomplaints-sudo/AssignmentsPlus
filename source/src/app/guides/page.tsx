@@ -33,7 +33,7 @@ export const metadata: Metadata = {
       {
         url: `${SITE_URL}/images/blog/campus.webp`,
         width: 1200,
-        height: 630,
+        height: 675,
         alt: "AssignmentsPlus AU & UK Study Guides",
       },
     ],
@@ -75,9 +75,9 @@ export default function GuidesPage() {
             Sharp, answer-first <span className="serifItalic">study guides.</span>
           </h1>
           <p className={styles.lead}>
-            Practical Australian and UK referencing playbooks, work-study schedules,
-            dissertation sprint plans, and Turnitin proofreading checklists — built for
-            fast clarity.
+            Practical, answer-first Australian and UK referencing playbooks, work-study
+            schedules, dissertation sprint plans, and Turnitin proofreading checklists —
+            built for fast clarity.
           </p>
         </div>
       </section>
@@ -88,6 +88,7 @@ export default function GuidesPage() {
             guides={STUDY_GUIDES.map((g) => ({
               slug: g.slug,
               title: g.title,
+              metaTitle: g.metaTitle,
               excerpt: g.excerpt,
               region: g.region,
               category: g.category,
@@ -96,6 +97,18 @@ export default function GuidesPage() {
               imageAlt: g.imageAlt,
             }))}
           />
+          <div className={styles.prodPanel} style={{ marginTop: "2rem" }}>
+            <h2 className={styles.prodPanelH2}>How These AU &amp; UK Study Guides Are Maintained</h2>
+            <p className={styles.prodPromise} style={{ marginTop: 0 }}>
+              Every guide in this library is written and reviewed under founder Umesh
+              Kumar specifically for Australian (AGLC4, APA 7th, Australian Harvard,
+              TEQSA-aligned) and United Kingdom (OSCOLA, Cite Them Right Harvard, MHRA,
+              QAA-aligned) university requirements. Each playbook opens with a direct
+              answer-first summary followed by practical rubric examples, citation rules,
+              and pre-submission proofreading steps so busy working students can apply
+              feedback independently in their own voice.
+            </p>
+          </div>
         </div>
       </section>
     </>

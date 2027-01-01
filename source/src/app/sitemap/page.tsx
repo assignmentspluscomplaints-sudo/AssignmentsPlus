@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     absolute: "HTML Sitemap — All Pages & Guides | AssignmentsPlus",
   },
   description:
-    "Browse every single page indexed on AssignmentsPlus: Australia & UK hubs, Umesh Kumar founder profile, calculator, 16 services, 12 study guides, 50 Google Shopping packages, policies & XML feeds.",
+    "Complete directory of AssignmentsPlus pages: AU & UK hubs, founder profile, calculator, 16 services, 12 guides, 50 coaching packages & policies.",
   alternates: { canonical: PAGE_URL },
 };
 
@@ -119,7 +119,7 @@ export default function HtmlSitemapPage() {
               {STUDY_GUIDES.map((g) => (
                 <li key={g.slug}>
                   <Link href={`/guides/${g.slug}/`} className={styles.smLink}>
-                    {g.title}
+                    {g.metaTitle}
                   </Link>
                 </li>
               ))}

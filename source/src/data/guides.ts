@@ -110,7 +110,7 @@ export const STUDY_GUIDES: StudyGuide[] = [
     excerpt:
       "Get UK Supreme Court cases, Acts of Parliament, pinpoint paragraphs, tables of cases, and bibliography formatting spot-on under OSCOLA 4th edition.",
     quickAnswer:
-      "OSCOLA (Oxford University Standard for the Citation of Legal Authorities) uses numbered superscript footnotes placed after punctuation, omits full stops from abbreviations (‘v’, ‘LJ’, ‘AC’, ‘UKSC’), puts journal titles and case names appropriately formatted, and uses ‘ibid’ (lowercase, italicised? No — roman!) without a full stop except at the end of a footnote.",
+      "This quick masterclass guide shows how OSCOLA (Oxford University Standard for the Citation of Legal Authorities) uses numbered superscript footnotes placed after punctuation, omits full stops from abbreviations (‘v’, ‘LJ’, ‘AC’, ‘UKSC’), puts journal titles and case names appropriately formatted, and uses ‘ibid’ (lowercase, italicised? No — roman!) without a full stop except at the end of a footnote.",
     sections: [
       {
         heading: "1. UK Case Law Formatting Rules",
@@ -171,7 +171,7 @@ export const STUDY_GUIDES: StudyGuide[] = [
     excerpt:
       "Fast, error-free APA 7th rules for Monash, UniMelb, UNSW, UTS, and UK psychology/nursing faculties — DOIs, three-author et al., and corporate authors.",
     quickAnswer:
-      "In APA 7th edition, use ‘et al.’ from the very first in-text citation whenever a work has three or more authors. Include up to 20 authors in the reference list, drop the publisher location for books, format DOIs as active https://doi.org/... links, and use sentence case for article and book titles.",
+      "This guide for Australian and UK universities covers APA 7th edition basics: use ‘et al.’ from the very first in-text citation whenever a work has three or more authors. Include up to 20 authors in the reference list, drop the publisher location for books, format DOIs as active https://doi.org/... links, and use sentence case for article and book titles.",
     sections: [
       {
         heading: "1. In-Text Citations That Commonly Cost Marks",
@@ -224,7 +224,7 @@ export const STUDY_GUIDES: StudyGuide[] = [
     excerpt:
       "Stop losing marks when switching between Australian Harvard and UK Cite Them Right styles — side-by-side punctuation, commas, ‘edn.’, and URL rules.",
     quickAnswer:
-      "Australian Harvard typically uses no comma between author and year — (Smith 2024, p. 12) — and uses ‘viewed [Date]’ for websites. UK Cite Them Right Harvard inserts a comma — (Smith, 2024, p. 12) — uses ‘Available at:’ with ‘(Accessed: [Date])’, and includes edition abbreviations like ‘5th edn.’.",
+      "Key differences in punctuation and dates separate the two styles: Australian Harvard typically uses no comma between author and year — (Smith 2024, p. 12) — and uses ‘viewed [Date]’ for websites. UK Cite Them Right Harvard inserts a comma — (Smith, 2024, p. 12) — uses ‘Available at:’ with ‘(Accessed: [Date])’, and includes edition abbreviations like ‘5th edn.’.",
     sections: [
       {
         heading: "1. Side-by-Side Comparison",
@@ -253,7 +253,7 @@ export const STUDY_GUIDES: StudyGuide[] = [
     ],
     relatedServiceSlug: "editing-proofreading",
     sisterLink: {
-      label: "UK Cite Them Right Harvard examples on Help With My Assignments",
+      label: "UK Cite Them Right Harvard examples",
       url: "https://helpwithmyassignments.com/blog/uk-harvard-referencing-guide-cite-them-right-examples",
       context: "Looking for extra worked UK book, report, and legislation examples?",
     },
@@ -272,7 +272,7 @@ export const STUDY_GUIDES: StudyGuide[] = [
     excerpt:
       "A realistic weekly blueprint for Australian domestic and international students balancing 48 hrs/fortnight shifts with HD-level essays and lab reports.",
     quickAnswer:
-      "To balance part-time work and uni assignments in Australia, reverse-plan every assessment 3 weeks out into four micro-blocks: Rubric & Sources (Week -3), Annotated Outline (Week -2), Rough Draft (Week -1), and Proofreading + Turnitin Check (72 hours before due). Protect two consistent 90-minute deep-work mornings rather than relying on late-night cramming after shifts.",
+      "When balancing part-time work and uni assignments in Australia, reverse-plan every assessment 3 weeks out into four micro-blocks: Rubric & Sources (Week -3), Annotated Outline (Week -2), Rough Draft (Week -1), and Proofreading + Turnitin Check (72 hours before due). Protect two consistent 90-minute deep-work mornings rather than relying on late-night cramming after shifts.",
     sections: [
       {
         heading: "1. The 4-Block Reverse Schedule",
@@ -301,7 +301,7 @@ export const STUDY_GUIDES: StudyGuide[] = [
     ],
     relatedServiceSlug: "coursework-guidance",
     sisterLink: {
-      label: "Australian Special Consideration guide on Help With My Assignments",
+      label: "Special Consideration guide (AU)",
       url: "https://helpwithmyassignments.com/blog/special-consideration-assignment-extension-australia",
       context: "Need help preparing extension documentation?",
     },
@@ -320,7 +320,7 @@ export const STUDY_GUIDES: StudyGuide[] = [
     excerpt:
       "Practical time-blocking for UK undergraduates, Masters, and Student-route learners balancing 20-hour term-time work with module deadlines.",
     quickAnswer:
-      "UK students working up to 20 hours weekly in term time achieve higher marks by anchoring one 3-hour reading block, two 90-minute drafting blocks, and a Sunday 45-minute rubric check — keeping essay writing moving every week even during peak retail or hospitality shifts.",
+      "UK students balancing part-time shifts up to 20 hours weekly in term time achieve higher marks by anchoring one 3-hour reading block, two 90-minute drafting blocks, and a Sunday 45-minute rubric check — keeping essay writing moving every week even during peak retail or hospitality shifts.",
     sections: [
       {
         heading: "1. Respecting UK Term Compression",
@@ -361,7 +361,7 @@ export const STUDY_GUIDES: StudyGuide[] = [
     excerpt:
       "Upgrade your essays from a 2:2/2:1 description dump to a sharp 70%+ UK First-Class argument using the Claim–Evidence–Critique–Link paragraph engine.",
     quickAnswer:
-      "To earn 70%+ (First-Class) in UK universities, spend less than 25% of each body paragraph describing theory and over 75% evaluating it: compare competing scholars, interrogate methodological limitations, weigh contextual fit, and state explicitly how the evidence answers the essay question.",
+      "To earn 70%+ (First-Class) in UK critical analysis essays, spend less than 25% of each body paragraph describing theory and over 75% evaluating it: compare competing scholars, interrogate methodological limitations, weigh contextual fit, and state explicitly how the evidence answers the essay question.",
     sections: [
       {
         heading: "1. Replace Summary With Evaluation",
@@ -402,9 +402,9 @@ export const STUDY_GUIDES: StudyGuide[] = [
     image: "/images/blog/data.webp",
     imageAlt: "Healthcare student reviewing nursing reflection notes",
     excerpt:
-      "Allocate words properly across Gibbs' 6 stages and Driscoll's 'What? So What? Now What?' while staying compliant with NMBA (AU) and NMC (UK) confidentiality rules.",
+      "Allocate words across Gibbs' 6 stages and Driscoll's model while staying compliant with NMBA (AU) and NMC (UK) confidentiality rules.",
     quickAnswer:
-      "In a nursing reflection using Gibbs' Reflective Cycle, keep Description under 15% of total word count and dedicate roughly 60% combined to Evaluation, Analysis (with peer-reviewed evidence), and Action Plan. Always anonymise patients, staff, and wards to meet NMBA (Australia) and NMC (UK) confidentiality standards.",
+      "In a nursing reflection using Gibbs' Reflective Cycle (or Driscoll's What / So What / Now What model), keep Description under 15% of total word count and dedicate roughly 60% combined to Evaluation, Analysis (with peer-reviewed evidence), and Action Plan. Always anonymise patients, staff, and wards to meet NMBA (Australia) and NMC (UK) confidentiality standards.",
     sections: [
       {
         heading: "1. Ideal Word-Count Split for a 2,000-Word Gibbs Reflection",
@@ -443,7 +443,7 @@ export const STUDY_GUIDES: StudyGuide[] = [
     excerpt:
       "Move beyond textbook essays — structure sharp boardroom-grade MBA reports with KPI roadmaps, financial sensitivity, and concise executive summaries.",
     quickAnswer:
-      "High-scoring MBA business reports follow a decision-led layout: Executive Summary (10% — written last), Context & Problem Definition, External/Internal Framework Analysis (PESTLE, Porter's, VRIO), Evaluated Strategic Options, Financial/Risk Assessment, and a phased Implementation Roadmap with owners, budgets, and KPIs.",
+      "High-scoring MBA business reports give working professionals a clear report structure: Executive Summary (10% — written last), Context & Problem Definition, External/Internal Framework Analysis (PESTLE, Porter's, VRIO), Evaluated Strategic Options, Financial/Risk Assessment, and a phased Implementation Roadmap with owners, budgets, and KPIs.",
     sections: [
       {
         heading: "1. Write the Executive Summary Like a CEO Brief",
@@ -480,7 +480,7 @@ export const STUDY_GUIDES: StudyGuide[] = [
     excerpt:
       "Catch the silent 8–12% mark leaks — mixed spelling, orphaned citations, missing pinpoints, weak conclusions, and formatting slips — in one calm 30-minute pass.",
     quickAnswer:
-      "Before uploading to Turnitin in Australia or the UK, run three quick sweeps: (1) Argument & Rubric (prompt answered, word count within ±10%), (2) Citations & Quotes (every in-text citation appears in the reference list and vice versa), and (3) Regional Language (consistent Australian or British English, headings, page numbers, and PDF/DOCX layout).",
+      "Use this 12-point pre-submission checklist before uploading to Turnitin in Australia or the UK — run three quick sweeps: (1) Argument & Rubric (prompt answered, word count within ±10%), (2) Citations & Quotes (every in-text citation appears in the reference list and vice versa), and (3) Regional Language (consistent Australian or British English, headings, page numbers, and PDF/DOCX layout).",
     sections: [
       {
         heading: "1. Argument, Structure & Rubric Sweep",
@@ -539,6 +539,12 @@ export const STUDY_GUIDES: StudyGuide[] = [
         heading: "2. Format As You Draft",
         body: [
           "Use Heading 1/2/3 styles, automatic Table of Contents, and Zotero/EndNote from Day 1 — retrofitting 80 references at 2 AM before submission is completely avoidable.",
+        ],
+      },
+      {
+        heading: "3. Protect Weekly Time-Management Blocks",
+        body: [
+          "Working students studying part-time in the UK or Australia make steadier progress with three protected 90-minute deep-writing blocks per week than one exhausted Sunday marathon. Track daily word targets inside a simple spreadsheet, keep literature PDFs tagged by theme, and schedule final proofreading 72 hours before Turnitin upload.",
         ],
       },
     ],

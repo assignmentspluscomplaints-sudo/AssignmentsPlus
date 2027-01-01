@@ -31,7 +31,7 @@ export const metadata: Metadata = {
       {
         url: `${SITE_URL}/images/blog/campus.webp`,
         width: 1200,
-        height: 630,
+        height: 675,
         alt: "AssignmentsPlus 16 Academic Support Services",
       },
     ],
@@ -73,7 +73,7 @@ export default function ServicesIndexPage() {
             Ethical support for <span className="serifItalic">every</span> faculty.
           </h1>
           <p className={styles.lead}>
-            Every desk delivers 1-on-1 tutoring, rubric decoding, draft feedback,
+            Every faculty desk delivers 1-on-1 tutoring, rubric decoding, draft feedback,
             proofreading, and citation audits — tailored to Australian (AUD) and UK
             (GBP) marking criteria. You always keep authorship.
           </p>
@@ -84,16 +84,20 @@ export default function ServicesIndexPage() {
         <div className="container">
           <div className={styles.grid3}>
             {SERVICES.map((svc) => (
-              <Link key={svc.slug} href={`/services/${svc.slug}`} className={styles.card}>
+              <article key={svc.slug} className={styles.card}>
                 <span className={styles.cardTag}>
                   {svc.category} · From AUD ${svc.startingAud.toFixed(2)} / £{(svc.startingAud * 0.52).toFixed(2)}
                 </span>
-                <h2 className={styles.cardTitle}>{svc.title}</h2>
+                <p className={styles.cardTitle}>
+                  <Link href={`/services/${svc.slug}/`} className={styles.stretchedLink}>
+                    {svc.title}
+                  </Link>
+                </p>
                 <p className={styles.cardText}>{svc.summary}</p>
-                <div style={{ marginTop: "1rem", fontFamily: "var(--font-mono)", fontSize: "0.74rem", fontWeight: 600 }}>
+                <div style={{ marginTop: "1rem", fontFamily: "var(--font-mono)", fontSize: "0.74rem", fontWeight: 600 }} aria-hidden="true">
                   View desk &amp; pricing &rarr;
                 </div>
-              </Link>
+              </article>
             ))}
           </div>
         </div>

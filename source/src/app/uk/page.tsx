@@ -2,7 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import StudioCalculator from "@/components/StudioCalculator";
 import { FaqAccordion } from "@/components/HomeInteractive";
-import { SITE, SITE_URL, SISTER_SITES, buildBreadcrumbJsonLd } from "@/lib/config";
+import {
+  SITE,
+  SITE_URL,
+  SISTER_SITES,
+  buildBreadcrumbJsonLd,
+  buildCompactOrgNode,
+} from "@/lib/config";
 import { STUDY_GUIDES } from "@/data/guides";
 import styles from "@/components/RegionHub.module.css";
 
@@ -50,7 +56,7 @@ export const metadata: Metadata = {
       {
         url: `${SITE_URL}/images/blog/campus.webp`,
         width: 1200,
-        height: 630,
+        height: 675,
         alt: "AssignmentsPlus UK — Undergraduate coursework, essay feedback and dissertation coaching",
       },
     ],
@@ -119,18 +125,18 @@ const UK_GRADE_BANDS = [
 ];
 
 const UK_LOGOS = [
-  "University of Manchester.png",
-  "University of Birmingham.png",
-  "University of Nottingham.png",
-  "University of Leicester.png",
-  "University of Greenwich.png",
-  "University of Westminster.png",
-  "University of Hertfordshire.png",
-  "University of East London.png",
-  "Coventry University.png",
-  "De Montfort University.png",
-  "Northumbria University.png",
-  "Middlesex University.png",
+  { file: "University of Manchester.png", w: 2400, h: 2400 },
+  { file: "University of Birmingham.png", w: 1875, h: 1235 },
+  { file: "University of Nottingham.png", w: 650, h: 250 },
+  { file: "University of Leicester.png", w: 1284, h: 459 },
+  { file: "University of Greenwich.png", w: 593, h: 150 },
+  { file: "University of Westminster.png", w: 600, h: 379 },
+  { file: "University of Hertfordshire.png", w: 590, h: 148 },
+  { file: "University of East London.png", w: 1850, h: 563 },
+  { file: "Coventry University.png", w: 425, h: 119 },
+  { file: "De Montfort University.png", w: 1742, h: 747 },
+  { file: "Northumbria University.png", w: 1320, h: 419 },
+  { file: "Middlesex University.png", w: 5000, h: 1972 },
 ];
 
 const UK_FEATURES = [
@@ -180,6 +186,7 @@ export default function UkPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
+      buildCompactOrgNode(),
       {
         "@type": "Service",
         "@id": `${PAGE_URL}#service`,
@@ -249,8 +256,8 @@ export default function UkPage() {
           </h1>
           <p className={styles.lead}>
             Ethical tutoring, essay draft feedback, British English proofreading, and
-            OSCOLA / Cite Them Right Harvard / MHRA citation coaching for students across
-            London, Manchester, Birmingham, Leeds, and Edinburgh. You always keep authorship.
+            OSCOLA / Cite Them Right Harvard / MHRA citation coaching built for First-Class
+            university work across London, Manchester, Birmingham, Leeds, and Edinburgh. You always keep authorship.
           </p>
 
           <div className={styles.pillRow}>
@@ -264,10 +271,10 @@ export default function UkPage() {
             <a href="#uk-calc" className="btnAccent">
               Calculate GBP Quote &darr;
             </a>
-            <Link href="/contact" className="btnPrimary">
+            <Link href="/contact/" className="btnPrimary">
               Book Draft Feedback &rarr;
             </Link>
-            <Link href="/australia" className="btnOutline">
+            <Link href="/australia/" className="btnOutline">
               Switch to Australia Hub (AUD)
             </Link>
           </div>
@@ -283,11 +290,15 @@ export default function UkPage() {
           <h2 className={styles.h2}>Tailored to British marking descriptors.</h2>
           <div className={styles.grid3}>
             {UK_FEATURES.map((f) => (
-              <Link key={f.title} href={f.href} className={styles.card}>
+              <article key={f.title} className={styles.card}>
                 <span className={styles.cardTag}>{f.tag}</span>
-                <h3 className={styles.cardTitle}>{f.title}</h3>
+                <p className={styles.cardTitle}>
+                  <Link href={`${f.href}/`} className={styles.stretchedLink}>
+                    {f.title}
+                  </Link>
+                </p>
                 <p className={styles.cardText}>{f.text}</p>
-              </Link>
+              </article>
             ))}
           </div>
         </div>
@@ -337,11 +348,13 @@ export default function UkPage() {
           </span>
           <h2 className={styles.h2}>Formatting aligned with British universities.</h2>
           <div className={styles.uniGrid}>
-            {UK_LOGOS.map((file) => (
-              <div key={file} className={styles.uniTile}>
+            {UK_LOGOS.map((logo) => (
+              <div key={logo.file} className={styles.uniTile}>
                 <img
-                  src={`/ukuniversities/${file}`}
-                  alt={`UK university formatting reference ${file.replace(".png", "")}`}
+                  src={`/ukuniversities/${logo.file}`}
+                  alt={`UK university formatting reference ${logo.file.replace(".png", "")}`}
+                  width={logo.w}
+                  height={logo.h}
                   loading="lazy"
                 />
               </div>
@@ -349,6 +362,9 @@ export default function UkPage() {
           </div>
           <p style={{ fontFamily: "var(--font-mono)", fontSize: "0.7rem", color: "var(--muted)", marginTop: "0.9rem" }}>
             *Independent educational support — AssignmentsPlus is not affiliated with or endorsed by any university listed above.
+          </p>
+          <p style={{ fontSize: "0.94rem", color: "var(--graphite)", lineHeight: 1.65, maxWidth: "74ch", marginTop: "1rem" }}>
+            Whether your module follows Russell Group, Post-92, or HND assessment briefs, our reviewers check every draft for British English spelling consistency, paragraph-level critical evaluation, counter-argument balance, and pinpoint referencing accuracy in OSCOLA, Cite Them Right Harvard, MHRA, APA 7th, and Vancouver. You keep full authorship of every submission while gaining clear, rubric-aligned revision notes designed to help move solid 2:1 work toward First-Class (70%+) standards before your university deadline across GMT and BST.
           </p>
         </div>
       </section>
@@ -375,11 +391,15 @@ export default function UkPage() {
           <h2 className={styles.h2}>Recommended reading for UK learners.</h2>
           <div className={styles.grid2}>
             {ukGuides.map((g) => (
-              <Link key={g.slug} href={`/guides/${g.slug}`} className={styles.card}>
+              <article key={g.slug} className={styles.card}>
                 <span className={styles.cardTag}>{g.category} · {g.readTime}</span>
-                <h3 className={styles.cardTitle}>{g.title}</h3>
+                <p className={styles.cardTitle}>
+                  <Link href={`/guides/${g.slug}/`} className={styles.stretchedLink}>
+                    {g.metaTitle}
+                  </Link>
+                </p>
                 <p className={styles.cardText}>{g.excerpt}</p>
-              </Link>
+              </article>
             ))}
           </div>
           <p style={{ marginTop: "1.5rem", fontSize: "0.92rem", color: "var(--graphite)" }}>

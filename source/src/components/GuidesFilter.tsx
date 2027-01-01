@@ -9,7 +9,7 @@ const FILTERS = ["All", "Australia", "United Kingdom", "AU & UK", "Referencing"]
 
 export type GuideCardItem = Pick<
   StudyGuide,
-  "slug" | "title" | "excerpt" | "region" | "category" | "readTime" | "image" | "imageAlt"
+  "slug" | "title" | "metaTitle" | "excerpt" | "region" | "category" | "readTime" | "image" | "imageAlt"
 >;
 
 export default function GuidesFilter({ guides }: { guides: GuideCardItem[] }) {
@@ -25,6 +25,7 @@ export default function GuidesFilter({ guides }: { guides: GuideCardItem[] }) {
       const matchQuery =
         !q ||
         g.title.toLowerCase().includes(q) ||
+        g.metaTitle.toLowerCase().includes(q) ||
         g.excerpt.toLowerCase().includes(q) ||
         g.category.toLowerCase().includes(q);
       return matchFilter && matchQuery;
@@ -59,18 +60,22 @@ export default function GuidesFilter({ guides }: { guides: GuideCardItem[] }) {
 
       <div className={styles.grid2}>
         {filtered.map((g) => (
-          <Link key={g.slug} href={`/guides/${g.slug}/`} className={`${styles.card} ${styles.gfCard}`}>
+          <article key={g.slug} className={`${styles.card} ${styles.gfCard}`}>
             <div className={styles.gfImgWrap}>
-              <img src={g.image} alt={g.imageAlt} loading="lazy" className={styles.gfImg} />
+              <img src={g.image} alt={g.imageAlt} width={1200} height={675} loading="lazy" className={styles.gfImg} />
             </div>
             <div className={styles.gfBody}>
               <span className={styles.cardTag}>
                 {g.region} · {g.category} · {g.readTime}
               </span>
-              <h2 className={styles.cardTitle}>{g.title}</h2>
+              <p className={styles.cardTitle}>
+                <Link href={`/guides/${g.slug}/`} className={styles.stretchedLink}>
+                  {g.metaTitle}
+                </Link>
+              </p>
               <p className={styles.cardText}>{g.excerpt}</p>
             </div>
-          </Link>
+          </article>
         ))}
       </div>
 

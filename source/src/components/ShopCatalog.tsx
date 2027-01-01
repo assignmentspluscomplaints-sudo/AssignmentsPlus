@@ -101,9 +101,9 @@ export default function ShopCatalog({ products }: { products: ShopCatalogItem[] 
           const sym = currency === "AUD" ? "$" : "£";
 
           return (
-            <Link key={p.sku} href={`/shop/${p.slug}/`} data-tilt className={styles.card}>
+            <article key={p.sku} data-tilt className={styles.card}>
               <div className={styles.imgWrap}>
-                <img src={p.image} alt={p.name} loading="lazy" className={styles.img} />
+                <img src={p.image} alt={p.name} width={1200} height={675} loading="lazy" className={styles.img} />
                 <span className={styles.badgeVol}>
                   {p.wordCount.toLocaleString()} {p.unit}
                 </span>
@@ -114,7 +114,11 @@ export default function ShopCatalog({ products }: { products: ShopCatalogItem[] 
                 <span className={styles.meta}>
                   {p.category} · {p.deadlineLabel}
                 </span>
-                <h2 className={styles.title}>{p.name}</h2>
+                <p className={styles.title}>
+                  <Link href={`/shop/${p.slug}/`} className={styles.stretchedLink}>
+                    {p.name}
+                  </Link>
+                </p>
                 <p className={styles.desc}>{p.shortDesc}</p>
                 <div className={styles.foot}>
                   <div className={styles.priceGroup}>
@@ -128,10 +132,10 @@ export default function ShopCatalog({ products }: { products: ShopCatalogItem[] 
                     </span>
                     <span className={styles.curr}>{currency}</span>
                   </div>
-                  <span className={styles.cta}>View &rarr;</span>
+                  <span className={styles.cta} aria-hidden="true">View &rarr;</span>
                 </div>
               </div>
-            </Link>
+            </article>
           );
         })}
       </div>

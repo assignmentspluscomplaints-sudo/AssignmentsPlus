@@ -2,7 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SHOPPING_PRODUCTS, getProductBySlug, type ShoppingProduct } from "@/data/products";
-import { SITE, SITE_URL, buildBreadcrumbJsonLd } from "@/lib/config";
+import {
+  SITE,
+  SITE_URL,
+  buildBreadcrumbJsonLd,
+  buildCompactOrgNode,
+} from "@/lib/config";
 import BookPackageButton from "@/components/BookPackageButton";
 import styles from "@/components/RegionHub.module.css";
 
@@ -10,62 +15,62 @@ export function generateStaticParams() {
   return SHOPPING_PRODUCTS.map((p) => ({ slug: p.slug }));
 }
 
-function buildCompactProductTitle(p: ShoppingProduct): string {
-  // Keep every title unique and <= 58 chars (including " | AssignmentsPlus" = +18 chars)
-  const suffix = ` | ${SITE.name}`;
-  const maxBase = 58 - suffix.length; // 40 chars max for base
-  const cleanName = p.name
-    .replace("Presentation Coaching & Design Feedback", "PPTX Coaching")
-    .replace("Presentation Coaching & Speaker Notes", "PPTX Notes")
-    .replace("Presentation Coaching & Visual Audit", "PPTX Audit")
-    .replace("Presentation Coaching & Structure Plan", "PPTX Plan")
-    .replace("Presentation Coaching (Extended Deck)", "PPTX Deck")
-    .replace("Presentation Coaching (Full Showcase)", "PPTX Showcase")
-    .replace("Presentation Coaching & Review", "PPTX Review")
-    .replace("Express Presentation Review (48 Hours)", "PPTX 48h")
-    .replace("Masters / MBA Deck Coaching (7 Days)", "MBA PPTX 7d")
-    .replace("Essay Feedback & Structure Coaching", "Essay Feedback")
-    .replace("Essay Feedback & Citation Audit", "Essay Audit")
-    .replace("Essay Feedback & Proofreading", "Essay Review")
-    .replace("Critical Analysis Essay Feedback", "Critical Essay")
-    .replace("Extended Essay Feedback & Editing", "Extended Essay")
-    .replace("Masters Essay Coaching & Feedback", "Masters Essay")
-    .replace("Essay Express Review (48 Hours)", "Essay 48h")
-    .replace("Essay Priority Review (24 Hours)", "Essay 24h")
-    .replace("Law IRAC Problem Question Review", "Law IRAC")
-    .replace("Law Essay Feedback (AGLC4 / OSCOLA)", "Law Feedback")
-    .replace("Law Extended Research Chapter Review", "Law Chapter")
-    .replace("Law Footnote & Clarity Audit (48 Hours)", "Law Audit 48h")
-    .replace("Nursing Reflection Coaching (Gibbs / Driscoll)", "Nursing Gibbs")
-    .replace("Nursing Care Plan & Evidence Review", "Nursing Care")
-    .replace("Nursing PICOT & Literature Review", "Nursing PICOT")
-    .replace("Masters Healthcare Report Feedback", "Healthcare MS")
-    .replace("Nursing Draft Express Check (48 Hours)", "Nursing 48h")
-    .replace("Programming & Code Review Coaching (1,500-Word Eq.)", "Code Review 1500w")
-    .replace("Computer Science & AI Report Review", "CS & AI Review")
-    .replace("Engineering Design Report Review", "Eng Design")
-    .replace("Engineering Technical Report Coaching", "Eng Report")
-    .replace("Masters Engineering Report Review", "Eng Masters")
-    .replace("Science / Psychology Lab Report Review", "Lab Report")
-    .replace("Undergraduate Dissertation Review", "UG Dissertation")
-    .replace("Dissertation Chapter Coaching", "Diss Chapter")
-    .replace("Masters Dissertation Coaching", "MS Dissertation")
-    .replace("Doctoral Thesis Review (21+ Days)", "PhD Thesis 21d")
-    .replace("MBA Business Analytics Report Review", "MBA Analytics")
-    .replace("MBA Strategy Report Coaching", "MBA Strategy")
-    .replace("MBA Capstone Project Coaching", "MBA Capstone")
-    .replace("Coursework Support & Proofreading", "Coursework")
-    .replace("Coursework Guidance & Feedback", "Coursework")
-    .replace("Research Paper Synthesis Review", "Research Review")
-    .replace("Research Paper Feedback & Audit", "Research Audit")
-    .replace("Masters Research Paper Review", "MS Research");
+const PRODUCT_TITLE_MAP: Record<string, string> = {
+  "5-slide-pptx-presentation-coaching": "5-Slide PPTX Design Coaching",
+  "8-slide-pptx-presentation-coaching": "8-Slide PPTX Coaching & Speaker Notes",
+  "10-slide-pptx-presentation-coaching": "10-Slide PPTX Coaching & Review",
+  "12-slide-pptx-presentation-coaching": "12-Slide PPTX Coaching & Review",
+  "15-slide-pptx-presentation-coaching": "15-Slide PPTX Coaching & Visual Audit",
+  "20-slide-pptx-presentation-coaching": "20-Slide PPTX Structure Coaching",
+  "25-slide-pptx-presentation-coaching": "25-Slide PPTX Extended Deck Coaching",
+  "30-slide-pptx-presentation-coaching": "30-Slide PPTX Full Showcase Coaching",
+  "10-slide-pptx-masters-7-days": "10-Slide Masters MBA Deck Coaching",
+  "12-slide-pptx-express-48-hours": "12-Slide PPTX Express 48h Review",
+  "1000-word-essay-feedback-coaching": "1,000-Word Essay Feedback & Editing",
+  "1500-word-essay-feedback-coaching": "1,500-Word Essay Structure Coaching",
+  "2000-word-essay-feedback-coaching": "2,000-Word Essay & Citation Audit",
+  "2500-word-essay-feedback-coaching": "2,500-Word Critical Essay Feedback",
+  "3000-word-essay-feedback-coaching": "3,000-Word Extended Essay Editing",
+  "2000-word-masters-essay-feedback": "2,000-Word Masters Essay Coaching",
+  "1500-word-essay-express-48-hours": "1,500-Word Essay 48h Express Review",
+  "2000-word-essay-priority-24-hours": "2,000-Word Essay 24h Priority Review",
+  "1500-word-law-irac-review": "1,500-Word Law IRAC Problem Review",
+  "2000-word-law-aglc4-oscola-feedback": "2,000-Word AGLC4 & OSCOLA Law Review",
+  "3000-word-law-research-paper-review": "3,000-Word Law Paper Feedback (AU & UK)",
+  "2500-word-masters-law-llm-feedback": "2,500-Word LLM & JD Law Feedback",
+  "4000-word-law-dissertation-chapter": "4,000-Word Law Chapter Review",
+  "1500-word-law-express-48h": "1,500-Word Law Footnote 48h Audit",
+  "1500-word-nursing-gibbs-reflection": "1,500-Word Gibbs Nursing Reflection",
+  "2000-word-nursing-care-plan-feedback": "2,000-Word Nursing Care Plan Review",
+  "2500-word-nursing-picot-review": "2,500-Word Nursing PICOT Lit Review",
+  "3000-word-masters-nursing-feedback": "3,000-Word Masters Healthcare Review",
+  "1500-word-nursing-express-48h": "1,500-Word Nursing 48h Draft Check",
+  "1500-word-business-case-study": "1,500-Word Business Case Coaching",
+  "2000-word-business-case-study": "2,000-Word Business Case Review (AU & UK)",
+  "3000-word-business-case-study": "3,000-Word Business Case Audit (AU & UK)",
+  "2500-word-mba-strategy-report": "2,500-Word MBA Strategy Coaching",
+  "3500-word-mba-analytics-report": "3,500-Word MBA Analytics Review",
+  "5000-word-mba-capstone-coaching": "5,000-Word MBA Capstone Coaching",
+  "1000-word-coursework-support": "1,000-Word Coursework Proofreading",
+  "2000-word-coursework-support": "2,000-Word Coursework Guidance",
+  "2000-word-research-paper-guidance": "2,000-Word Research Synthesis Review",
+  "3000-word-research-paper-guidance": "3,000-Word Research Paper Audit",
+  "4000-word-research-paper-masters": "4,000-Word Masters Research Review",
+  "1500-word-programming-code-review": "Code Review Coaching (1,500-Word Eq.)",
+  "2500-word-computer-science-report": "2,500-Word CS & AI Report Review",
+  "2000-word-engineering-report-review": "2,000-Word Engineering Design Review",
+  "3000-word-engineering-report-review": "3,000-Word Engineering Report Review",
+  "4000-word-engineering-masters-report": "4,000-Word Masters Engineering Review",
+  "1500-word-science-lab-report-review": "1,500-Word Science & Psych Lab Review",
+  "5000-word-dissertation-chapter-coaching": "5,000-Word Dissertation Coaching",
+  "8000-word-dissertation-coaching": "8,000-Word Undergrad Dissertation",
+  "12000-word-masters-dissertation-coaching": "12,000-Word Masters Dissertation",
+  "15000-word-phd-thesis-chapter-review": "15,000-Word PhD Thesis Review",
+};
 
-  const withWordCount = cleanName
-    .replace(/-Word /, "-w ")
-    .replace(/-Slide /, "-s ")
-    .replace(/,/g, "");
-  const trimmed = withWordCount.length <= maxBase ? withWordCount : `${withWordCount.slice(0, maxBase - 1).trim()}…`;
-  return `${trimmed}${suffix}`;
+function buildCleanProductTitle(p: ShoppingProduct): string {
+  const base = PRODUCT_TITLE_MAP[p.slug] || p.name;
+  return `${base} | ${SITE.name}`;
 }
 
 export async function generateMetadata({
@@ -79,7 +84,7 @@ export async function generateMetadata({
   const url = `${SITE_URL}/shop/${p.slug}/`;
   return {
     title: {
-      absolute: buildCompactProductTitle(p),
+      absolute: buildCleanProductTitle(p),
     },
     description: `${p.shortDesc} AUD $${p.priceAud.toFixed(2)} / GBP £${p.priceGbp.toFixed(2)}.`,
     alternates: { canonical: url },
@@ -88,7 +93,13 @@ export async function generateMetadata({
       description: `${p.shortDesc} Price: AUD $${p.priceAud.toFixed(2)} / GBP £${p.priceGbp.toFixed(2)}.`,
       url,
       type: "website",
-      images: [{ url: `${SITE_URL}${p.image}`, alt: p.name }],
+      images: [{ url: `${SITE_URL}${p.image}`, width: 1200, height: 675, alt: p.name }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: buildCleanProductTitle(p),
+      description: `${p.shortDesc} AUD $${p.priceAud.toFixed(2)} / GBP £${p.priceGbp.toFixed(2)}.`,
+      images: [`${SITE_URL}${p.image}`],
     },
   };
 }
@@ -110,6 +121,7 @@ export default async function ProductDetailPage({
   const productJsonLd = {
     "@context": "https://schema.org",
     "@graph": [
+      buildCompactOrgNode(),
       {
         "@type": "Product",
         "@id": `${url}#product`,
@@ -134,6 +146,14 @@ export default async function ProductDetailPage({
             availability: "https://schema.org/InStock",
             seller: { "@id": `${SITE_URL}/#organization` },
             areaServed: { "@type": "Country", name: "Australia" },
+            hasMerchantReturnPolicy: {
+              "@type": "MerchantReturnPolicy",
+              applicableCountry: "AU",
+              returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+              merchantReturnDays: 7,
+              returnMethod: "https://schema.org/ReturnByMail",
+              returnFees: "https://schema.org/FreeReturn",
+            },
             shippingDetails: {
               "@type": "OfferShippingDetails",
               shippingRate: { "@type": "MonetaryAmount", value: "0.00", currency: "AUD" },
@@ -150,6 +170,14 @@ export default async function ProductDetailPage({
             availability: "https://schema.org/InStock",
             seller: { "@id": `${SITE_URL}/#organization` },
             areaServed: { "@type": "Country", name: "United Kingdom" },
+            hasMerchantReturnPolicy: {
+              "@type": "MerchantReturnPolicy",
+              applicableCountry: "GB",
+              returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+              merchantReturnDays: 7,
+              returnMethod: "https://schema.org/ReturnByMail",
+              returnFees: "https://schema.org/FreeReturn",
+            },
             shippingDetails: {
               "@type": "OfferShippingDetails",
               shippingRate: { "@type": "MonetaryAmount", value: "0.00", currency: "GBP" },
@@ -190,7 +218,7 @@ export default async function ProductDetailPage({
           <div className={styles.contactGrid}>
             <div>
               <div className={styles.prodImgFrame}>
-                <img src={p.image} alt={p.name} className={styles.prodImg} />
+                <img src={p.image} alt={p.name} width={1200} height={675} className={styles.prodImg} />
               </div>
 
               <span className="eyebrow">
@@ -229,6 +257,9 @@ export default async function ProductDetailPage({
                 </p>
                 <p className={styles.prodPromise}>
                   Need subject-specific guidance before booking? Explore our free answer-first study guides written by founder Umesh Kumar covering referencing accuracy, critical analysis structure, reflective writing models, and Turnitin proofreading checklists tailored to working Australian and British students.
+                </p>
+                <p className={styles.prodPromise}>
+                  Before delivery, every {p.levelLabel.toLowerCase()} {p.category.toLowerCase()} review checks spelling consistency (Australian versus British English), clear paragraph transitions, academic register, and Turnitin paraphrase readiness across your {p.wordCount.toLocaleString()} {p.unit}. Because notes arrive as editable comments rather than rewritten assessments, you build stronger writing habits while meeting university integrity rules across Australia (TEQSA) and the United Kingdom (QAA).
                 </p>
               </div>
             </div>
@@ -300,15 +331,19 @@ export default async function ProductDetailPage({
             <h2 className={styles.h2}>Related packages</h2>
             <div className={styles.grid3}>
               {related.map((r) => (
-                <Link key={r.sku} href={`/shop/${r.slug}/`} data-tilt className={styles.card}>
+                <article key={r.sku} data-tilt className={styles.card}>
                   <span className={styles.cardTag}>
                     {r.wordCount.toLocaleString()} {r.unit} · {r.deadlineLabel}
                   </span>
-                  <h3 className={styles.cardTitle}>{r.name}</h3>
+                  <p className={styles.cardTitle}>
+                    <Link href={`/shop/${r.slug}/`} className={styles.stretchedLink}>
+                      {r.name}
+                    </Link>
+                  </p>
                   <p className={styles.cardText}>
                     <strong>AUD ${r.priceAud.toFixed(2)}</strong> · GBP £{r.priceGbp.toFixed(2)}
                   </p>
-                </Link>
+                </article>
               ))}
             </div>
           </div>

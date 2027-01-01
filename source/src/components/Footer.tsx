@@ -10,7 +10,7 @@ const SHARE_TEXT = encodeURIComponent(
 );
 
 export default function Footer() {
-  const year = new Date().getFullYear();
+  const year = 2027;
 
   return (
     <footer className={styles.footer}>

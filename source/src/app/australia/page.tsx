@@ -2,7 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import StudioCalculator from "@/components/StudioCalculator";
 import { FaqAccordion } from "@/components/HomeInteractive";
-import { SITE, SITE_URL, SISTER_SITES, buildBreadcrumbJsonLd } from "@/lib/config";
+import {
+  SITE,
+  SITE_URL,
+  SISTER_SITES,
+  buildBreadcrumbJsonLd,
+  buildCompactOrgNode,
+} from "@/lib/config";
 import { STUDY_GUIDES } from "@/data/guides";
 import styles from "@/components/RegionHub.module.css";
 
@@ -51,7 +57,7 @@ export const metadata: Metadata = {
       {
         url: `${SITE_URL}/images/blog/campus.webp`,
         width: 1200,
-        height: 630,
+        height: 675,
         alt: "AssignmentsPlus Australia — Undergraduate assignment feedback and tutoring",
       },
     ],
@@ -120,9 +126,18 @@ const AU_GRADE_BANDS = [
 ];
 
 const AU_LOGOS = [
-  "melbourne.png", "usyd.png", "unsw.png", "Monash.png",
-  "uq.png", "anu.png", "uwa.png", "adelaide.png",
-  "uts.png", "rmit.png", "deakin.png", "curtin.png",
+  { file: "melbourne.png", w: 606, h: 605 },
+  { file: "usyd.png", w: 768, h: 698 },
+  { file: "unsw.png", w: 300, h: 300 },
+  { file: "Monash.png", w: 1000, h: 400 },
+  { file: "uq.png", w: 300, h: 300 },
+  { file: "anu.png", w: 807, h: 349 },
+  { file: "uwa.png", w: 468, h: 468 },
+  { file: "adelaide.png", w: 768, h: 208 },
+  { file: "uts.png", w: 1776, h: 924 },
+  { file: "rmit.png", w: 400, h: 400 },
+  { file: "deakin.png", w: 448, h: 152 },
+  { file: "curtin.png", w: 384, h: 383 },
 ];
 
 const AU_FEATURES = [
@@ -172,6 +187,7 @@ export default function AustraliaPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
+      buildCompactOrgNode(),
       {
         "@type": "Service",
         "@id": `${PAGE_URL}#service`,
@@ -241,7 +257,7 @@ export default function AustraliaPage() {
           </h1>
           <p className={styles.lead}>
             Ethical 1-on-1 tutoring, draft feedback, proofreading, and AGLC4 / APA 7th /
-            Australian Harvard citation coaching for students across Sydney, Melbourne,
+            Australian Harvard citation coaching built for students across Sydney, Melbourne,
             Brisbane, Perth, and Adelaide. You always keep authorship.
           </p>
 
@@ -275,11 +291,15 @@ export default function AustraliaPage() {
           <h2 className={styles.h2}>Targeted coaching across AU faculties.</h2>
           <div className={styles.grid3}>
             {AU_FEATURES.map((f) => (
-              <Link key={f.title} href={f.href} className={styles.card}>
+              <article key={f.title} className={styles.card}>
                 <span className={styles.cardTag}>{f.tag}</span>
-                <h3 className={styles.cardTitle}>{f.title}</h3>
+                <p className={styles.cardTitle}>
+                  <Link href={`${f.href}/`} className={styles.stretchedLink}>
+                    {f.title}
+                  </Link>
+                </p>
                 <p className={styles.cardText}>{f.text}</p>
-              </Link>
+              </article>
             ))}
           </div>
         </div>
@@ -329,11 +349,13 @@ export default function AustraliaPage() {
           </span>
           <h2 className={styles.h2}>Formatting aligned with major AU campuses.</h2>
           <div className={styles.uniGrid}>
-            {AU_LOGOS.map((file) => (
-              <div key={file} className={styles.uniTile}>
+            {AU_LOGOS.map((logo) => (
+              <div key={logo.file} className={styles.uniTile}>
                 <img
-                  src={`/auuniversities/${file}`}
-                  alt={`Australian university formatting reference ${file.replace(".png", "")}`}
+                  src={`/auuniversities/${logo.file}`}
+                  alt={`Australian university formatting reference ${logo.file.replace(".png", "")}`}
+                  width={logo.w}
+                  height={logo.h}
                   loading="lazy"
                 />
               </div>
@@ -341,6 +363,9 @@ export default function AustraliaPage() {
           </div>
           <p style={{ fontFamily: "var(--font-mono)", fontSize: "0.7rem", color: "var(--muted)", marginTop: "0.9rem" }}>
             *Independent educational support — AssignmentsPlus is not affiliated with or endorsed by any university listed above.
+          </p>
+          <p style={{ fontSize: "0.94rem", color: "var(--graphite)", lineHeight: 1.65, maxWidth: "74ch", marginTop: "1rem" }}>
+            Whether your unit follows Group of Eight (Go8), ATN, regional university, or TAFE assessment briefs, our reviewers check every draft for Australian English spelling consistency, critical synthesis, counter-argument depth, and accurate referencing in AGLC4, APA 7th, Australian Harvard, Chicago, and Vancouver. You always retain full authorship while receiving practical, rubric-mapped margin feedback built to elevate Credit and Distinction drafts toward High Distinction (HD) expectations across AEST, AEDT, ACST, and AWST.
           </p>
         </div>
       </section>
@@ -367,11 +392,15 @@ export default function AustraliaPage() {
           <h2 className={styles.h2}>Recommended reading for AU students.</h2>
           <div className={styles.grid2}>
             {auGuides.map((g) => (
-              <Link key={g.slug} href={`/guides/${g.slug}`} className={styles.card}>
+              <article key={g.slug} className={styles.card}>
                 <span className={styles.cardTag}>{g.category} · {g.readTime}</span>
-                <h3 className={styles.cardTitle}>{g.title}</h3>
+                <p className={styles.cardTitle}>
+                  <Link href={`/guides/${g.slug}/`} className={styles.stretchedLink}>
+                    {g.metaTitle}
+                  </Link>
+                </p>
                 <p className={styles.cardText}>{g.excerpt}</p>
-              </Link>
+              </article>
             ))}
           </div>
           <p style={{ marginTop: "1.5rem", fontSize: "0.92rem", color: "var(--graphite)" }}>

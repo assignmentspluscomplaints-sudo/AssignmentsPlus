@@ -146,6 +146,7 @@
 
 .ventureTitle {
   font-size: 1.3rem;
+  font-weight: 700;
   line-height: 1.24;
   margin: 0.4rem 0 0.6rem;
 }
@@ -242,6 +243,7 @@
 
 .credTitle {
   font-size: 1.06rem;
+  font-weight: 700;
   line-height: 1.3;
   margin: 0 0 0.25rem;
 }
@@ -297,6 +299,7 @@
 }
 
 .guideLinkCard {
+  position: relative;
   background: var(--paper-card);
   border: 1px solid var(--rule-strong);
   border-radius: var(--r-sm);
@@ -312,6 +315,18 @@
 .guideLinkCard:hover {
   border-color: var(--ink);
   transform: translateY(-2px);
+}
+
+.stretchedLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+.stretchedLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
 }
 
 @media (max-width: 960px) {

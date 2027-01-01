@@ -106,7 +106,7 @@ export const metadata: Metadata = {
       {
         url: `${SITE_URL}/images/blog/campus.webp`,
         width: 1200,
-        height: 630,
+        height: 675,
         alt: "AssignmentsPlus — Ethical undergraduate academic tutoring and draft feedback for Australia and UK",
       },
     ],

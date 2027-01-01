@@ -5,11 +5,23 @@ import { SERVICES, getServiceBySlug } from "@/data/services";
 import { getGuideBySlug } from "@/data/guides";
 import StudioCalculator from "@/components/StudioCalculator";
 import { FaqAccordion } from "@/components/HomeInteractive";
-import { SITE, SITE_URL, buildBreadcrumbJsonLd } from "@/lib/config";
+import {
+  SITE,
+  SITE_URL,
+  buildBreadcrumbJsonLd,
+  buildCompactOrgNode,
+} from "@/lib/config";
 import styles from "@/components/RegionHub.module.css";
 
 export function generateStaticParams() {
   return SERVICES.map((s) => ({ slug: s.slug }));
+}
+
+function trimMetaDesc(text: string, maxLen = 154): string {
+  if (text.length <= maxLen) return text;
+  const sliced = text.slice(0, maxLen - 1);
+  const cut = sliced.lastIndexOf(" ");
+  return `${(cut > 80 ? sliced.slice(0, cut) : sliced).replace(/[,;:\s]+$/, "")}.`;
 }
 
 export async function generateMetadata({
@@ -21,29 +33,35 @@ export async function generateMetadata({
   const svc = getServiceBySlug(slug);
   if (!svc) return { title: "Service Not Found" };
   const url = `${SITE_URL}/services/${svc.slug}/`;
+  const metaDesc = trimMetaDesc(
+    `${svc.summary} From AUD $${svc.startingAud.toFixed(2)} / £${(svc.startingAud * 0.52).toFixed(2)}.`
+  );
+  const pageTitle = svc.shortTitle.toLowerCase().includes("feedback")
+    ? `${svc.shortTitle} & Review (AU & UK)`
+    : `${svc.shortTitle} Feedback (AU & UK)`;
   return {
-    title: svc.title,
-    description: `${svc.summary} From AUD $${svc.startingAud.toFixed(2)} / GBP £${(svc.startingAud * 0.52).toFixed(2)} per 1,000 words.`,
+    title: pageTitle,
+    description: metaDesc,
     keywords: svc.keywords,
     alternates: { canonical: url },
     openGraph: {
       title: `${svc.title} (Australia & UK) | AssignmentsPlus`,
-      description: svc.summary,
+      description: metaDesc,
       url,
       type: "website",
       images: [
         {
           url: `${SITE_URL}/images/blog/campus.webp`,
           width: 1200,
-          height: 630,
+          height: 675,
           alt: `${svc.title} — AssignmentsPlus Australia & UK`,
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${svc.title} | AssignmentsPlus`,
-      description: svc.summary,
+      title: `${pageTitle} | AssignmentsPlus`,
+      description: metaDesc,
       images: [`${SITE_URL}/images/blog/campus.webp`],
     },
   };
@@ -66,6 +84,7 @@ export default async function ServiceDetailPage({
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
+      buildCompactOrgNode(),
       {
         "@type": "Service",
         "@id": `${url}#service`,
@@ -228,11 +247,15 @@ export default async function ServiceDetailPage({
             <h2 className={styles.h2}>Free tutorials by Umesh Kumar</h2>
             <div className={styles.grid2}>
               {relatedGuides.map((g) => (
-                <Link key={g.slug} href={`/guides/${g.slug}`} className={styles.card}>
+                <article key={g.slug} className={styles.card}>
                   <span className={styles.cardTag}>{g.region} · {g.readTime}</span>
-                  <h3 className={styles.cardTitle}>{g.title}</h3>
+                  <p className={styles.cardTitle}>
+                    <Link href={`/guides/${g.slug}/`} className={styles.stretchedLink}>
+                      {g.metaTitle}
+                    </Link>
+                  </p>
                   <p className={styles.cardText}>{g.excerpt}</p>
-                </Link>
+                </article>
               ))}
             </div>
           </div>

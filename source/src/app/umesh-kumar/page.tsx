@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FOUNDER, SITE, SITE_URL, SISTER_SITES, buildBreadcrumbJsonLd } from "@/lib/config";
+import {
+  FOUNDER,
+  SITE,
+  SITE_URL,
+  SISTER_SITES,
+  buildBreadcrumbJsonLd,
+  buildCompactWebsiteNode,
+} from "@/lib/config";
 import { STUDY_GUIDES } from "@/data/guides";
 import { FaqAccordion } from "@/components/HomeInteractive";
 import CopyBioButton from "./CopyBioButton";
@@ -13,7 +20,7 @@ export const metadata: Metadata = {
     absolute: "Umesh Kumar — Founder Profile | AssignmentsPlus",
   },
   description:
-    "Official personal brand profile of Umesh Kumar (Umesh Kumar Malik), Bhiwani, Haryana, India — Founder of AssignmentsPlus, Help With My Assignments, and Assigments Plus. Senior Content Writer specializing in Management, Commerce, Business Analytics (Power BI), SEO & web technologies.",
+    "Umesh Kumar (Umesh Kumar Malik), Bhiwani, India — Founder of AssignmentsPlus, Help With My Assignments & Assigments Plus. Power BI, Management & SEO.",
   keywords: [
     "Umesh Kumar",
     "Umesh Kumar Malik",
@@ -97,6 +104,7 @@ export default function UmeshKumarPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
+      buildCompactWebsiteNode(),
       {
         "@type": "ProfilePage",
         "@id": `${PAGE_URL}#profilepage`,
@@ -228,13 +236,9 @@ export default function UmeshKumarPage() {
                   Help With My Assignments
                 </a>
                 , and{" "}
-                <a
-                  href={SISTER_SITES.assigmentsPlusIn.url}
-                  target="_blank"
-                  rel="me noopener noreferrer"
-                >
+                <Link href="/">
                   Assigments Plus
-                </a>{" "}
+                </Link>{" "}
                 to deliver clear, structured, ethical academic support and study resources
                 for university students across Australia, the United Kingdom, and worldwide.
               </p>
@@ -292,7 +296,7 @@ export default function UmeshKumarPage() {
             <article className={styles.ventureCard}>
               <div>
                 <span className={styles.ventureTag}>Australia &amp; UK Studio</span>
-                <h3 className={styles.ventureTitle}>AssignmentsPlus</h3>
+                <p className={styles.ventureTitle}>AssignmentsPlus</p>
                 <p className={styles.ventureText}>
                   Dedicated ethical tutoring, draft feedback, proofreading, and AGLC4 / OSCOLA / APA 7th citation coaching studio tailored to Australian (AUD) and UK (GBP) university learners.
                 </p>
@@ -305,7 +309,7 @@ export default function UmeshKumarPage() {
             <article className={styles.ventureCard}>
               <div>
                 <span className={styles.ventureTag}>Global Platform</span>
-                <h3 className={styles.ventureTitle}>Help With My Assignments</h3>
+                <p className={styles.ventureTitle}>Help With My Assignments</p>
                 <p className={styles.ventureText}>
                   Comprehensive academic guidance hub with 20+ AU &amp; UK working-student guides, subject hubs, referencing tutorials, and ethical study resources.
                 </p>
@@ -323,19 +327,17 @@ export default function UmeshKumarPage() {
             <article className={styles.ventureCard}>
               <div>
                 <span className={styles.ventureTag}>India &amp; Global</span>
-                <h3 className={styles.ventureTitle}>Assigments Plus</h3>
+                <p className={styles.ventureTitle}>Assigments Plus</p>
                 <p className={styles.ventureText}>
                   Academic guidance and study-resource platform supporting subject clarity, research organization, and analytical writing across business, commerce, and technology.
                 </p>
               </div>
-              <a
-                href={SISTER_SITES.assigmentsPlusIn.url}
-                target="_blank"
-                rel="me noopener noreferrer"
+              <Link
+                href="/"
                 className={styles.ventureLink}
               >
                 Visit assigmentsplus.in &rarr;
-              </a>
+              </Link>
             </article>
           </div>
         </div>
@@ -353,9 +355,9 @@ export default function UmeshKumarPage() {
             {FOUNDER.experience.map((item) => (
               <article key={`${item.org}-${item.period}`} className={styles.timeCard}>
                 <div className={styles.timeTop}>
-                  <h3 className={styles.timeRole}>
+                  <p className={styles.timeRole}>
                     {item.role} — {item.org}
-                  </h3>
+                  </p>
                   <span className={styles.timePeriod}>{item.period}</span>
                 </div>
                 <p className={styles.timeMeta}>{item.location}</p>
@@ -385,7 +387,7 @@ export default function UmeshKumarPage() {
               <h2 className={styles.h2}>Education</h2>
               {FOUNDER.education.map((edu) => (
                 <div key={edu.degree} className={styles.credCard}>
-                  <h3 className={styles.credTitle}>{edu.degree}</h3>
+                  <p className={styles.credTitle}>{edu.degree}</p>
                   <p className={styles.credIssuer}>{edu.institution}</p>
                   <p className={styles.credPeriod}>{edu.period}</p>
                   <p style={{ margin: 0, fontSize: "0.92rem", color: "var(--graphite)" }}>
@@ -403,7 +405,7 @@ export default function UmeshKumarPage() {
               <h2 className={styles.h2}>Licenses &amp; Certifications</h2>
               {FOUNDER.certifications.map((cert) => (
                 <div key={cert.title} className={styles.credCard}>
-                  <h3 className={styles.credTitle}>{cert.title}</h3>
+                  <p className={styles.credTitle}>{cert.title}</p>
                   <p className={styles.credIssuer}>{cert.issuer}</p>
                   <p className={styles.credPeriod}>
                     {cert.issued}
@@ -459,17 +461,19 @@ export default function UmeshKumarPage() {
           <h2 className={styles.h2}>Guides Authored by Umesh Kumar</h2>
           <div className={styles.guideList}>
             {STUDY_GUIDES.map((g) => (
-              <Link key={g.slug} href={`/guides/${g.slug}/`} className={styles.guideLinkCard}>
+              <article key={g.slug} className={styles.guideLinkCard}>
                 <div>
                   <span className="mono" style={{ fontSize: "0.68rem", color: "var(--vermilion)", textTransform: "uppercase" }}>
                     {g.region} · {g.category}
                   </span>
                   <div style={{ fontWeight: 700, fontSize: "0.98rem", marginTop: "0.2rem" }}>
-                    {g.title}
+                    <Link href={`/guides/${g.slug}/`} className={styles.stretchedLink}>
+                      {g.metaTitle}
+                    </Link>
                   </div>
                 </div>
                 <span aria-hidden="true">&rarr;</span>
-              </Link>
+              </article>
             ))}
           </div>
 
@@ -503,6 +507,15 @@ export default function UmeshKumarPage() {
               Coursera Microsoft Excel AI Automation (Credential ID ZNIKCA818U7U) — are
               maintained accurately to support transparent author attribution across the
               entire AssignmentsPlus study library.
+            </p>
+            <p style={{ margin: "0.75rem 0 0", fontSize: "0.94rem", color: "var(--graphite)", lineHeight: 1.65 }}>
+              Every published resource is checked against four practical review criteria
+              before going live: answer-first clarity for busy working students, verified
+              referencing examples matching current university handbooks, explicit
+              academic-integrity boundaries that keep students as the sole authors of
+              assessed work, and clear cross-referencing between Australian (AUD) and
+              United Kingdom (GBP) degree classifications, English spelling rules, and
+              submission workflows.
             </p>
           </div>
         </div>
