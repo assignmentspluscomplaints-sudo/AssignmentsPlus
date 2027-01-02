@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 
 /**
  * Global Kinetic Interaction Shell:
@@ -8,11 +9,31 @@ import { useEffect, useRef } from "react";
  * - Magnetic hover pull on CTAs
  * - 3D tilt + spotlight glow on [data-tilt] cards
  * - Top scroll laser progress bar
+ * - Google Ads SPA route-change page_view tracking (AW-17873267812)
  */
 export default function MotionShell() {
+  const pathname = usePathname();
+  const isFirstRoute = useRef(true);
   const dotRef = useRef<HTMLDivElement | null>(null);
   const ringRef = useRef<HTMLDivElement | null>(null);
   const laserRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (isFirstRoute.current) {
+      isFirstRoute.current = false;
+      return;
+    }
+    const w = window as unknown as {
+      __apGtagReady?: boolean;
+      gtag?: (...args: unknown[]) => void;
+    };
+    if (w.__apGtagReady && typeof w.gtag === "function") {
+      w.gtag("config", "AW-17873267812", {
+        page_path: pathname,
+        page_location: window.location.href,
+      });
+    }
+  }, [pathname]);
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
