@@ -170,8 +170,13 @@ export default function RootLayout({
         <Footer />
         <MobileBar />
         <Script id="gtag-init" strategy="afterInteractive">
-          {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());`}
+          {`window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments);};window.gtag('js',new Date());window.gtag('config','AW-17873267812');window.__apGtagReady=true;`}
         </Script>
+        <Script
+          id="gtag-loader"
+          src="https://www.googletagmanager.com/gtag/js?id=AW-17873267812"
+          strategy="afterInteractive"
+        />
         <Script
           id="gtm-loader"
           src="https://www.googletagmanager.com/gtm.js?id=GTM-NSRX7FKR"

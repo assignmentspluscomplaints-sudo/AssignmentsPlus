@@ -9,6 +9,7 @@ import {
   buildCompactWebsiteNode,
 } from "@/lib/config";
 import AboutSections from "@/components/AboutSections";
+import AdsConversion from "@/components/AdsConversion";
 import styles from "@/components/RegionHub.module.css";
 
 const PAGE_URL = `${SITE_URL}/about/`;
@@ -83,6 +84,7 @@ export default function AboutPage() {
       </section>
 
       <AboutSections />
+      <AdsConversion sendTo="AW-17873267812/5QEfCJHauNodEOTY0cpC" />
     </>
   );
 }
