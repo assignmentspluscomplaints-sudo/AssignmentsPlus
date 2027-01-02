@@ -234,7 +234,7 @@ export default function HomePage() {
                   src={FOUNDER.imagePath}
                   alt="Umesh Kumar — Founder of AssignmentsPlus and Help With My Assignments"
                   width={800}
-                  height={1200}
+                  height={1000}
                   loading="lazy"
                 />
               </div>

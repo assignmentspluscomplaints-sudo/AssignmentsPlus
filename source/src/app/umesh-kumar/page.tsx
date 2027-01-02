@@ -51,7 +51,7 @@ export const metadata: Metadata = {
       {
         url: FOUNDER.imageUrl,
         width: 800,
-        height: 1200,
+        height: 1000,
         alt: "Umesh Kumar — Founder of AssignmentsPlus, Help With My Assignments, and Assigments Plus",
       },
     ],
@@ -131,7 +131,7 @@ export default function UmeshKumarPage() {
           "@type": "ImageObject",
           url: FOUNDER.imageUrl,
           width: 800,
-          height: 1200,
+          height: 1000,
           caption: "Umesh Kumar — Official Portrait",
         },
         address: {
@@ -272,7 +272,7 @@ export default function UmeshKumarPage() {
                   src={FOUNDER.imagePath}
                   alt="Umesh Kumar — Founder of AssignmentsPlus, Help With My Assignments, and Assigments Plus"
                   width={800}
-                  height={1200}
+                  height={1000}
                 />
               </div>
               <div className={styles.portraitCap}>
