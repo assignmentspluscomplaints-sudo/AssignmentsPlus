@@ -74,7 +74,7 @@ export default function ContactPage() {
           <p className={styles.lead}>
             Start your feedback session by sharing your topic, referencing style, and
             deadline — if you used the{" "}
-            <Link href="/calculator" style={{ textDecoration: "underline", textUnderlineOffset: "3px" }}>
+            <Link href="/calculator/" style={{ textDecoration: "underline", textUnderlineOffset: "3px" }}>
               price calculator
             </Link>
             , your estimate is pre-filled automatically.
@@ -118,6 +118,11 @@ export default function ContactPage() {
                 <p className={styles.cardText}>
                   <strong>Australia:</strong> AEST / AEDT / ACST / AWST<br />
                   <strong>United Kingdom:</strong> GMT / BST
+                </p>
+                <p className={styles.cardText} style={{ marginTop: "0.65rem" }}>
+                  Share your brief, rubric, or draft in .docx, .pdf, or .pptx format. We confirm
+                  your upfront AUD or GBP quote in writing, keep every submission confidential,
+                  and include 7 days of free clarification on tutor margin notes.
                 </p>
               </div>
             </div>

@@ -128,6 +128,18 @@ export default function ContactForm() {
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.success) {
+        if (typeof window !== "undefined") {
+          const w = window as unknown as {
+            dataLayer?: Record<string, unknown>[];
+          };
+          w.dataLayer = w.dataLayer || [];
+          w.dataLayer.push({
+            event: "generate_lead",
+            form_name: "contact_quote_form",
+            region: form.region,
+            support_type: form.supportType,
+          });
+        }
         setStatus({
           type: "success",
           text: "Request received! Our AU/UK academic support desk will reply shortly.",
