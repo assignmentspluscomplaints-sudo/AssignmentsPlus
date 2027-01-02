@@ -30,8 +30,8 @@ export const FOUNDER = {
   linkedinUrl: "https://www.linkedin.com/in/umeshkumarmalik/",
   profilePath: "/umesh-kumar/",
   profileUrl: `${SITE_URL}/umesh-kumar/`,
-  imagePath: "/images/umesh-kumar-founder.webp",
-  imageUrl: `${SITE_URL}/images/umesh-kumar-founder.webp`,
+  imagePath: "/images/umesh-kumar-founder-portrait.webp",
+  imageUrl: `${SITE_URL}/images/umesh-kumar-founder-portrait.webp`,
   shortBio:
     "Umesh Kumar is the founder of AssignmentsPlus, Help With My Assignments, and Assigments Plus — a Senior Content Writer specializing in Management, Commerce, Business Analytics (Power BI), SEO, and web technologies.",
   sameAs: [
